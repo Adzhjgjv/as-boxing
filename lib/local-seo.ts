@@ -1,7 +1,8 @@
 /**
  * PureGym Erith is optional.
  * To remove every PureGym mention, set SHOW_PUREGYM to false and rebuild.
- * The name is written only in this file. Search the repo for "PureGym" to confirm.
+ * The name is written only in this file. It is rendered in the homepage hero,
+ * the homepage location FAQ, /about and /contact.
  */
 export const SHOW_PUREGYM = true
 
@@ -28,37 +29,33 @@ export const businessSummary =
   'AS Boxing & Fitness provides one-to-one boxing coaching and boxing personal training at Belvedere Boxing Club, Belvedere, for clients from Bexley, Erith and Belvedere.'
 
 export const coachCredentials =
-  'Your coach is a 3x London Champion and an active competitive boxer, currently preparing for the national championships (NACs) in March 2027.'
+  'Your coach is a 3x London Champion and an active competitive boxer, No. 2 in England in 2023, with 40+ fights. Wins include King of the Ring, a big boxing cup in Sweden, and the Capital Cup. Your coach is a Level 3 Personal Trainer and a GB Boxing Tutor, and is fully insured.'
 
 const pureGymName = 'PureGym Erith'
 const pureGymAddress = 'Riverside Shopping Centre, Unit 13, Erith DA8 1RG'
 
-/** Short footer line. Empty when SHOW_PUREGYM is false. */
-export const pureGymAlsoLine = SHOW_PUREGYM
-  ? `Also training at ${pureGymName}, ${pureGymAddress}.`
+/** One hero sentence. Empty of the PureGym name when SHOW_PUREGYM is false. */
+export const heroPureGymSentence = SHOW_PUREGYM
+  ? `The coach trains clients at ${pureGymName} as well as Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA.`
+  : 'The coach trains clients at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA.'
+
+/** About and contact only. Empty when SHOW_PUREGYM is false. */
+export const pureGymTrainsClientsLine = SHOW_PUREGYM
+  ? `The coach also trains clients at ${pureGymName}, ${pureGymAddress}.`
   : ''
 
-/** Longer note for contact, FAQ and the Erith page. Empty when SHOW_PUREGYM is false. */
-export const pureGymDetailLine = SHOW_PUREGYM
-  ? `Also training at ${pureGymName}, ${pureGymAddress}, since 1 December 2026, where the coach is an employed fitness coach and a self-employed personal trainer. This is a second training location, not the business address.`
-  : ''
+/** Belvedere address. Does not name PureGym and does not say it is the only venue. */
+export const whereSessionsSentence = `Sessions are at ${businessAddressLine}, by appointment.`
 
-/** Venue clause for the general WhatsApp prefill. */
-export const whatsAppVenueClause = SHOW_PUREGYM
-  ? `at Belvedere Boxing Club or ${pureGymName}`
-  : 'at Belvedere Boxing Club'
+/** Homepage location FAQ. Names PureGym only when SHOW_PUREGYM is true. */
+export const homepageLocationAnswer = SHOW_PUREGYM
+  ? `${whereSessionsSentence} ${pureGymTrainsClientsLine}`
+  : whereSessionsSentence
 
-/** Where sessions happen. Names PureGym only when SHOW_PUREGYM is true. */
-export const whereSessionsSentence = SHOW_PUREGYM
-  ? `Sessions are at ${businessAddressLine}, and also at ${pureGymName}, ${pureGymAddress}, by appointment only.`
-  : `Sessions are at ${businessAddressLine}, by appointment only.`
-
-export const locationAnswer = SHOW_PUREGYM
-  ? `Sessions are at ${businessAddressLine}, by appointment only. ${pureGymDetailLine}`
-  : `Sessions are at ${businessAddressLine}, by appointment only.`
+export const smallGroupPriceLine = 'Small groups (3+): from £90 per session for the whole group'
 
 export const priceSummary =
-  'A single 60-minute 1-to-1 session is £50. A block of 5 is £200 (£40 each), to be used within 6 weeks. A block of 10 is £380, to be used within 12 weeks. A 2-to-1 session is £70 per hour. Small groups (3+) are from £90.'
+  `A single 60-minute 1-to-1 session is £50. A block of 5 is £200 (£40 each), to be used within 6 weeks. A block of 10 is £380, to be used within 12 weeks. A 2-to-1 session is £70 per hour. ${smallGroupPriceLine}.`
 
 export const trainingPackages = [
   {
@@ -115,9 +112,9 @@ export const trainingPackages = [
     id: 'group',
     name: 'Small groups (3+)',
     price: 'from £90',
-    period: '3 or more people',
-    description: 'Small groups (3+) from £90. Message on WhatsApp to arrange.',
-    features: ['Small groups (3+)', 'From £90', 'Message on WhatsApp to arrange'],
+    period: 'per session for the whole group',
+    description: 'Small groups (3+): from £90 per session for the whole group. Message on WhatsApp to arrange.',
+    features: ['Small groups (3+): from £90 per session for the whole group', 'Message on WhatsApp to arrange'],
     cta: 'Ask about a small group',
   },
 ] as const
@@ -154,8 +151,6 @@ export const servicesInArea = [
   { href: '/one-to-one-boxing-coaching', label: '1-to-1 boxing coaching' },
   { href: '/boxing-for-beginners-belvedere', label: 'boxing for beginners in Belvedere' },
   { href: '/boxing-fitness-belvedere', label: 'boxing fitness in Belvedere' },
-  { href: '/boxing-personal-trainer-bexley', label: 'boxing personal trainer in Bexley' },
-  { href: '/private-boxing-training-bexley', label: 'private boxing training in Bexley' },
   { href: '/boxing-coaching-prices', label: 'boxing personal training prices' },
 ] as const
 
@@ -190,7 +185,8 @@ export const sessionOffers = [
   },
   {
     '@type': 'Offer' as const,
-    name: 'Small group session, 3+ people (from)',
+    name: 'Small groups (3+)',
+    description: 'Small groups (3+): from £90 per session for the whole group',
     priceSpecification: {
       '@type': 'PriceSpecification' as const,
       minPrice: '90',

@@ -11,8 +11,8 @@ import {
   businessId,
   coachCredentials,
   priceSummary,
-  locationAnswer,
   sessionOffers,
+  whereSessionsSentence,
 } from '@/lib/local-seo'
 import { bookingMessages, createWhatsAppLink } from '@/lib/whatsapp'
 
@@ -60,7 +60,7 @@ const erithSchema = {
 const faqs = [
   {
     question: 'Where do clients from Erith train?',
-    answer: locationAnswer,
+    answer: whereSessionsSentence,
   },
   {
     question: 'What can I work on?',
@@ -96,7 +96,7 @@ export default function ErithPage() {
           Boxing Personal Trainer Erith
         </h1>
         <p className="mt-7 text-base leading-7 text-muted-foreground sm:text-lg">
-          This page is for people in Erith who want boxing personal training with AS Boxing &amp; Fitness. The business address is {businessAddressLine}. You book a private session there. {coachCredentials} Coaching is in English and Polish. Sessions are by appointment.
+          This page is for people in Erith who want boxing personal training with AS Boxing &amp; Fitness. Clients from Erith train at {businessAddressLine}. {coachCredentials} Coaching is in English and Polish. Sessions are by appointment.
         </p>
 
         <h2 className="mt-14 text-3xl font-bold uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
@@ -110,7 +110,7 @@ export default function ErithPage() {
           Where sessions take place
         </h2>
         <p className="mt-4 leading-7 text-muted-foreground">
-          {locationAnswer} The Belvedere venue is the address on the business profile. Neighbouring pages: <Link href="/boxing-coach-bexley" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing coach in Bexley</Link> and <Link href="/boxing-coach-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing coach in Belvedere</Link>.
+          {whereSessionsSentence} Neighbouring pages: <Link href="/boxing-coach-bexley" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing coach in Bexley</Link> and <Link href="/boxing-coach-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing coach in Belvedere</Link>.
         </p>
 
         <h2 className="mt-12 text-3xl font-bold uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>

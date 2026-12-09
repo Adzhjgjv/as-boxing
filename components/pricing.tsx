@@ -126,6 +126,9 @@ export function Pricing() {
           >
             Book on WhatsApp
           </a>
+          <p className="text-muted-foreground text-sm mt-4">
+            Sessions for juniors are available too. No age range or junior price is listed, so message on WhatsApp to ask.
+          </p>
         </motion.div>
       </div>
     </section>

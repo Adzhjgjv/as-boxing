@@ -1,9 +1,9 @@
-import { coachCredentials, locationAnswer, priceSummary } from '@/lib/local-seo'
+import { coachCredentials, homepageLocationAnswer, priceSummary } from '@/lib/local-seo'
 
 export const homepageFaqs = [
   {
     question: 'Where do sessions take place?',
-    answer: locationAnswer,
+    answer: homepageLocationAnswer,
   },
   {
     question: 'How much does a session cost?',
@@ -21,11 +21,26 @@ export const homepageFaqs = [
   {
     question: 'How do I book?',
     answer:
-      'Book on WhatsApp on 07946 497738. Sessions are by appointment only. Tell your coach your goal and when you can train.',
+      'Book on WhatsApp on 07946 497738. Sessions are by appointment. Tell your coach your goal and when you can train.',
   },
   {
     question: 'Who coaches the sessions?',
     answer: `${coachCredentials} Coaching is in English and Polish.`,
+  },
+  {
+    question: 'What sessions can I book?',
+    answer:
+      '1-to-1 boxing training, boxing for beginners, boxing fitness and conditioning, and personal training. A 2-to-1 session is £70 per hour. Small groups (3+): from £90 per session for the whole group. Sessions for juniors are also available. Sessions are booked by appointment on WhatsApp, and sparring is not required. Beginners are welcome.',
+  },
+  {
+    question: 'Do you coach juniors?',
+    answer:
+      'Yes. Sessions for juniors are available. No age range or junior price is listed, so message on WhatsApp to ask.',
+  },
+  {
+    question: 'What qualifications does the coach have?',
+    answer:
+      'Your coach is a Level 3 Personal Trainer and a GB Boxing Tutor, and is fully insured. Your coach is also a 3x London Champion and an active competitive boxer.',
   },
   {
     question: 'Is there parking?',

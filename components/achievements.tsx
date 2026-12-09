@@ -7,9 +7,10 @@ import Image from "next/image"
 
 const achievements = [
   { icon: Crown, title: "3x London Champion" },
-  { icon: Swords, title: "Active competitor" },
-  { icon: Medal, title: "Preparing for the NACs" },
-  { icon: Trophy, title: "English and Polish" },
+  { icon: Medal, title: "No. 2 in England" },
+  { icon: Swords, title: "Active Competitor" },
+  { icon: Trophy, title: "King of the Ring, Sweden" },
+  { icon: Trophy, title: "Capital Cup" },
 ]
 
 export function Achievements() {
@@ -37,20 +38,20 @@ export function Achievements() {
           className="text-center max-w-2xl mx-auto mb-10 sm:mb-14"
         >
           <span className="text-primary font-semibold uppercase tracking-[0.24em] sm:tracking-[0.3em] text-xs sm:text-sm">
-            In the ring
+            Track Record
           </span>
           <h2
             className="text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight mt-4 mb-4"
             style={{ fontFamily: "var(--font-oswald), sans-serif" }}
           >
-            Still <span className="text-primary">competing</span>
+            Proven in the <span className="text-primary">Ring</span>
           </h2>
           <p className="text-muted-foreground text-base sm:text-lg">
-            3x London Champion, preparing for the national championships (NACs) in March 2027.
+            Coaching shaped by real competition.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6 max-w-5xl mx-auto">
           {achievements.map((achievement, index) => (
             <motion.div
               key={achievement.title}

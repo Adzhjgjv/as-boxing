@@ -161,7 +161,7 @@ export default async function SeoPage({ params }: PageProps) {
     <main className="min-h-screen pb-16 lg:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contentSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      {page.kind === 'faq' ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} /> : null}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Navbar />
 
       <section className="relative overflow-hidden border-b border-border pt-36 sm:pt-44">
@@ -266,7 +266,7 @@ export default async function SeoPage({ params }: PageProps) {
               {trainingPackages.map((item) => (
                 <div key={item.id} className="flex items-start justify-between gap-4">
                   <dt className="text-muted-foreground">{item.name}</dt>
-                  <dd className="text-right font-semibold">{item.price}</dd>
+                  <dd className="text-right font-semibold">{item.id === 'group' ? 'from £90 per session for the whole group' : item.price}</dd>
                 </div>
               ))}
             </dl>

@@ -1,5 +1,3 @@
-import { whatsAppVenueClause } from "@/lib/local-seo"
-
 const WHATSAPP_NUMBER = "447946497738"
 
 export function createWhatsAppLink(message: string) {
@@ -7,7 +5,7 @@ export function createWhatsAppLink(message: string) {
 }
 
 export const bookingMessages = {
-  general: `Hi Adam, I’d like to book a session ${whatsAppVenueClause}. Please let me know your availability.`,
+  general: "Hi Adam, I’d like to book a session. Please let me know your availability.",
   firstSession:
     "Hi Adam, I’d like to book my first 1-to-1 session. Please let me know your availability.",
   belvedereCoaching:
@@ -21,5 +19,5 @@ export const bookingMessages = {
   twoToOne:
     "Hi Adam, I’d like to book a 2-to-1 session (£70 per hour). Please let me know your availability.",
   smallGroup:
-    "Hi Adam, I’d like to ask about a small group (3+) from £90. Please let me know your availability.",
+    "Hi Adam, I’d like to ask about small groups (3+): from £90 per session for the whole group. Please let me know your availability.",
 } as const

@@ -5,28 +5,28 @@ import { useInView } from "framer-motion"
 import { useRef } from "react"
 import { Shield, BadgeCheck, Dumbbell, Users } from "lucide-react"
 import Link from "next/link"
-import { businessAddressLine, businessName, coachCredentials } from "@/lib/local-seo"
+import { businessAddressLine, businessName } from "@/lib/local-seo"
 
 const features = [
   {
     icon: Shield,
     title: "Coached by a Competitor",
-    description: "Your coach still competes, and is preparing for the national championships (NACs) in March 2027.",
+    description: "Your coach still competes at a high level, so what you learn is what actually works in the ring — not textbook theory.",
   },
   {
     icon: BadgeCheck,
-    title: "English and Polish",
-    description: "Coaching is in English and Polish, so you can ask about the session in the language that feels natural.",
+    title: "Qualified & Insured",
+    description: "Level 3 Personal Trainer qualified and GB Boxing Tutor qualified. Fully insured. Every session is structured, safe and built around your goals.",
   },
   {
     icon: Dumbbell,
     title: "Fitness & Weight Loss",
-    description: "Sessions can mix pads, movement and conditioning. The pace is set around your level.",
+    description: "Boxing is one of the best full-body workouts there is. Sessions are hard work, but you'll see the results fast.",
   },
   {
     icon: Users,
     title: "All Levels Welcome",
-    description: "No boxing experience is needed, and sparring is not required. A first session starts at your level.",
+    description: "Never thrown a punch before? No problem. Your coach has worked with complete beginners and competitive fighters alike. Sessions for juniors are available too.",
   },
 ]
 
@@ -59,10 +59,10 @@ export function About() {
             </div>
             <div className="absolute bottom-3 right-3 bg-primary p-6 sm:-bottom-6 sm:-right-6 sm:p-8">
               <div className="text-4xl sm:text-5xl font-bold text-primary-foreground" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
-                3X
+                40+
               </div>
               <div className="text-sm uppercase tracking-wider text-primary-foreground/80">
-                London Champion
+                Fights Experience
               </div>
             </div>
           </motion.div>
@@ -84,10 +84,10 @@ export function About() {
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                {coachCredentials} Coaching is in English and Polish.
+                Train with a 3x London Champion and active competitive boxer based in Belvedere, Bexley. Your coach has had 40+ fights and is still competing, which means the coaching is current, practical and grounded in real experience. Wins include King of the Ring, a big boxing cup in Sweden, and the Capital Cup.
               </p>
               <p>
-                Sessions are for fitness, learning to box, or sharpening technique you already have. You train at {businessAddressLine}, by appointment.
+                Coaching is about sharing what competition has taught — not just the techniques, but the mindset and the work ethic that goes with it. Whether you want to get fit, lose weight, learn to box properly, or just do something different, sessions are put together to actually challenge you.
               </p>
               <p className="text-foreground font-medium">
                 {businessName}, {businessAddressLine}.{" "}

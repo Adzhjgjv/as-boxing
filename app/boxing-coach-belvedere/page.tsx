@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 const coachingBenefits = [
   'A full 60-minute one-to-one session built around your level and goal',
   'Technique, pads, movement and boxing fitness — not a generic circuit class',
-  'Coaching from a 3x London Champion and active competitor',
+  'Coaching from an active competitive boxer with 40+ fights',
   'Beginner-friendly, with no pressure to spar',
 ]
 
@@ -71,7 +71,8 @@ const faqs = [
   },
   {
     question: 'How much is a 2-to-1 session?',
-    answer: 'A 2-to-1 session is £70 per hour. Small groups (3+) are from £90. Message on WhatsApp to arrange a small group.',
+    answer:
+      'A 2-to-1 session is £70 per hour. Small groups (3+): from £90 per session for the whole group. Sessions for juniors are also available. No age range or junior price is listed, so message on WhatsApp to ask.',
   },
   {
     question: 'Is there parking?',
@@ -80,6 +81,11 @@ const faqs = [
   {
     question: 'Who coaches the sessions?',
     answer: `${coachCredentials} Coaching is in English and Polish.`,
+  },
+  {
+    question: 'What qualifications does the coach have?',
+    answer:
+      'Your coach is a Level 3 Personal Trainer and a GB Boxing Tutor, and is fully insured. Your coach is a 3x London Champion and an active competitive boxer with 40+ fights.',
   },
   {
     question: 'What should I bring to my first session?',
@@ -193,7 +199,7 @@ export default function BoxingCoachBelvederePage() {
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-5 sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Coached by a competitor</p>
-              <p className="mt-2 text-lg font-semibold text-white">3x London Champion · active competitor · preparing for the NACs, March 2027</p>
+              <p className="mt-2 text-lg font-semibold text-white">3x London Champion · No. 2 in England 2023 · 40+ fights · King of the Ring, Sweden</p>
             </div>
           </div>
         </div>

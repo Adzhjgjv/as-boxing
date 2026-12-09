@@ -13,7 +13,7 @@ import {
   businessPhoneTel,
   googleMapsEmbedUrl,
   instagramUrl,
-  pureGymDetailLine,
+  pureGymTrainsClientsLine,
 } from "@/lib/local-seo"
 import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
 
@@ -212,7 +212,7 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
                     </a>
                   </p>
                   <p className="text-muted-foreground">Free parking is available at {businessAddressLine}.</p>
-                  {pureGymDetailLine ? <p className="text-muted-foreground mt-2">{pureGymDetailLine}</p> : null}
+                  {pureGymTrainsClientsLine ? <p className="text-muted-foreground mt-2">{pureGymTrainsClientsLine}</p> : null}
                 </div>
               </div>
 

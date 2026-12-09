@@ -13,7 +13,6 @@ import {
   footerPageLinks,
   googleMapsUrl,
   instagramUrl,
-  pureGymAlsoLine,
 } from "@/lib/local-seo"
 import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
 
@@ -108,7 +107,6 @@ export function Footer() {
                 Google Maps
               </a>
             </p>
-            {pureGymAlsoLine ? <p className="mt-4 text-sm text-muted-foreground">{pureGymAlsoLine}</p> : null}
           </address>
         </div>
 

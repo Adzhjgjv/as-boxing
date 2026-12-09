@@ -28,8 +28,8 @@ const services = [
   {
     icon: Users,
     title: "2-to-1 Boxing Training",
-    href: "/private-boxing-training-bexley",
-    linkText: "private boxing training in Bexley",
+    href: "/boxing-coach-bexley",
+    linkText: "boxing coach in Bexley",
     price: "£70 per hour",
   },
 ]
@@ -98,7 +98,7 @@ export function Services() {
         </div>
 
         <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 text-muted-foreground sm:mt-10">
-          Small groups (3+) from £90. A 2-to-1 session is £70 per hour.
+          Small groups (3+): from £90 per session for the whole group. A 2-to-1 session is £70 per hour. Sessions for juniors are available too.
         </p>
 
         <motion.div

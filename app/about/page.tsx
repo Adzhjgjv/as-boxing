@@ -10,7 +10,8 @@ import {
   businessId,
   businessName,
   coachCredentials,
-  locationAnswer,
+  pureGymTrainsClientsLine,
+  whereSessionsSentence,
 } from '@/lib/local-seo'
 import { bookingMessages, createWhatsAppLink } from '@/lib/whatsapp'
 
@@ -94,14 +95,14 @@ export default function AboutPage() {
           Who sessions are for
         </h2>
         <p className="mt-4 leading-7 text-muted-foreground">
-          People book for fitness, technique, a first lesson, a 2-to-1 hour, or a small group (3+) from £90. The main service page is the <Link href="/" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">personal trainer in Bexley</Link>.
+          People book for fitness, technique, a first lesson, a 2-to-1 hour, or a small group. Small groups (3+): from £90 per session for the whole group. Sessions for juniors are available too. The main service page is the <Link href="/" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">personal trainer in Bexley</Link>.
         </p>
 
         <h2 className="mt-12 text-3xl font-bold uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
           Where we train
         </h2>
         <p className="mt-4 leading-7 text-muted-foreground">
-          {locationAnswer}
+          {whereSessionsSentence} {pureGymTrainsClientsLine}
         </p>
         <ul className="mt-6 space-y-3">
           <li><Link href="/boxing-coach-bexley" className="font-semibold underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing coach in Bexley</Link></li>
