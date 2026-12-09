@@ -19,7 +19,7 @@ const pureGymName = 'PureGym Erith'
 const pureGymAddress = 'Riverside Shopping Centre, Unit 13, Erith DA8 1RG'
 
 export const pureGymTrainsClientsLinePl = SHOW_PUREGYM
-  ? `Sesje bokserskie w Belvedere Boxing Club; boks i trening personalny na siłowni w ${pureGymName}, ${pureGymAddress}.`
+  ? `Sesje bokserskie w Belvedere Boxing Club; boks i trening personalny na siłowni w ${pureGymName}.`
   : ''
 
 export const homepageLocationAnswerPl = SHOW_PUREGYM
