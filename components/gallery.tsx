@@ -4,47 +4,50 @@ import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef } from "react"
 import Image from "next/image"
+import { getSiteCopy } from "@/content/site-copy"
+import type { Locale } from "@/lib/i18n"
 
 const galleryImages = [
   {
     src: "/gallery-1.jpg",
-    alt: "Landing a punch in competition",
+    alt: "",
     className: "col-span-2 row-span-2",
     focus: "center",
   },
   {
     src: "/gallery-2.jpg",
-    alt: "Championship belt win with the coaching team",
+    alt: "",
     className: "col-span-1 row-span-1",
     focus: "top",
   },
   {
     src: "/gallery-3.jpg",
-    alt: "A hand raised after a win",
+    alt: "",
     className: "col-span-1 row-span-1",
     focus: "top",
   },
   {
     src: "/gallery-4.jpg",
-    alt: "Two boxers with gold medals and their coach",
+    alt: "",
     className: "col-span-1 row-span-1",
     focus: "top",
   },
   {
     src: "/gallery-5.jpg",
-    alt: "Sparring session",
+    alt: "",
     className: "col-span-1 row-span-1",
     focus: "center",
   },
   {
     src: "/gallery-6.jpg",
-    alt: "A hand raised after an international bout",
+    alt: "",
     className: "col-span-2 row-span-1",
     focus: "top",
   },
 ]
 
-export function Gallery() {
+export function Gallery({ locale = "en" }: { locale?: Locale }) {
+  const copy = getSiteCopy(locale).gallery
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
@@ -59,16 +62,16 @@ export function Gallery() {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <span className="text-primary font-semibold uppercase tracking-[0.3em] text-sm">
-            Training Gallery
+            {copy.eyebrow}
           </span>
           <h2 
             className="text-4xl sm:text-5xl font-bold uppercase tracking-tight mt-4 mb-6"
             style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
           >
-            See the Action
+            {copy.title}
           </h2>
           <p className="text-muted-foreground text-lg">
-            Get a glimpse of our training environment and what to expect from your sessions.
+            {copy.intro}
           </p>
         </motion.div>
 
@@ -84,7 +87,7 @@ export function Gallery() {
               <div className="relative w-full h-full min-h-[200px]">
                 <Image
                   src={image.src}
-                  alt={image.alt}
+                  alt={copy.alts[index]}
                   fill
                   className="object-contain group-hover:scale-105 transition-transform duration-500"
                 />

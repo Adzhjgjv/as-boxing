@@ -36,6 +36,36 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/pl/boxing-personal-trainer-bexley',
+        destination: '/pl/boxing-coach-bexley',
+        permanent: true,
+      },
+      {
+        source: '/pl/boxing-personal-trainer-bexley/',
+        destination: '/pl/boxing-coach-bexley',
+        permanent: true,
+      },
+      {
+        source: '/pl/private-boxing-training-bexley',
+        destination: '/pl/boxing-coach-bexley',
+        permanent: true,
+      },
+      {
+        source: '/pl/private-boxing-training-bexley/',
+        destination: '/pl/boxing-coach-bexley',
+        permanent: true,
+      },
+      {
+        source: '/pl/boxing-personal-trainer-erith',
+        destination: '/pl/personal-trainer-erith',
+        permanent: true,
+      },
+      {
+        source: '/pl/boxing-personal-trainer-erith/',
+        destination: '/pl/personal-trainer-erith',
+        permanent: true,
+      },
+      {
         source: '/:path+/',
         destination: '/:path+',
         permanent: true,

@@ -21,3 +21,25 @@ export const bookingMessages = {
   smallGroup:
     "Hi Adam, I’d like to ask about small groups (3+): from £90 per session for the whole group. Please let me know your availability.",
 } as const
+
+export const bookingMessagesPl = {
+  general: "Cześć Adam, chcę umówić trening. Daj znać, kiedy masz wolny termin.",
+  firstSession:
+    "Cześć Adam, chcę umówić pierwszy trening 1 na 1. Daj znać, kiedy masz wolny termin.",
+  belvedereCoaching:
+    "Cześć Adam, chcę umówić trening w Belvedere. Daj znać, kiedy masz wolny termin.",
+  singleSession:
+    "Cześć Adam, chcę umówić pojedynczy trening 1 na 1 (60 minut, £50). Daj znać, kiedy masz wolny termin.",
+  fiveSessionBundle:
+    "Cześć Adam, chcę wziąć pakiet 5 treningów (£200, do wykorzystania w 6 tygodni). Daj znać, jak zacząć.",
+  tenSessionBundle:
+    "Cześć Adam, chcę wziąć pakiet 10 treningów (£380, do wykorzystania w 12 tygodni). Daj znać, jak zacząć.",
+  twoToOne:
+    "Cześć Adam, chcę umówić trening 2 na 1 (£70 za godzinę). Daj znać, kiedy masz wolny termin.",
+  smallGroup:
+    "Cześć Adam, chcę zapytać o małe grupy (3+): od £90 za trening dla całej grupy. Daj znać, kiedy masz wolny termin.",
+} as const
+
+export function getBookingMessages(locale: "en" | "pl" = "en") {
+  return locale === "pl" ? bookingMessagesPl : bookingMessages
+}

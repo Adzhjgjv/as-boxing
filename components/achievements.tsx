@@ -4,16 +4,14 @@ import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
 import { Crown, Medal, Swords, Trophy } from "lucide-react"
 import Image from "next/image"
+import { getSiteCopy } from "@/content/site-copy"
+import type { Locale } from "@/lib/i18n"
 
-const achievements = [
-  { icon: Crown, title: "3x London Champion" },
-  { icon: Medal, title: "No. 2 in England" },
-  { icon: Swords, title: "Active Competitor" },
-  { icon: Trophy, title: "King of the Ring, Sweden" },
-  { icon: Trophy, title: "Capital Cup" },
-]
+const achievementIcons = [Crown, Medal, Swords, Trophy, Trophy]
 
-export function Achievements() {
+export function Achievements({ locale = "en" }: { locale?: Locale }) {
+  const copy = getSiteCopy(locale).achievements
+  const achievements = copy.items.map((title, index) => ({ icon: achievementIcons[index], title }))
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
@@ -22,7 +20,7 @@ export function Achievements() {
       <div className="absolute inset-0">
         <Image
           src="/achievements-bg.jpg"
-          alt="Competing in the boxing ring"
+          alt={copy.imageAlt}
           fill
           className="object-cover opacity-20"
         />
@@ -38,16 +36,16 @@ export function Achievements() {
           className="text-center max-w-2xl mx-auto mb-10 sm:mb-14"
         >
           <span className="text-primary font-semibold uppercase tracking-[0.24em] sm:tracking-[0.3em] text-xs sm:text-sm">
-            Track Record
+            {copy.eyebrow}
           </span>
           <h2
             className="text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight mt-4 mb-4"
             style={{ fontFamily: "var(--font-oswald), sans-serif" }}
           >
-            Proven in the <span className="text-primary">Ring</span>
+            {copy.titleBefore} <span className="text-primary">{copy.titleAccent}</span>
           </h2>
           <p className="text-muted-foreground text-base sm:text-lg">
-            Coaching shaped by real competition.
+            {copy.intro}
           </p>
         </motion.div>
 

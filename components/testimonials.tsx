@@ -1,4 +1,6 @@
 import { Quote, Star } from "lucide-react"
+import { getSiteCopy } from "@/content/site-copy"
+import type { Locale } from "@/lib/i18n"
 
 const googleReviewsUrl = "https://www.google.com/maps?cid=5091563003234848869"
 
@@ -43,22 +45,23 @@ function initialsFromName(name: string) {
     .join("")
 }
 
-export function Testimonials() {
+export function Testimonials({ locale = "en" }: { locale?: Locale }) {
+  const copy = getSiteCopy(locale).testimonials
   return (
     <section id="testimonials" className="py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary font-semibold uppercase tracking-[0.3em] text-sm">
-            Client Reviews
+            {copy.eyebrow}
           </span>
           <h2
             className="text-4xl sm:text-5xl font-bold uppercase tracking-tight mt-4 mb-6"
             style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
           >
-            Client Reviews
+            {copy.title}
           </h2>
           <p className="text-muted-foreground text-lg">
-            Google reviews from people who train with AS Boxing &amp; Fitness.
+            {copy.intro}
           </p>
           <p className="mt-4 text-lg">
             <a
@@ -67,7 +70,7 @@ export function Testimonials() {
               rel="noopener"
               className="text-primary font-medium hover:underline"
             >
-              5.0 from 15 Google reviews
+              {copy.score}
             </a>
           </p>
         </div>
@@ -79,7 +82,7 @@ export function Testimonials() {
               className="group bg-card border border-border p-8 hover:border-primary/50 transition-all duration-300 relative"
             >
               <Quote className="absolute top-6 right-6 w-10 h-10 text-primary/10" />
-              <div className="flex gap-1 mb-6" aria-label="5 stars">
+              <div className="flex gap-1 mb-6" aria-label={copy.stars}>
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="w-5 h-5 fill-primary text-primary" />
                 ))}
@@ -96,7 +99,7 @@ export function Testimonials() {
                 </div>
                 <div>
                   <div className="font-semibold text-foreground">{testimonial.name}</div>
-                  <div className="text-sm text-muted-foreground">Google review</div>
+                  <div className="text-sm text-muted-foreground">{copy.source}</div>
                 </div>
               </div>
             </article>

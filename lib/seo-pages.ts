@@ -2,7 +2,7 @@ import { coachCredentials, gymTrainingVenueNote, priceSummary, whereSessionsSent
 
 export type SeoPage = {
   slug: string
-  category: 'Private coaching' | 'Beginner guide' | 'Boxing fitness' | 'Technique guide' | 'Practical guide'
+  category: string
   kind: 'service' | 'guide' | 'comparison' | 'faq'
   title: string
   description: string

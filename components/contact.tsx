@@ -5,6 +5,9 @@ import { useInView } from "framer-motion"
 import { useRef, useState } from "react"
 import Link from "next/link"
 import { MapPin, Phone, Mail, MessageCircle, Instagram, Send } from "lucide-react"
+import { getSiteCopy } from "@/content/site-copy"
+import { pureGymTrainsClientsLinePl } from "@/content/pl/shared"
+import { localizedPath, type Locale } from "@/lib/i18n"
 import {
   businessAddressLine,
   businessEmail,
@@ -15,9 +18,12 @@ import {
   instagramUrl,
   pureGymTrainsClientsLine,
 } from "@/lib/local-seo"
-import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
+import { createWhatsAppLink, getBookingMessages } from "@/lib/whatsapp"
 
-export function Contact({ showIntro = true }: { showIntro?: boolean }) {
+export function Contact({ showIntro = true, locale = "en" }: { showIntro?: boolean; locale?: Locale }) {
+  const copy = getSiteCopy(locale).contact
+  const venueLine = locale === "pl" ? pureGymTrainsClientsLinePl : pureGymTrainsClientsLine
+  const bookingLink = createWhatsAppLink(getBookingMessages(locale).general)
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const [formData, setFormData] = useState({
@@ -46,20 +52,19 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
       if (!response.ok) {
         setStatus("error")
         setStatusMessage(
-          data?.error ??
-            "Something went wrong. Please message us on WhatsApp instead."
+          locale === "pl"
+            ? copy.error
+            : (data?.error ?? "Something went wrong. Please message us on WhatsApp instead.")
         )
         return
       }
 
       setStatus("success")
-      setStatusMessage("Thanks for getting in touch — we'll reply as soon as possible.")
+      setStatusMessage(copy.success)
       setFormData({ name: "", email: "", phone: "", message: "" })
     } catch {
       setStatus("error")
-      setStatusMessage(
-        "Something went wrong. Please message us on WhatsApp instead."
-      )
+      setStatusMessage(copy.error)
     }
   }
 
@@ -74,18 +79,18 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <span className="text-primary font-semibold uppercase tracking-[0.3em] text-sm">
-            Get in Touch
+            {copy.eyebrow}
           </span>
           <h2 
             className="text-4xl sm:text-5xl font-bold uppercase tracking-tight mt-4 mb-6"
             style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
           >
-            Get in Touch
+            {copy.title}
           </h2>
           <p className="text-muted-foreground text-lg">
-            Message on WhatsApp, call, or use the form. Sessions are booked by appointment.{" "}
-            <Link href="/contact" className="underline decoration-primary/60 underline-offset-4 hover:text-primary">
-              contact and booking
+            {copy.leadBefore}{" "}
+            <Link href={localizedPath(locale, "/contact")} className="underline decoration-primary/60 underline-offset-4 hover:text-primary">
+              {copy.leadLink}
             </Link>
           </p>
         </motion.div> : null}
@@ -101,13 +106,13 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
               className="text-3xl font-bold uppercase tracking-tight mb-6"
               style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
             >
-              Send a Message
+              {copy.formTitle}
             </h2>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                    Name
+                    {copy.name}
                   </label>
                   <input
                     type="text"
@@ -115,13 +120,13 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full bg-card border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors"
-                    placeholder="Your name"
+                    placeholder={copy.namePlaceholder}
                     required
                   />
                 </div>
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                    Email
+                    {copy.email}
                   </label>
                   <input
                     type="email"
@@ -129,7 +134,7 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full bg-card border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors"
-                    placeholder="your@email.com"
+                    placeholder={copy.emailPlaceholder}
                     required
                   />
                 </div>
@@ -137,7 +142,7 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
 
               <div>
                 <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
-                  Phone Number
+                  {copy.phone}
                 </label>
                 <input
                   type="tel"
@@ -145,13 +150,13 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   className="w-full bg-card border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors"
-                  placeholder="07XXX XXXXXX"
+                  placeholder={copy.phonePlaceholder}
                 />
               </div>
 
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                  Message
+                  {copy.message}
                 </label>
                 <textarea
                   id="message"
@@ -159,7 +164,7 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full bg-card border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors resize-none"
-                  placeholder="Tell us about your goals..."
+                  placeholder={copy.messagePlaceholder}
                   required
                 />
               </div>
@@ -169,7 +174,7 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
                 disabled={status === "sending"}
                 className="w-full bg-primary text-primary-foreground px-8 py-4 text-lg font-semibold uppercase tracking-wider hover:bg-primary/90 transition-all duration-300 flex items-center justify-center gap-2 group disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {status === "sending" ? "Sending..." : "Send Message"}
+                {status === "sending" ? copy.sending : copy.send}
                 <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </button>
 
@@ -201,7 +206,7 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
                   <MapPin className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h2 className="font-semibold text-foreground mb-1 text-xl uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>Find Us</h2>
+                  <h2 className="font-semibold text-foreground mb-1 text-xl uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>{copy.findUs}</h2>
                   <p className="text-muted-foreground">
                     <span className="font-semibold text-foreground">{businessName}</span>
                     <br />
@@ -211,8 +216,8 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
                       {businessPhoneDisplay}
                     </a>
                   </p>
-                  <p className="text-muted-foreground">Free parking is available at {businessAddressLine}.</p>
-                  {pureGymTrainsClientsLine ? <p className="text-muted-foreground mt-2">{pureGymTrainsClientsLine}</p> : null}
+                  <p className="text-muted-foreground">{copy.parkingBefore} {businessAddressLine}.</p>
+                  {venueLine ? <p className="text-muted-foreground mt-2">{venueLine}</p> : null}
                 </div>
               </div>
 
@@ -221,7 +226,7 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
                   <Phone className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">Phone</h3>
+                  <h3 className="font-semibold text-foreground mb-1">{copy.phoneLabel}</h3>
                   <a href={`tel:${businessPhoneTel}`} className="text-muted-foreground hover:text-primary transition-colors">
                     {businessPhoneDisplay}
                   </a>
@@ -233,7 +238,7 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
                   <Mail className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">Email</h3>
+                  <h3 className="font-semibold text-foreground mb-1">{copy.emailLabel}</h3>
                   <a href={`mailto:${businessEmail}`} className="text-muted-foreground hover:text-primary transition-colors break-all">
                     {businessEmail}
                   </a>
@@ -244,7 +249,7 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
             {/* Quick Contact Buttons */}
             <div className="flex flex-wrap gap-4">
               <a
-                href={createWhatsAppLink(bookingMessages.general)}
+                href={bookingLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 bg-[#25D366] text-white px-6 py-3 font-semibold uppercase tracking-wider text-sm hover:bg-[#25D366]/90 transition-colors"
@@ -273,7 +278,7 @@ export function Contact({ showIntro = true }: { showIntro?: boolean }) {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="AS Boxing & Fitness on Google Maps"
+                title={copy.mapTitle}
               />
             </div>
           </motion.div>

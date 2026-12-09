@@ -4,19 +4,16 @@ import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import Link from "next/link"
+import { LanguageSwitch } from "@/components/language-switch"
 import { PictureImage } from "@/components/picture-image"
-import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
+import { getSiteCopy } from "@/content/site-copy"
+import { localizedPath, type Locale } from "@/lib/i18n"
+import { createWhatsAppLink, getBookingMessages } from "@/lib/whatsapp"
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/boxing-coaching-prices", label: "Services & Pricing" },
-  { href: "/about", label: "About" },
-  { href: "/boxing-guides", label: "Guides" },
-  { href: "/#testimonials", label: "Reviews" },
-  { href: "/contact", label: "Contact" },
-]
-
-export function Navbar() {
+export function Navbar({ locale = "en" }: { locale?: Locale }) {
+  const copy = getSiteCopy(locale)
+  const navLinks = copy.nav.links
+  const bookingLink = createWhatsAppLink(getBookingMessages(locale).general)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
@@ -57,7 +54,7 @@ export function Navbar() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-28 items-center justify-between">
-          <Link href="/" className="flex items-center">
+          <Link href={localizedPath(locale, "/")} className="flex items-center">
             <PictureImage
               webpSrc="/logo.webp"
               avifSrc="/logo.avif"
@@ -74,19 +71,20 @@ export function Navbar() {
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={localizedPath(locale, link.href)}
                 className="text-xs xl:text-sm font-medium text-muted-foreground hover:text-primary transition-colors uppercase tracking-wider"
               >
                 {link.label}
               </Link>
             ))}
+            <LanguageSwitch locale={locale} />
             <a
-              href={createWhatsAppLink(bookingMessages.general)}
+              href={bookingLink}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-primary text-primary-foreground px-6 py-2.5 text-sm font-semibold uppercase tracking-wider hover:bg-primary/90 transition-colors"
             >
-              Book on WhatsApp
+              {copy.nav.book}
             </a>
           </div>
 
@@ -94,7 +92,7 @@ export function Navbar() {
           <button
             className="lg:hidden text-foreground p-2"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={copy.nav.menu}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -114,21 +112,22 @@ export function Navbar() {
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
-                  href={link.href}
+                  href={localizedPath(locale, link.href)}
                   className="block text-sm font-medium text-muted-foreground hover:text-primary transition-colors uppercase tracking-wider py-2"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                 {link.label}
               </Link>
             ))}
+              <LanguageSwitch locale={locale} />
               <a
-                href={createWhatsAppLink(bookingMessages.general)}
+                href={bookingLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold uppercase tracking-wider text-center hover:bg-primary/90 transition-colors mt-4"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Book on WhatsApp
+                {copy.nav.book}
               </a>
             </div>
           </motion.div>

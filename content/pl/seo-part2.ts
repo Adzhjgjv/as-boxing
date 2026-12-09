@@ -1,0 +1,227 @@
+import type { PlSeoFields } from '@/content/pl/seo-part1'
+import { coachCredentialsPl, priceSummaryPl, whereSessionsSentencePl } from '@/content/pl/shared'
+
+export const plSeoPart2: Record<string, PlSeoFields> = {
+  'five-session-boxing-bundle': {
+    category: 'Poradnik praktyczny',
+    title: 'Pakiet pięciu treningów boksu',
+    description: 'Pięć treningów 1 na 1 po 60 minut za £200 (£40 za każdy), do wykorzystania w ciągu 6 tygodni. Belvedere.',
+    h1: 'Pakiet pięciu treningów boksu Belvedere',
+    standfirst: `Pakiet 5 treningów to pięć treningów 1 na 1 po 60 minut za £200 (£40 za każdy). Wykorzystaj go w ciągu 6 tygodni. To £50 mniej niż pięć pojedynczych treningów po £50. Pakiet 10 treningów kosztuje £380, do wykorzystania w ciągu 12 tygodni, na stronie [cen](/boxing-coaching-prices). ${coachCredentialsPl} Trenuję po angielsku i po polsku. ${whereSessionsSentencePl}`,
+    sections: [
+      { heading: 'Po co pięć treningów', body: 'Pierwszy trening pokazuje punkt startu. Krótki pakiet daje czas, żeby powtórzyć podstawy, poprawić technikę i nabrać pewności. Bez udawania, że postęp jest od razu.' },
+      { heading: 'Cel może się zmieniać', body: 'Nie każdy trening wygląda tak samo. Możesz zacząć od postawy i prostych ciosów, przejść do tarcz i pracy nóg, a potem dołożyć fitness bokserski, kiedy rośnie pewność.' },
+      { heading: 'Prosta wartość', body: '£200 za pięć treningów 1 na 1 po 60 minut (£40 za każdy), w ciągu 6 tygodni. £50 mniej niż pięć pojedynczych. Dłuższy pakiet 10 treningów: £380, w ciągu 12 tygodni. Umów na WhatsAppie. Przyjeżdżają osoby z Bexley, Belvedere i Erith.' },
+    ],
+    takeaways: ['Pięć treningów 1 na 1 po 60 minut.', '£200, £40 za każdy.', 'Do wykorzystania w 6 tygodni.', '£50 mniej niż pięć pojedynczych treningów.'],
+    faqs: [
+      { question: 'Czy pięć treningów musi iść jednym planem?', answer: 'Nie. Dopasowuję je do tego, jak się uczysz i jak rośnie pewność.' },
+      { question: 'Czy mogę wziąć pakiet na start?', answer: 'Tak. Pasuje, jeśli chcesz czasu na podstawy.' },
+    ],
+  },
+  'private-boxing-vs-group-classes': {
+    category: 'Poradnik praktyczny',
+    title: 'Trening prywatny czy zajęcia',
+    description: 'Trening boksu 1 na 1 czy zajęcia grupowe? Uwaga, elastyczność, tempo i trening z innymi.',
+    h1: 'Trening boksu 1 na 1 a zajęcia grupowe',
+    standfirst: 'Prowadzę trening boksu 1 na 1 w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Po angielsku i po polsku. 60 minut: £50. Dostajesz więcej uwagi i termin po umówieniu. Zajęcia grupowe pasują, jeśli chcesz wspólnego grafiku. Wtedy trener dzieli uwagę na salę. Żadna droga nie wymaga sparingu na start. Wybierz 1 na 1, jeśli chcesz korekty pod siebie. Wybierz zajęcia, jeśli najważniejszy jest grupowy rytm.',
+    sections: [
+      { heading: '1 na 1: uwaga i elastyczność', body: 'Mam czas patrzeć na Twój ruch i zmieniać ćwiczenia. Pasuje, jeśli się stresujesz, masz konkretny cel techniczny albo potrzebujesz terminu po umówieniu. Treningi idą z [Belvedere](/boxing-coach-belvedere) dla osób z [Bexley](/boxing-coach-bexley).' },
+      { heading: 'Zajęcia: rytm i ludzie', body: 'Pasują, jeśli lubisz stały grafik i trening obok innych. Uwaga jest dzielona. Tempo nie jest dopasowane do jednej osoby.' },
+      { heading: 'Wybierz, czego chcesz', body: 'Korekta pod Ciebie i trening pod cel: 1 na 1. Wspólny rytm grupy: zajęcia.' },
+    ],
+    takeaways: ['1 na 1 daje uwagę do Ciebie.', 'Zajęcia dają wspólny rytm.', 'Sparing nie jest wymagany na start.', 'Wybierz według celu i grafiku.'],
+    faqs: [
+      { question: 'Czy mogę zacząć prywatnie, a później iść na zajęcia?', answer: 'Tak. 1 na 1 pomaga zbudować pewność i podstawy, zanim spróbujesz grupy.' },
+      { question: 'Czy trening 1 na 1 jest tylko dla zaawansowanych?', answer: 'Nie. Szczególnie pomaga na starcie od zera.' },
+    ],
+  },
+  'boxing-training-faq': {
+    category: 'Poradnik praktyczny',
+    title: 'FAQ treningu boksu',
+    description: 'Doświadczenie, sparing, miejsce, ceny, sprzęt, rezerwacja i języki. AS Boxing & Fitness.',
+    h1: 'Prywatny trening boksu: częste pytania',
+    standfirst: `Prowadzę trening personalny z boksem. ${coachCredentialsPl} Trenuję po angielsku i po polsku. ${whereSessionsSentencePl} ${priceSummaryPl} Możesz zacząć od zera. Sparing nie jest wymagany.`,
+    sections: [
+      { heading: 'Gdzie odbywają się treningi?', body: `${whereSessionsSentencePl} Strony: [trener boksu w Bexley](/boxing-coach-bexley), [trener boksu w Belvedere](/boxing-coach-belvedere) i [trener personalny w Erith](/personal-trainer-erith).` },
+      { heading: 'Czy potrzebuję doświadczenia?', body: 'Nie. Możesz zacząć od zera. Sparing nie jest wymagany. Na początku: postawa, garda, proste ciosy, praca nóg i trening.' },
+      { heading: 'Jak się umówić?', body: `Napisz na WhatsAppie: cel i kiedy możesz trenować. ${priceSummaryPl}` },
+    ],
+    takeaways: ['Trening 1 na 1 w Belvedere.', 'Możesz zacząć od zera.', 'Sparing nie jest wymagany.', 'Rezerwacja przez WhatsApp.'],
+    faqs: [
+      { question: 'W jakim języku trenujemy?', answer: 'Po angielsku i po polsku.' },
+      { question: 'Czy mogę zapytać, co zabrać, zanim się umówię?', answer: 'Tak. Napisz na WhatsAppie. Potwierdzę szczegóły.' },
+      { question: 'Czy terminy są stałe co tydzień?', answer: 'Nie. Umawiamy je indywidualnie. Zapytaj o aktualne.' },
+    ],
+  },
+  'boxing-gloves-and-hand-wraps': {
+    category: 'Dla początkujących',
+    title: 'Rękawice i bandaże bokserskie',
+    description: 'Po co są rękawice i bandaże bokserskie, co zabrać na pierwszy trening i o co zapytać.',
+    h1: 'Rękawice i bandaże bokserskie',
+    standfirst: 'Prowadzę trening dla początkujących w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, w tym wskazówki o rękawicach i bandażach bokserskich. Jestem 3-krotnym mistrzem Londynu i aktywnym zawodnikiem. Po angielsku i po polsku. Trening 1 na 1, 60 minut: £50. Nie musisz kupować wszystkiego przed pierwszym treningiem. Bandaże bokserskie dają podparcie i wyściółkę w rękawicy. Mają być owinięte poprawnie. Napisz przed rezerwacją i zapytaj, co zabrać. Wagę i rozmiar rękawic możesz odłożyć, aż będzie jasne, że chcesz zostać. Jak trenujesz regularnie, miej własne bandaże czyste i zabieraj je.',
+    sections: [
+      { heading: 'Po co bandaże', body: 'Dają podparcie i wyściółkę w rękawicy. Mają leżeć poprawnie i wygodnie. Jak jesteś na starcie, poproś, żebym pokazał. Nie zgaduj z szybkiego filmu.' },
+      { heading: 'Z rękawicami można poczekać', body: 'Waga, rozmiar i przeznaczenie są różne. Na pierwszy trening napisz i zapytaj, co jest na miejscu. Drogi sprzęt przed pierwszym treningiem rzadko jest potrzebny.' },
+      { heading: 'Swój i czysty', body: 'Jak zostajesz, własne bandaże bokserskie warto mieć czyste i przy sobie. Rękawice wietrz po użyciu. Trzymaj się tego, co mówię o tarczach, worku albo sparingu.' },
+    ],
+    takeaways: ['Zapytaj, zanim kupisz sprzęt.', 'Bandaże bokserskie dają podparcie w rękawicy.', 'Rozmiar i przeznaczenie liczą się bardziej niż marka.', 'Na pierwszy trening: woda i buty.'],
+    faqs: [
+      { question: 'Czy na pierwszy trening potrzebuję rękawic?', answer: 'Zapytaj przed rezerwacją. Powiem, co jest potrzebne.' },
+      { question: 'Czy mogę pożyczać rękawice?', answer: 'Trzymaj się wskazówek co do higieny i sprzętu, który jest na miejscu.' },
+    ],
+  },
+  'boxing-stance-for-beginners': {
+    category: 'Technika',
+    title: 'Postawa bokserska dla początkujących',
+    description: 'Podstawy postawy: równowaga, garda, stopy i sylwetka. Trening 1 na 1 w Belvedere.',
+    h1: 'Postawa bokserska: zacznij od równowagi',
+    standfirst: 'Prowadzę pracę nad postawą w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. 1 na 1, po angielsku albo po polsku. 60 minut: £50. Użyteczna postawa: stopy tak, żeby trzymać równowagę, luźne kolana i garda, do której wracasz po ciosie. Najpierw wolne powtórzenia. Cel startowy nie jest potrzebny. Unikaj zbyt wąskiego stania, stania na wprost i krzyżowania stóp. Ustawiam szczegóły pod Twoje ciało i pod stójkę orthodox albo southpaw.',
+    sections: [
+      { heading: 'Stopy dają bazę', body: 'Stopy ustawione tak, żeby trzymać równowagę w każdą stronę. Nie za wąsko, nie za bardzo na wprost, bez krzyżowania stóp w ruchu. Szczegóły dopasowuję do ciała.' },
+      { heading: 'Sylwetka ma być użyteczna', body: 'Luźne kolana, stabilny tułów, garda, która wraca po ciosie. Lepsze niż efektowna poza. Postawa ma pomagać się ruszać.' },
+      { heading: 'Najpierw wolno', body: 'Wolne, dokładne powtórzenia wchodzą w nawyk. Jak stopy, równowaga i garda są pewniejsze, tarcze i kombinacje mniej mieszają.' },
+    ],
+    takeaways: ['Najpierw równowaga.', 'Nie krzyżuj stóp.', 'Garda, do której da się wrócić.', 'Szczegóły z korektą.'],
+    faqs: [
+      { question: 'Która stopa idzie do przodu?', answer: 'Zależy, czy jesteś orthodox, czy southpaw. Pomogę znaleźć stabilny start.' },
+      { question: 'Czy mam kopiować postawę zawodowca?', answer: 'Nie na start. Zawodowców bierz jako inspirację. Zaczynamy od prostej postawy pod Twoje ciało i poziom.' },
+    ],
+  },
+  'how-to-throw-a-jab': {
+    category: 'Technika',
+    title: 'Jak wyprowadzić prosty',
+    description: 'Użyteczny prosty: równowaga, wyprost, powrót gardy i dystans. Podstawy w Belvedere.',
+    h1: 'Jak wyprowadzić prosty',
+    standfirst: 'Prowadzę podstawy prostego w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. 1 na 1, po angielsku albo po polsku. 60 minut: £50. Prosty łatwiej kontrolować ze stabilnej postawy. Ręka wychodzi, trafia w tarcze albo worek i wraca do gardy. Najpierw celność i równowaga, potem siła. Nie musisz bić mocno, żeby się go nauczyć. Nie wyciągaj się i nie pochylaj tak daleko, że nie wrócisz do bezpiecznej pozycji.',
+    sections: [
+      { heading: 'Prosty zaczyna się od bazy', body: 'Łatwiej go kontrolować ze stabilnej postawy. Nie sięgaj za daleko i nie pochylaj się do przodu. Trudniej wtedy wrócić i ruszyć się dalej.' },
+      { heading: 'Wyprost i powrót', body: 'Ręka wychodzi, trafia tam, gdzie ma, na tarczach albo worku, i wraca do gardy. Czysty ruch, który da się powtórzyć. Nie dzikie strzelanie ręką.' },
+      { heading: 'Prostym uczysz się dystansu', body: 'Prosty pokazuje, jak daleko jest cel i jak stopy ten dystans zmieniają. Na tarczach ruszam cel i pokazuję, kiedy zrobić krok, zresetować się albo zostać.' },
+    ],
+    takeaways: ['Zacznij ze stabilnej postawy.', 'Nie wyciągaj się za daleko.', 'Wracaj ręką do gardy.', 'Prostym uczysz się dystansu.'],
+    faqs: [
+      { question: 'Czy przy nauce prostego muszę bić mocno?', answer: 'Nie. Na początku liczy się celność i równowaga.' },
+      { question: 'Czy możesz szybko poprawić mój prosty?', answer: 'Tak. Widzę równowagę, drogę ręki i gardę. Daję uwagę od razu.' },
+    ],
+  },
+  'boxing-footwork-for-beginners': {
+    category: 'Technika',
+    title: 'Praca nóg dla początkujących',
+    description: 'Praca nóg: równowaga, bez krzyżowania stóp, ruch połączony z ciosem.',
+    h1: 'Praca nóg: ruszaj się i nie trać równowagi',
+    standfirst: 'Prowadzę pracę nóg w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. 1 na 1, po angielsku albo po polsku. 60 minut: £50. Na początku: ruch bez krzyżowania stóp i bez sypania się postawy. Małe kroki, potem ustawienie, cios i reset. Lepsze niż szybkie pokonywanie dystansu. Pracę nóg da się włożyć w rundy na czas. Układ da się poznać na jednym treningu. Naturalny robi się przy regularnej praktyce. Tarcze dają jasny sposób, żeby powtarzać kroki z korektą.',
+    sections: [
+      { heading: 'Baza pod sobą', body: 'Ruch bez krzyżowania stóp i bez sypania się postawy. Małe, kontrolowane kroki. Nie gonienie dużego dystansu.' },
+      { heading: 'Najpierw ruch, potem cios', body: 'Częsty błąd: cios, kiedy wpadasz w dystans. Sekwencja: ruch, ustawienie, cios, reset. Czujesz różnicę między równowagą a pośpiechem.' },
+      { heading: 'Powtórzenia', body: 'Układ da się poznać raz. Naturalny robi się regularnie. Tarcze i proste ćwiczenia ruchu dają korektę.' },
+    ],
+    takeaways: ['Małe, kontrolowane kroki.', 'Nie krzyżuj stóp.', 'Ustaw bazę, zanim uderzysz.', 'Ruch ćwicz regularnie.'],
+    faqs: [
+      { question: 'Dlaczego stopy wydają się niezgrabne?', answer: 'Nowy ruch jest obcy. Zaczynamy wolno. Najpierw równowaga, potem szybkość.' },
+      { question: 'Czy praca nóg poprawia formę?', answer: 'Tak. Zwłaszcza w rundach na czas może być wymagająca.' },
+    ],
+  },
+  'boxing-guard-basics': {
+    category: 'Technika',
+    title: 'Podstawy gardy',
+    description: 'Garda: ręce, sylwetka, powrót po ciosie. Praktyczna, nie zamrożona.',
+    h1: 'Podstawy gardy',
+    standfirst: 'Prowadzę podstawy gardy w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. 1 na 1, po angielsku albo po polsku. 60 minut: £50. Garda to miejsce, do którego wracasz, kiedy się ruszasz i uderzasz. Nie zamrożona poza. Ręce, łokcie, broda i sylwetka pracują razem. Powrót ręki po prostym to jeden z pierwszych nawyków na tarczach. Na start potrzebujesz jednej pewnej pozycji, zanim zbierzesz warianty. Zmęczenie opuszcza ręce. Odpoczynek jest częścią ćwiczenia jakości.',
+    sections: [
+      { heading: 'Garda wspiera postawę', body: 'Ręce, łokcie, broda i sylwetka razem. Sztywna garda utrudnia ruch. Opadająca nie daje miejsca, do którego wracasz.' },
+      { heading: 'Wracaj po każdym ciosie', body: 'Powrót ręki po prostym albo kombinacji to wczesna lekcja. Wolne tarcze ułatwiają to zobaczyć, bez pośpiechu.' },
+      { heading: 'Jedna pewna pozycja', body: 'Garda zmienia się z dystansem i ruchem. Na start nie potrzebujesz każdego wariantu. Potrzebujesz jednej pozycji, której da się trzymać.' },
+    ],
+    takeaways: ['Garda, do której da się wrócić.', 'Zrównoważona sylwetka.', 'Ręce wracają po ciosie.', 'Najpierw jedna baza.'],
+    faqs: [
+      { question: 'Czy garda ma być cały czas bardzo wysoko?', answer: 'Nie cały czas tak samo. Chodzi o pozycję, do której wracasz. Szczegóły pod Twoją postawę i ćwiczenie.' },
+      { question: 'Dlaczego garda opada, kiedy się męczę?', answer: 'Zmęczenie zmienia sylwetkę. Budujemy stopniowo. Przerwy są po to, żeby ćwiczyć jakość ruchu.' },
+    ],
+  },
+  'boxing-warm-up': {
+    category: 'Poradnik praktyczny',
+    title: 'Rozgrzewka bokserska',
+    description: 'Rozgrzewka: lekki ruch, mobilność i proste ćwiczenia przed tarczami, pracą nóg i kondycją.',
+    h1: 'Rozgrzewka bokserska',
+    standfirst: 'Każdy prywatny trening w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA zaczynam od przygotowania do ruchu. Po angielsku albo po polsku. 60 minut: £50. Rozgrzewka podnosi temperaturę lekkim ruchem i prostymi ćwiczeniami pod to, co będzie dalej. Nie ma Cię zmęczyć przed startem. Powiedz o bólu, sztywności albo dawnej kontuzji, zanim wejdą cięższe rundy. Lekki ruch: marsz, skakanka albo kontrolowana walka z cieniem. Lepiej skrócić ciężką pracę, niż wejść w nią na zimno.',
+    sections: [
+      { heading: 'Najpierw temperatura', body: 'Marsz, skakanka albo kontrolowana walka z cieniem podnoszą tętno stopniowo. Wybór zależy od treningu i od Twoich możliwości.' },
+      { heading: 'Ruch pod ten trening', body: 'Mobilność i proste ćwiczenia przygotowują kostki, biodra, barki i sylwetkę. Rozgrzewka nie musi być skomplikowana.' },
+      { heading: 'Powiedz, co boli', body: 'Ból, nietypowa sztywność albo dawna kontuzja: mów przed cięższymi rundami. Mogę zmienić trening, ale potrzebuję prawdziwej informacji.' },
+    ],
+    takeaways: ['Rozgrzewka stopniowo.', 'Przygotuj ruchy, których będziesz używać.', 'Rozgrzewka to nie cały trening.', 'Powiedz o kontuzjach przed startem.'],
+    faqs: [
+      { question: 'Ile powinna trwać rozgrzewka?', answer: 'Tyle, ile potrzeba, żeby być gotowym do pracy. Zależy od treningu i od osoby. Nie o pośpiech.' },
+      { question: 'Czy mogę ją pominąć, jeśli mam mało czasu?', answer: 'Nie. Lepiej skrócić trening, niż wejść w ciężką pracę na zimno.' },
+    ],
+  },
+  'how-often-should-you-box': {
+    category: 'Poradnik praktyczny',
+    title: 'Jak często boksować',
+    description: 'Jak często trenować na start. Regeneracja, forma i intensywność liczą się bardziej niż cudzy grafik.',
+    h1: 'Jak często boksować?',
+    standfirst: 'Prowadzę trening boksu 1 na 1 w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Po angielsku albo po polsku. 60 minut: £50. Jak często trenować, zależy od treningu, od tego, jak jest ciężki, i od regeneracji. Regularny trening w tygodniu może być dobrym startem. Spokojna godzina techniki, praca na tarczach i ciężka kondycja to nie to samo obciążenie. Budujemy stopniowo. Ból, długo trwające wyczerpanie albo zmiana w istniejącej kontuzji to coś innego niż zwykły wysiłek.',
+    sections: [
+      { heading: 'Rytm, który da się powtórzyć', body: 'Najlepszy plan to taki, którego da się trzymać. Regularny trening z regeneracją jest więcej wart niż ciężko codziennie i przerwa po tygodniu.' },
+      { heading: 'Intensywność zmienia odpowiedź', body: 'Spokojna technika, wymagające tarcze i ciężka kondycja obciążają inaczej. Traktowanie ich jak tego samego psuje plan.' },
+      { heading: 'Słuchaj regeneracji', body: 'Zwykły wysiłek to nie ból, długo trwające wyczerpanie ani zmiana w kontuzji. Odpoczynek, sen i odpowiednia porada mają udział w treningu, który da się utrzymać.' },
+    ],
+    takeaways: ['Rytm, który da się utrzymać.', 'Patrz na intensywność każdego treningu.', 'Regeneracja wspiera postęp.', 'Przy kontuzji albo zdrowiu idź po odpowiednią poradę.'],
+    faqs: [
+      { question: 'Czy mogę boksować codziennie?', answer: 'Niektórzy trenują często. Na start budujemy stopniowo i liczymy regenerację oraz intensywność.' },
+      { question: 'Czy jeden trening w tygodniu ma sens?', answer: 'Tak. Regularnie raz w tygodniu może być sensownym startem, zwłaszcza kiedy między treningami powtarzasz proste rzeczy.' },
+    ],
+  },
+  'boxing-training-mistakes': {
+    category: 'Dla początkujących',
+    title: 'Błędy początkujących w boksie',
+    description: 'Siła przed równowagą, krzyżowanie stóp, opuszczona garda i kopiowanie trudnych ćwiczeń za wcześnie.',
+    h1: 'Częste błędy na starcie',
+    standfirst: 'Prowadzę trening dla początkujących w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Jedna korekta naraz, po angielsku albo po polsku. 60 minut, 1 na 1: £50. Częste błędy: siła przed równowagą, ignorowanie stóp, opuszczanie rąk, trudne kombinacje za wcześnie. Błędy są częścią nauki. Najpierw stabilna postawa, czysta droga ręki i powrót do gardy. Klipy w sieci rzadko pokazują pracę przed ostatnią kombinacją. Upraszczam ćwiczenie i mówię, co ćwiczyć najpierw.',
+    sections: [
+      { heading: 'Za wczesna siła', body: 'Siła bez równowagi daje bałagan. Zaczynamy od stabilnej postawy, czystej drogi ręki i powrotu do gardy. Szybkość i siła później.' },
+      { heading: 'Zapomniane stopy', body: 'Łatwo patrzeć tylko na ręce. Krzyżowanie stóp, zbyt duże pochylenie albo cios bez równowagi utrudnia kombinację.' },
+      { heading: 'Kopiowanie bez bazy', body: 'Klipy inspirują, ale rzadko tłumaczą, co było wcześniej. Upraszczam ćwiczenie i mówię, co jest pierwsze.' },
+    ],
+    takeaways: ['Najpierw równowaga, potem siła.', 'Nie ignoruj pracy nóg.', 'Ręce wracają do gardy.', 'Proste umiejętności przed trudnymi kombinacjami.'],
+    faqs: [
+      { question: 'Czy błędy znaczą, że mi nie idzie?', answer: 'Nie. Błędy są częścią nauki nowego ruchu. Korekta pomaga je poprawiać.' },
+      { question: 'Jak pomaga trening 1 na 1?', answer: 'Widzę szczegóły, które trudno zauważyć samemu. Daję jedną jasną korektę naraz.' },
+    ],
+  },
+  'boxing-fitness-workout': {
+    category: 'Fitness bokserski',
+    title: 'Trening fitnessu bokserskiego',
+    description: 'Rozgrzewka, prosta technika, rundy, regeneracja i stopniowy postęp.',
+    h1: 'Co robi użyteczny trening fitnessu bokserskiego',
+    standfirst: 'Prowadzę treningi fitnessu bokserskiego w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Po angielsku albo po polsku. 60 minut, 1 na 1: £50. Prosty układ: rozgrzewka, technika, praca na czas, stopniowe wyciszenie. Na start: podstawowa walka z cieniem, lekka praca nóg i tarcze, które prowadzę. Sparing nie jest wymagany. Większa objętość nie pomaga, jeśli sypie się ruch. Postęp: czystsza technika, odrobina więcej czasu albo większa regularność. Prowadzona godzina pomaga nie zrobić za dużo za wcześnie.',
+    sections: [
+      { heading: 'Jasny układ', body: 'Cztery części: rozgrzewka, technika, praca na czas, wyciszenie. Wiesz, po co jest każde ćwiczenie.' },
+      { heading: 'Zostań przy tym, co umiesz', body: 'Podstawowa walka z cieniem, lekka praca nóg, tarcze prowadzone przeze mnie. Trudniejsze kombinacje i bardzo intensywne rundy dopiero, kiedy baza jest gotowa.' },
+      { heading: 'Jakość, nie objętość', body: 'Idziesz do przodu, czyszcząc technikę, dokładając trochę czasu, zmieniając przerwy albo będąc regularnym. Więcej objętości nie jest lepsze, jeśli sypie się ruch.' },
+    ],
+    takeaways: ['Rozgrzewka, umiejętność, rundy, regeneracja.', 'Ćwiczenia pod poziom.', 'Jakość powtórzeń przed objętością.', 'Budujemy stopniowo.'],
+    faqs: [
+      { question: 'Czy da się robić fitness bokserski bez sparingu?', answer: 'Tak. Trening na formę i technikę nie wymaga sparingu.' },
+      { question: 'Czy prowadzony trening jest lepszy na start?', answer: 'Tak. Pomaga nauczyć się użytecznego ruchu i nie zrobić za dużo za wcześnie.' },
+    ],
+  },
+  'boxing-coaching-english-polish': {
+    category: 'Poradnik praktyczny',
+    title: 'Trening po angielsku i po polsku',
+    description: 'Trening boksu 1 na 1 w Belvedere po angielsku i po polsku. Forma, technika i pewność siebie.',
+    h1: 'Trening boksu po angielsku i po polsku Belvedere',
+    standfirst: 'Prowadzę trening boksu po angielsku i po polsku w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Format 1 na 1 jest ten sam, niezależnie od języka. Jestem 3-krotnym mistrzem Londynu i aktywnym zawodnikiem. 60 minut: £50. Pakiet 5 treningów: £200, do wykorzystania w ciągu 6 tygodni. Język nie zmienia ceny. O cel, wskazówki i o to, co zabrać, pytasz w języku, który jest naturalny. Napisz na WhatsAppie po angielsku albo po polsku i zapytaj o termin. Trening może iść w podstawy, fitness bokserski, tarcze albo technikę. Nie ma osobnego pakietu za język.',
+    sections: [
+      { heading: 'Pytaj w swoim języku', body: 'Prowadzę trening po angielsku i po polsku. Łatwiej powiedzieć cel, zrozumieć wskazówki i zadać pytania przed pierwszym treningiem.' },
+      { heading: 'Ten sam format', body: 'Zostaje 1 na 1, pod Twój poziom. Podstawy, fitness bokserski, tarcze albo technika. Innego pakietu i innej ceny za język nie ma.' },
+      { heading: 'Umów się na WhatsAppie', body: 'Napisz po angielsku albo po polsku, nad czym chcesz pracować, i zapytaj o termin w Belvedere. Ten sam trening jest u [trenera boksu w Belvedere](/boxing-coach-belvedere) i u [trenera boksu w Bexley](/boxing-coach-bexley).' },
+    ],
+    takeaways: ['Po angielsku i po polsku.', 'Treningi 1 na 1, 60 minut.', 'Możesz zacząć od zera.', 'Rezerwacja przez WhatsApp.'],
+    faqs: [
+      { question: 'Czy możemy trenować po polsku?', answer: 'Tak. Trening jest po polsku i po angielsku.' },
+      { question: 'Czy język zmienia cenę?', answer: 'Nie. Ceny treningów 1 na 1 są takie same.' },
+    ],
+  },
+}
