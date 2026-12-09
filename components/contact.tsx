@@ -213,8 +213,8 @@ export function Contact() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground mb-1">Email</h3>
-                  <a href="mailto:as.boxingfitness@icloud.com" className="text-muted-foreground hover:text-primary transition-colors break-all">
-                    as.boxingfitness@icloud.com
+                  <a href="mailto:adamsipika6@gmail.com" className="text-muted-foreground hover:text-primary transition-colors break-all">
+                    adamsipika6@gmail.com
                   </a>
                 </div>
               </div>

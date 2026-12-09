@@ -20,7 +20,7 @@ const socialLinks = [
   { href: "https://instagram.com/as.boxingfitness", icon: Instagram, label: "Instagram" },
   { href: "https://wa.me/447946497738", icon: MessageCircle, label: "WhatsApp" },
   { href: "tel:+447946497738", icon: Phone, label: "Phone" },
-  { href: "mailto:as.boxingfitness@icloud.com", icon: Mail, label: "Email" },
+  { href: "mailto:adamsipika6@gmail.com", icon: Mail, label: "Email" },
 ]
 
 export function Footer() {

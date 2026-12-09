@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 
-const CONTACT_EMAIL = "as.boxingfitness@icloud.com"
+const CONTACT_EMAIL = "adamsipika6@gmail.com"
 
 type ContactPayload = {
   name?: string
