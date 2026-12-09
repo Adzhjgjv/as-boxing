@@ -69,6 +69,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
               href={createWhatsAppLink(getBookingMessages(locale).firstSession)}
               target="_blank"
               rel="noopener noreferrer"
+              data-wa-location="hero"
               className="bg-primary text-primary-foreground px-8 py-4 text-lg font-semibold uppercase tracking-wider hover:bg-primary/90 transition-all duration-300 text-center inline-flex items-center justify-center gap-2 group"
             >
               {copy.cta}

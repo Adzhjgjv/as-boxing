@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 
+import { SiteAnalytics } from '@/components/site-analytics'
 import { inter, oswald } from '@/lib/fonts'
 import '../globals.css'
 
@@ -72,6 +73,7 @@ export default function RootLayout({
       <body className={`${inter.variable} ${oswald.variable} font-sans antialiased`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        <SiteAnalytics />
       </body>
     </html>
   )
