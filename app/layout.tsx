@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: '%s | AS Boxing & Fitness',
   },
   description:
-    'Personal trainer in Bexley: boxing 1-to-1 coaching at Belvedere Boxing Club, Belvedere. 3x London Champion, English and Polish. From £50. Book on WhatsApp.',
+    'Personal trainer for Bexley: strength, fat loss and beginner sessions at a gym in Erith, and boxing at Belvedere Boxing Club. From £50. Book on WhatsApp.',
   alternates: {
     canonical: '/',
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: 'AS Boxing & Fitness',
     title: 'Personal Trainer Bexley | AS Boxing & Fitness',
     description:
-      'Personal trainer in Bexley: boxing 1-to-1 coaching at Belvedere Boxing Club, Belvedere. 3x London Champion, English and Polish. From £50. Book on WhatsApp.',
+      'Personal trainer for Bexley: strength, fat loss and beginner sessions at a gym in Erith, and boxing at Belvedere Boxing Club. From £50. Book on WhatsApp.',
     images: [
       {
         url: '/image.webp',
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Personal Trainer Bexley | AS Boxing & Fitness',
     description:
-      'Personal trainer in Bexley: 1-to-1 boxing coaching at Belvedere Boxing Club. From £50. Book on WhatsApp.',
+      'Personal trainer for Bexley: strength, fat loss and beginner sessions at a gym in Erith, and boxing at Belvedere Boxing Club. From £50. Book on WhatsApp.',
     images: ['/image.webp'],
   },
   robots: {

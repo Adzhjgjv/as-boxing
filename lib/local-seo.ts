@@ -34,10 +34,8 @@ export const coachCredentials =
 const pureGymName = 'PureGym Erith'
 const pureGymAddress = 'Riverside Shopping Centre, Unit 13, Erith DA8 1RG'
 
-/** Hero sentence. Names PureGym only when SHOW_PUREGYM is true. */
-export const heroPureGymSentence = SHOW_PUREGYM
-  ? 'Boxing sessions at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA; boxing and gym personal training at PureGym Erith.'
-  : 'Boxing sessions at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA.'
+export const heroIntro =
+  'AS Boxing & Fitness is a personal trainer for Bexley, Erith and Belvedere. Gym sessions for strength, fat loss or your first steps in training take place in Erith, with boxing added if you want it. Boxing sessions also run at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Your coach is a Level 3 Personal Trainer and GB Boxing Tutor, a 3x London Champion and an active competitor, and coaches in English and Polish. Sessions start at £50. Book on WhatsApp.'
 
 /** About and contact. Empty when SHOW_PUREGYM is false, so no gym-PT claim remains. */
 export const pureGymTrainsClientsLine = SHOW_PUREGYM
@@ -47,10 +45,22 @@ export const pureGymTrainsClientsLine = SHOW_PUREGYM
 /** Boxing at Belvedere. Does not claim gym training there, and does not say it is the only venue. */
 export const whereSessionsSentence = `Boxing sessions are at ${businessAddressLine}, by appointment.`
 
-/** Homepage location FAQ. Names PureGym only when SHOW_PUREGYM is true. */
+/** Homepage location FAQ. The PureGym name is omitted when SHOW_PUREGYM is false. */
 export const homepageLocationAnswer = SHOW_PUREGYM
-  ? `Boxing sessions are at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, by appointment. Boxing and gym personal training are at ${pureGymName}, ${pureGymAddress}.`
-  : whereSessionsSentence
+  ? `Gym personal training is at ${pureGymName}, ${pureGymAddress}. Boxing sessions are at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, and boxing can be added to gym sessions in Erith. Juniors sessions are at Belvedere Boxing Club only.`
+  : 'Gym personal training is at a gym in Erith. Boxing sessions are at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Juniors sessions are at Belvedere Boxing Club only.'
+
+export const erithLocationLine = SHOW_PUREGYM
+  ? "Sessions take place at PureGym Erith, where I'm a licensed personal trainer. This is my own service and isn't run by PureGym."
+  : 'Sessions take place at a gym in Erith. Message on WhatsApp for the exact location and what you need to train there.'
+
+export const erithMembershipQuestion = SHOW_PUREGYM
+  ? 'Do I need a PureGym membership?'
+  : 'What do I need to train there?'
+
+export const erithMembershipAnswer = SHOW_PUREGYM
+  ? 'Yes. To train at PureGym Erith you need a PureGym membership or a day pass.'
+  : 'Message on WhatsApp for what you need to train there.'
 
 /** Empty when SHOW_PUREGYM is false. */
 export const gymTrainingVenueNote = SHOW_PUREGYM
@@ -135,13 +145,13 @@ export const areaServed = [
 export const areaPageLinks = [
   { href: '/boxing-coach-bexley', label: 'boxing coach in Bexley' },
   { href: '/boxing-coach-belvedere', label: 'boxing coach in Belvedere' },
-  { href: '/boxing-personal-trainer-erith', label: 'boxing personal trainer in Erith' },
+  { href: '/personal-trainer-erith', label: 'personal trainer in Erith' },
 ] as const
 
 export const footerAreaLinks = [
   { href: '/boxing-coach-bexley', label: 'Boxing Coach Bexley' },
   { href: '/boxing-coach-belvedere', label: 'Boxing Coach Belvedere' },
-  { href: '/boxing-personal-trainer-erith', label: 'Boxing Personal Trainer Erith' },
+  { href: '/personal-trainer-erith', label: 'Personal Trainer Erith' },
 ] as const
 
 export const footerPageLinks = [
@@ -262,8 +272,32 @@ export function professionalServiceSchema() {
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Boxing personal training sessions',
-      itemListElement: sessionOffers,
+      name: 'Personal training and boxing',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          price: '50',
+          priceCurrency: 'GBP',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Strength, fat loss and beginner personal training',
+            serviceType: 'Personal training',
+            areaServed: { '@type': 'City', name: 'Erith' },
+          },
+        },
+        ...sessionOffers.map((offer) => ({
+          ...offer,
+          itemOffered: {
+            '@type': 'Service',
+            name: offer.name,
+            serviceType: 'Boxing coaching',
+            areaServed: [
+              { '@type': 'City', name: 'Belvedere' },
+              { '@type': 'AdministrativeArea', name: 'Bexley' },
+            ],
+          },
+        })),
+      ],
     },
   }
 }

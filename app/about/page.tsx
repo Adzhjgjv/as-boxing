@@ -107,7 +107,7 @@ export default function AboutPage() {
         <ul className="mt-6 space-y-3">
           <li><Link href="/boxing-coach-bexley" className="font-semibold underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing coach in Bexley</Link></li>
           <li><Link href="/boxing-coach-belvedere" className="font-semibold underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing coach in Belvedere</Link></li>
-          <li><Link href="/boxing-personal-trainer-erith" className="font-semibold underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing personal trainer in Erith</Link></li>
+          <li><Link href="/personal-trainer-erith" className="font-semibold underline decoration-primary/60 underline-offset-4 hover:text-primary">personal trainer in Erith</Link></li>
           <li><Link href="/contact" className="font-semibold underline decoration-primary/60 underline-offset-4 hover:text-primary">contact and booking</Link></li>
         </ul>
 

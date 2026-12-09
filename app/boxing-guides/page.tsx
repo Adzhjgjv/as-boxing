@@ -87,7 +87,7 @@ export default function BoxingGuidesPage() {
           <div className="max-w-3xl">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Private coaching, local facts</p>
             <h2 className="mt-3 text-3xl font-bold uppercase tracking-tight sm:text-4xl" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>Boxing guides by topic</h2>
-            <p className="mt-5 leading-8 text-muted-foreground sm:text-lg">The Bexley coach page is in the list below. Also see the <Link href="/boxing-coach-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing coach in Belvedere</Link> and the <Link href="/boxing-personal-trainer-erith" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing personal trainer in Erith</Link>.</p>
+            <p className="mt-5 leading-8 text-muted-foreground sm:text-lg">The Bexley coach page is in the list below. Also see the <Link href="/boxing-coach-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing coach in Belvedere</Link> and a <Link href="/personal-trainer-erith" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">personal trainer in Erith</Link>.</p>
           </div>
 
           <div className="mt-14 space-y-16">

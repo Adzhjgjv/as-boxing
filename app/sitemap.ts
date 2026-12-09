@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: 'https://www.asboxingfitness.com/boxing-personal-trainer-erith',
+      url: 'https://www.asboxingfitness.com/personal-trainer-erith',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,

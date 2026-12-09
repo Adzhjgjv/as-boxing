@@ -221,7 +221,7 @@ export default function BoxingCoachBelvederePage() {
               AS Boxing &amp; Fitness is for people who want focused coaching, whether you are putting on gloves for the first time, building <Link href="/boxing-fitness-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing fitness in Belvedere</Link> or improving your technique with <Link href="/one-to-one-boxing-coaching" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">1-to-1 boxing coaching</Link>. <Link href="/boxing-for-beginners-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing for beginners in Belvedere</Link> uses the same private format. See <Link href="/boxing-coaching-prices" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing personal training prices</Link> and <Link href="/boxing-padwork-training" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing padwork training</Link>.
             </p>
             <p>
-              Clients come from Belvedere, Bexley and Erith. You book a private appointment on WhatsApp, and the hour follows your goal. See the <Link href="/" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">personal trainer in Bexley</Link>.
+              Clients come from Belvedere, Bexley and Erith. You book a private boxing appointment on WhatsApp, and the hour follows your goal. See the <Link href="/" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">personal trainer in Bexley</Link>. Gym personal training is also available in Erith. See a <Link href="/personal-trainer-erith" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">personal trainer in Erith</Link>.
             </p>
           </div>
         </div>
@@ -312,7 +312,6 @@ export default function BoxingCoachBelvederePage() {
           </h2>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             <li><Link href="/boxing-coach-bexley" className="font-semibold leading-7 text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing coach in Bexley</Link></li>
-            <li><Link href="/boxing-personal-trainer-erith" className="font-semibold leading-7 text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing personal trainer in Erith</Link></li>
             <li><Link href="/about" className="font-semibold leading-7 text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">about your coach</Link></li>
           </ul>
         </div>

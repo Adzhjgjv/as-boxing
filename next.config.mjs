@@ -26,6 +26,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/boxing-personal-trainer-erith',
+        destination: '/personal-trainer-erith',
+        permanent: true,
+      },
+      {
+        source: '/boxing-personal-trainer-erith/',
+        destination: '/personal-trainer-erith',
+        permanent: true,
+      },
+      {
         source: '/:path+/',
         destination: '/:path+',
         permanent: true,

@@ -30,7 +30,7 @@ export const homepageFaqs = [
   {
     question: 'What sessions can I book?',
     answer:
-      `At Belvedere Boxing Club the sessions are 1-to-1 boxing, boxing for beginners, boxing fitness and conditioning through boxing, 2-to-1, small groups and juniors. A 2-to-1 session is £70 per hour. Small groups (3+): from £90 per session for the whole group. Sessions for juniors are available. No age range or junior price is listed. Sessions are booked by appointment on WhatsApp, and sparring is not required. Beginners are welcome. ${gymTrainingVenueNote}`.trim(),
+      `At Belvedere Boxing Club the sessions are 1-to-1 boxing, boxing for beginners, boxing fitness and conditioning through boxing, 2-to-1 and small groups. Juniors sessions are at Belvedere Boxing Club only. No age range or junior price is listed. A 2-to-1 session is £70 per hour. Small groups (3+): from £90 per session for the whole group. Sessions are booked by appointment on WhatsApp, and sparring is not required. Beginners are welcome. ${gymTrainingVenueNote}`.trim(),
   },
   {
     question: 'Do you coach juniors?',

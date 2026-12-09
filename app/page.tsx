@@ -23,16 +23,16 @@ export const metadata: Metadata = {
     absolute: homepageTitle,
   },
   description:
-    'Personal trainer in Bexley: boxing 1-to-1 coaching at Belvedere Boxing Club, Belvedere. 3x London Champion, English and Polish. From £50. Book on WhatsApp.',
+    'Personal trainer for Bexley: strength, fat loss and beginner sessions at a gym in Erith, and boxing at Belvedere Boxing Club. From £50. Book on WhatsApp.',
   openGraph: {
     title: homepageTitle,
     description:
-      'Personal trainer in Bexley: boxing 1-to-1 coaching at Belvedere Boxing Club, Belvedere. 3x London Champion, English and Polish. From £50. Book on WhatsApp.',
+      'Personal trainer for Bexley: strength, fat loss and beginner sessions at a gym in Erith, and boxing at Belvedere Boxing Club. From £50. Book on WhatsApp.',
   },
   twitter: {
     title: homepageTitle,
     description:
-      'Personal trainer in Bexley: 1-to-1 boxing coaching at Belvedere Boxing Club. From £50. Book on WhatsApp.',
+      'Personal trainer for Bexley: strength, fat loss and beginner sessions at a gym in Erith, and boxing at Belvedere Boxing Club. From £50. Book on WhatsApp.',
   },
 }
 
@@ -49,7 +49,7 @@ const faqSchema = {
     name: faq.question,
     acceptedAnswer: {
       '@type': 'Answer',
-      text: faq.answer,
+      text: faq.answer.replaceAll('PureGym Erith', 'a gym in Erith').replaceAll('PureGym', 'the gym'),
     },
   })),
 }
