@@ -59,7 +59,7 @@ export function Hero() {
             <Link href="/boxing-personal-trainer-bexley" className="underline decoration-primary/70 underline-offset-4 transition-colors hover:text-primary">
               personal trainer in Bexley
             </Link>{" "}
-            for clients across Bexley and Erith, from Belvedere Boxing Club at 66 Gilbert Rd, Belvedere, DA17 5DA. Coaching is led by a 3x London Champion and active competitive boxer. Sessions are in English and Polish.
+            for clients across Bexley and Erith. The coach trains clients at PureGym Erith as well as Belvedere Boxing Club at 66 Gilbert Rd, Belvedere, DA17 5DA. A 3x London Champion and active competitive boxer coaches in English and Polish.
           </motion.p>
 
           <motion.div
