@@ -32,7 +32,6 @@ export const coachCredentials =
   'Your coach is a 3x London Champion and an active competitive boxer, No. 2 in England in 2023, with 40+ fights. Wins include King of the Ring, a big boxing cup in Sweden, and the Capital Cup. Your coach is a Level 3 Personal Trainer and a GB Boxing Tutor, and is fully insured.'
 
 const pureGymName = 'PureGym Erith'
-const pureGymAddress = 'Riverside Shopping Centre, Unit 13, Erith DA8 1RG'
 
 export const heroIntro =
   'AS Boxing & Fitness is a personal trainer for Bexley, Erith and Belvedere. Gym sessions for strength, fat loss or your first steps in training take place in Erith, with boxing added if you want it. Boxing sessions also run at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Your coach is a Level 3 Personal Trainer and GB Boxing Tutor, a 3x London Champion and an active competitor, and coaches in English and Polish. Sessions start at £50. Book on WhatsApp.'
@@ -47,7 +46,7 @@ export const whereSessionsSentence = `Boxing sessions are at ${businessAddressLi
 
 /** Homepage location FAQ. The PureGym name is omitted when SHOW_PUREGYM is false. */
 export const homepageLocationAnswer = SHOW_PUREGYM
-  ? `Gym personal training is at ${pureGymName}, ${pureGymAddress}. Boxing sessions are at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, and boxing can be added to gym sessions in Erith. Juniors sessions are at Belvedere Boxing Club only.`
+  ? `Gym personal training is at ${pureGymName}. Boxing sessions are at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, and boxing can be added to gym sessions in Erith. Juniors sessions are at Belvedere Boxing Club only.`
   : 'Gym personal training is at a gym in Erith. Boxing sessions are at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Juniors sessions are at Belvedere Boxing Club only.'
 
 export const erithLocationLine = SHOW_PUREGYM
