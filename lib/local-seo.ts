@@ -39,7 +39,7 @@ export const heroIntro =
 
 /** About and contact. Empty when SHOW_PUREGYM is false, so no gym-PT claim remains. */
 export const pureGymTrainsClientsLine = SHOW_PUREGYM
-  ? `Boxing sessions at Belvedere Boxing Club; boxing and gym personal training at ${pureGymName}, ${pureGymAddress}.`
+  ? `Boxing sessions at Belvedere Boxing Club; boxing and gym personal training at ${pureGymName}.`
   : ''
 
 /** Boxing at Belvedere. Does not claim gym training there, and does not say it is the only venue. */
