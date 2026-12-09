@@ -32,7 +32,7 @@ const galleryImages = [
   },
   {
     src: "/gallery-5.jpg",
-    alt: "Sparring session in the gym",
+    alt: "Sparring session",
     className: "col-span-1 row-span-1",
     focus: "center",
   },

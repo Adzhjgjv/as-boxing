@@ -8,13 +8,12 @@ import { PictureImage } from "@/components/picture-image"
 import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
 
 const navLinks = [
-  { href: "/#about", label: "About" },
-  { href: "/#services", label: "Services" },
-  { href: "/boxing-personal-trainer-bexley", label: "Personal Trainer" },
+  { href: "/", label: "Home" },
+  { href: "/boxing-coaching-prices", label: "Services & Pricing" },
+  { href: "/about", label: "About" },
   { href: "/boxing-guides", label: "Guides" },
-  { href: "/#achievements", label: "Results" },
   { href: "/#testimonials", label: "Reviews" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ]
 
 export function Navbar() {
@@ -71,29 +70,23 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors uppercase tracking-wider"
+                className="text-xs xl:text-sm font-medium text-muted-foreground hover:text-primary transition-colors uppercase tracking-wider"
               >
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/boxing-coach-belvedere"
-              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors uppercase tracking-wider"
-            >
-              Boxing Coach
-            </Link>
             <a
               href={createWhatsAppLink(bookingMessages.general)}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-primary text-primary-foreground px-6 py-2.5 text-sm font-semibold uppercase tracking-wider hover:bg-primary/90 transition-colors"
             >
-              Book Now
+              Book on WhatsApp
             </a>
           </div>
 
@@ -128,13 +121,6 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-              <Link
-                href="/boxing-coach-belvedere"
-                className="block text-sm font-medium text-muted-foreground hover:text-primary transition-colors uppercase tracking-wider py-2"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Boxing Coach
-              </Link>
               <a
                 href={createWhatsAppLink(bookingMessages.general)}
                 target="_blank"
@@ -142,7 +128,7 @@ export function Navbar() {
                 className="block bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold uppercase tracking-wider text-center hover:bg-primary/90 transition-colors mt-4"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Book Now
+                Book on WhatsApp
               </a>
             </div>
           </motion.div>

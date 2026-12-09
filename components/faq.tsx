@@ -17,14 +17,10 @@ export function Faq() {
         </div>
         <div className="divide-y divide-border border-y border-border">
           {homepageFaqs.map((faq) => (
-            <details key={faq.question} className="group py-5">
-              <summary className="cursor-pointer list-none pr-8 text-lg font-semibold marker:hidden">
-                <span className="relative block after:absolute after:right-0 after:top-1/2 after:text-primary after:content-['+'] group-open:after:content-['−']">
-                  {faq.question}
-                </span>
-              </summary>
-              <p className="max-w-3xl pt-4 leading-7 text-muted-foreground">{faq.answer}</p>
-            </details>
+            <div key={faq.question} className="py-5">
+              <h3 className="text-lg font-semibold">{faq.question}</h3>
+              <p className="max-w-3xl pt-3 leading-7 text-muted-foreground">{faq.answer}</p>
+            </div>
           ))}
         </div>
       </div>

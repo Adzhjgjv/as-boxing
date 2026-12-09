@@ -6,7 +6,8 @@ import { Check, ChevronRight, MapPin, MessageCircle } from 'lucide-react'
 import { Footer } from '@/components/footer'
 import { MobileBooking } from '@/components/mobile-booking'
 import { Navbar } from '@/components/navbar'
-import { areaPageLinks, areaServed, originalTitleSlugs, pageLocalRole, professionalServiceSchema, servicesInArea } from '@/lib/local-seo'
+import { Pricing } from '@/components/pricing'
+import { areaPageLinks, areaServed, businessAddressLine, pageLocalRole, servicesInArea, sessionOffers, trainingPackages } from '@/lib/local-seo'
 import { seoPageBySlug, seoPages } from '@/lib/seo-pages'
 import { bookingMessages, createWhatsAppLink } from '@/lib/whatsapp'
 
@@ -27,10 +28,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const url = `https://www.asboxingfitness.com/${page.slug}`
-  const useOriginalTitle = originalTitleSlugs.has(page.slug)
 
   return {
-    title: useOriginalTitle ? page.title : { absolute: page.title },
+    title: page.title,
     description: page.description,
     alternates: { canonical: `/${page.slug}` },
     openGraph: {
@@ -96,9 +96,16 @@ export default async function SeoPage({ params }: PageProps) {
   const bookingLink = createWhatsAppLink(bookingMessages.firstSession)
   const relatedPages = page.related.map((relatedSlug) => seoPageBySlug[relatedSlug]).filter(Boolean)
   const localRole = pageLocalRole(page)
-  const localLinks = (localRole === 'area' ? servicesInArea : localRole === 'service' ? areaPageLinks : []).filter(
-    (link) => link.href !== `/${page.slug}`,
+  const isMoneyPage = page.kind === 'service'
+  const crumbLabel = page.slug === 'boxing-coaching-prices' ? 'Services and pricing' : page.h1
+  const pageText = [page.standfirst, ...page.sections.map((section) => section.body), ...page.faqs.map((faq) => faq.answer)].join(' ')
+  const localLinks = (localRole === 'area' ? servicesInArea : localRole === 'service' ? areaPageLinks : areaPageLinks).filter(
+    (link) => link.href !== `/${page.slug}` && !pageText.includes(`(${link.href})`),
   )
+  const serviceArea =
+    page.slug === 'boxing-coach-bexley'
+      ? [{ '@type': 'AdministrativeArea', name: 'Bexley' }]
+      : areaServed
   const contentSchema =
     page.kind === 'service'
       ? {
@@ -107,17 +114,11 @@ export default async function SeoPage({ params }: PageProps) {
           '@id': `${pageUrl}#service`,
           name: page.h1,
           description: page.description,
-          serviceType: 'Private boxing coaching',
+          serviceType: 'Boxing personal training',
           url: pageUrl,
           provider: { '@id': 'https://www.asboxingfitness.com/#business' },
-          areaServed,
-          offers: {
-            '@type': 'Offer',
-            price: '50',
-            priceCurrency: 'GBP',
-            description: '60-minute one-to-one private boxing coaching session',
-            url: bookingLink,
-          },
+          areaServed: serviceArea,
+          offers: sessionOffers,
         }
       : {
           '@context': 'https://schema.org',
@@ -135,11 +136,16 @@ export default async function SeoPage({ params }: PageProps) {
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.asboxingfitness.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Boxing guides', item: 'https://www.asboxingfitness.com/boxing-guides' },
-      { '@type': 'ListItem', position: 3, name: page.h1, item: pageUrl },
-    ],
+    itemListElement: isMoneyPage
+      ? [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.asboxingfitness.com/' },
+          { '@type': 'ListItem', position: 2, name: crumbLabel, item: pageUrl },
+        ]
+      : [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.asboxingfitness.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Boxing guides', item: 'https://www.asboxingfitness.com/boxing-guides' },
+          { '@type': 'ListItem', position: 3, name: page.h1, item: pageUrl },
+        ],
   }
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -154,11 +160,8 @@ export default async function SeoPage({ params }: PageProps) {
   return (
     <main className="min-h-screen pb-16 lg:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contentSchema) }} />
-      {localRole === 'area' ? (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', ...professionalServiceSchema() }) }} />
-      ) : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      {page.kind === 'faq' ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} /> : null}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Navbar />
 
       <section className="relative overflow-hidden border-b border-border pt-36 sm:pt-44">
@@ -166,10 +169,19 @@ export default async function SeoPage({ params }: PageProps) {
         <div className="relative mx-auto max-w-5xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             <Link href="/" className="transition-colors hover:text-primary">Home</Link>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-            <Link href="/boxing-guides" className="transition-colors hover:text-primary">Boxing guides</Link>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="text-primary">{page.category}</span>
+            {isMoneyPage ? (
+              <>
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="text-primary">{crumbLabel}</span>
+              </>
+            ) : (
+              <>
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <Link href="/boxing-guides" className="transition-colors hover:text-primary">Boxing guides</Link>
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="text-primary">{page.category}</span>
+              </>
+            )}
           </nav>
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary sm:text-sm">
             <MapPin className="h-4 w-4" aria-hidden="true" />
@@ -219,12 +231,10 @@ export default async function SeoPage({ params }: PageProps) {
               <h2 className="mt-3 text-3xl font-bold uppercase tracking-tight sm:text-4xl" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>Before you book</h2>
               <div className="mt-7 divide-y divide-border border-y border-border">
                 {page.faqs.map((faq) => (
-                  <details key={faq.question} className="group py-5">
-                    <summary className="cursor-pointer list-none pr-8 text-lg font-semibold marker:hidden">
-                      <span className="relative block after:absolute after:right-0 after:top-1/2 after:text-primary after:content-['+'] group-open:after:content-['−']">{faq.question}</span>
-                    </summary>
-                    <p className="max-w-3xl pt-4 leading-7 text-muted-foreground">{faq.answer}</p>
-                  </details>
+                  <div key={faq.question} className="py-5">
+                    <h3 className="text-lg font-semibold">{faq.question}</h3>
+                    <p className="max-w-3xl pt-3 leading-7 text-muted-foreground">{faq.answer}</p>
+                  </div>
                 ))}
               </div>
             </section>
@@ -243,11 +253,6 @@ export default async function SeoPage({ params }: PageProps) {
                       </Link>
                     </li>
                   ))}
-                  {localRole === 'service' ? (
-                    <li>
-                      <span className="inline-flex font-semibold leading-7 text-foreground">Erith</span>
-                    </li>
-                  ) : null}
                 </ul>
               </section>
             ) : null}
@@ -256,12 +261,16 @@ export default async function SeoPage({ params }: PageProps) {
           <aside className="border border-border bg-card p-6 lg:sticky lg:top-32">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Private coaching</p>
             <h2 className="mt-3 text-3xl font-bold uppercase leading-none" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>Train with Adam</h2>
-            <p className="mt-4 leading-7 text-muted-foreground">1-to-1 boxing coaching at 66 Gilbert Rd, Belvedere, DA17 5DA. Beginner-friendly, appointment-based and available in English and Polish.</p>
+            <p className="mt-4 leading-7 text-muted-foreground">1-to-1 coaching at {businessAddressLine}. Beginners are welcome. Sessions are by appointment, in English and Polish.</p>
             <dl className="mt-6 space-y-3 border-y border-border py-5 text-sm">
-              <div className="flex items-start justify-between gap-4"><dt className="text-muted-foreground">Single session</dt><dd className="font-semibold">£50 / 60 min</dd></div>
-              <div className="flex items-start justify-between gap-4"><dt className="text-muted-foreground">2-to-1 session</dt><dd className="font-semibold">£70 / hour</dd></div>
-              <div className="flex items-start justify-between gap-4"><dt className="text-muted-foreground">Five sessions</dt><dd className="font-semibold">£200</dd></div>
+              {trainingPackages.map((item) => (
+                <div key={item.id} className="flex items-start justify-between gap-4">
+                  <dt className="text-muted-foreground">{item.name}</dt>
+                  <dd className="text-right font-semibold">{item.id === 'group' ? 'from £90 per session for the whole group' : item.price}</dd>
+                </div>
+              ))}
             </dl>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">Use a block of 5 within 6 weeks. Use a block of 10 within 12 weeks.</p>
             <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex w-full items-center justify-center gap-2 bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary/90">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               Message on WhatsApp
@@ -287,6 +296,8 @@ export default async function SeoPage({ params }: PageProps) {
           </div>
         </section>
       ) : null}
+
+      {page.slug === 'boxing-coaching-prices' || page.slug === 'boxing-coach-bexley' ? <Pricing /> : null}
 
       <Footer />
       <MobileBooking />

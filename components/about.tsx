@@ -4,7 +4,8 @@ import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef } from "react"
 import { Shield, BadgeCheck, Dumbbell, Users } from "lucide-react"
-import { businessAddressLine, businessName } from "@/lib/local-seo"
+import Link from "next/link"
+import { businessAddressLine, businessName, gymTrainingVenueNote } from "@/lib/local-seo"
 
 const features = [
   {
@@ -19,8 +20,10 @@ const features = [
   },
   {
     icon: Dumbbell,
-    title: "Fitness & Weight Loss",
-    description: "Boxing is one of the best full-body workouts there is. Sessions are hard work, but you'll see the results fast.",
+    title: "Boxing fitness",
+    description: gymTrainingVenueNote
+      ? `Boxing at Belvedere is pads and rounds. ${gymTrainingVenueNote}`
+      : "Boxing at Belvedere is a full-body workout through pads and rounds.",
   },
   {
     icon: Users,
@@ -39,8 +42,8 @@ export function About() {
         <div ref={ref} className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Video */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
             className="relative"
           >
@@ -56,7 +59,7 @@ export function About() {
               </video>
               <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
             </div>
-            <div className="absolute -bottom-6 -right-6 bg-primary p-6 sm:p-8">
+            <div className="absolute bottom-3 right-3 bg-primary p-6 sm:-bottom-6 sm:-right-6 sm:p-8">
               <div className="text-4xl sm:text-5xl font-bold text-primary-foreground" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
                 40+
               </div>
@@ -68,8 +71,8 @@ export function About() {
 
           {/* Content */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <span className="text-primary font-semibold uppercase tracking-[0.3em] text-sm">
@@ -86,10 +89,13 @@ export function About() {
                 Train with a 3x London Champion and active competitive boxer based in Belvedere, Bexley. Your coach has had 40+ fights and is still competing, which means the coaching is current, practical and grounded in real experience. Wins include King of the Ring, a big boxing cup in Sweden, and the Capital Cup.
               </p>
               <p>
-                Coaching is about sharing what competition has taught — not just the techniques, but the mindset and the work ethic that goes with it. Whether you want to get fit, lose weight, learn to box properly, or just do something different, sessions are put together to actually challenge you.
+                Coaching is about sharing what competition has taught — not just the techniques, but the mindset and the work ethic that goes with it. Boxing sessions are for learning to box and getting fitter through boxing. {gymTrainingVenueNote}
               </p>
               <p className="text-foreground font-medium">
-                {businessName}, {businessAddressLine}. Coaching in English and Polish.
+                {businessName}, {businessAddressLine}.{" "}
+                <Link href="/about" className="underline decoration-primary/70 underline-offset-4 hover:text-primary">
+                  about your coach
+                </Link>
               </p>
             </div>
 

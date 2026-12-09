@@ -5,64 +5,16 @@ import { useInView } from "framer-motion"
 import { useRef } from "react"
 import { Check } from "lucide-react"
 import Link from "next/link"
+import { trainingPackages, type TrainingPackageId } from "@/lib/local-seo"
 import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
 
-const pricingPlans = [
-  {
-    name: "Single Session",
-    price: "£50",
-    period: "per session",
-    description: "A full 1-to-1 coaching session — perfect for trying it out or training on a flexible schedule.",
-    features: [
-      "60-minute 1-to-1 session",
-      "Personalised coaching",
-      "Technique & fitness assessment",
-      "Flexible scheduling",
-      "Suitable for all levels",
-    ],
-    popular: false,
-    cta: "Book a Session",
-    bookingMessage: bookingMessages.singleSession,
-    href: "/boxing-coaching-prices",
-    linkText: "a 60-minute 1-to-1 session",
-  },
-  {
-    name: "2-to-1 Session",
-    price: "£70",
-    period: "per hour",
-    description: "Two people in the session. The hourly rate is £70.",
-    features: [
-      "£70 per hour",
-      "Two people training together",
-      "Personalised coaching",
-      "Flexible scheduling",
-    ],
-    popular: false,
-    cta: "Book 2-to-1",
-    bookingMessage: bookingMessages.twoToOne,
-    href: "/boxing-coaching-prices",
-    linkText: "2-to-1 boxing training",
-  },
-  {
-    name: "5-Session Bundle",
-    price: "£200",
-    period: "5 sessions",
-    description: "Commit to your training and save. The best way to build real skill and see results fast.",
-    features: [
-      "5 x 60-minute 1-to-1 sessions",
-      "Structured training plan",
-      "Progress tracking",
-      "Priority booking",
-      "WhatsApp support between sessions",
-      "Save £50 vs single sessions",
-    ],
-    popular: true,
-    cta: "Get the Bundle",
-    bookingMessage: bookingMessages.fiveSessionBundle,
-    href: "/five-session-boxing-bundle",
-    linkText: "the five-session bundle",
-  },
-]
+const messageById: Record<TrainingPackageId, string> = {
+  single: bookingMessages.singleSession,
+  block5: bookingMessages.fiveSessionBundle,
+  block10: bookingMessages.tenSessionBundle,
+  two: bookingMessages.twoToOne,
+  group: bookingMessages.smallGroup,
+}
 
 export function Pricing() {
   const ref = useRef(null)
@@ -88,29 +40,32 @@ export function Pricing() {
             Personal Training Packages
           </h2>
           <p className="text-muted-foreground text-lg">
-            Straightforward pricing, no hidden extras. Pay per session or grab the bundle and save.
+            <Link
+              href="/boxing-coaching-prices"
+              className="underline decoration-primary/60 underline-offset-4 hover:text-primary"
+            >
+              boxing personal training packages and prices
+            </Link>
+            . The same five prices apply at every session.{" "}
+            <Link
+              href="/five-session-boxing-bundle"
+              className="underline decoration-primary/60 underline-offset-4 hover:text-primary"
+            >
+              five-session boxing bundle
+            </Link>
+            .
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {pricingPlans.map((plan, index) => (
+        <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3 max-w-6xl mx-auto">
+          {trainingPackages.map((plan, index) => (
             <motion.div
-              key={plan.name}
+              key={plan.id}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className={`relative bg-card border p-8 flex flex-col ${
-                plan.popular
-                  ? "border-primary"
-                  : "border-border hover:border-primary/50"
-              } transition-all duration-300`}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className="relative bg-card border border-border hover:border-primary/50 p-8 flex flex-col transition-all duration-300"
             >
-              {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary px-4 py-1 text-xs font-semibold uppercase tracking-wider text-primary-foreground whitespace-nowrap">
-                  Best Value
-                </div>
-              )}
-
               <h3
                 className="text-2xl font-bold uppercase tracking-tight mb-2"
                 style={{ fontFamily: "var(--font-oswald), sans-serif" }}
@@ -120,7 +75,7 @@ export function Pricing() {
 
               <div className="mb-4">
                 <span
-                  className="text-5xl font-bold text-primary"
+                  className={`${plan.price.length > 4 ? "text-4xl" : "text-5xl"} font-bold text-primary`}
                   style={{ fontFamily: "var(--font-oswald), sans-serif" }}
                 >
                   {plan.price}
@@ -134,13 +89,6 @@ export function Pricing() {
                 {plan.description}
               </p>
 
-              <Link
-                href={plan.href}
-                className="mb-6 inline-block text-sm font-semibold leading-snug text-muted-foreground transition-colors hover:text-primary"
-              >
-                {plan.linkText}
-              </Link>
-
               <ul className="space-y-3 mb-8 flex-1">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-3">
@@ -153,14 +101,10 @@ export function Pricing() {
               </ul>
 
               <a
-                href={createWhatsAppLink(plan.bookingMessage)}
+                href={createWhatsAppLink(messageById[plan.id])}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`block w-full py-3 text-center font-semibold uppercase tracking-wider text-sm transition-all duration-300 ${
-                  plan.popular
-                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "border border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-                }`}
+                className="block w-full py-3 text-center font-semibold uppercase tracking-wider text-sm transition-all duration-300 border border-primary text-primary hover:bg-primary hover:text-primary-foreground"
               >
                 {plan.cta}
               </a>
@@ -168,14 +112,24 @@ export function Pricing() {
           ))}
         </div>
 
-        <motion.p
+        <motion.div
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-center text-muted-foreground text-sm mt-10"
+          className="text-center mt-10"
         >
-          Small group sessions also available — get in touch for group pricing.
-        </motion.p>
+          <a
+            href={createWhatsAppLink(bookingMessages.general)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center bg-primary text-primary-foreground px-8 py-4 text-sm font-semibold uppercase tracking-wider hover:bg-primary/90 transition-colors"
+          >
+            Book on WhatsApp
+          </a>
+          <p className="text-muted-foreground text-sm mt-4">
+            Sessions for juniors are available too. No age range or junior price is listed, so message on WhatsApp to ask.
+          </p>
+        </motion.div>
       </div>
     </section>
   )

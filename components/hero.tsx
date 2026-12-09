@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion"
 import { ChevronDown } from "lucide-react"
-import Link from "next/link"
 import { PictureImage } from "@/components/picture-image"
+import { heroIntro } from "@/lib/local-seo"
 import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
 
 export function Hero() {
@@ -32,9 +32,8 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span             className="inline-block text-primary font-semibold uppercase tracking-[0.24em] sm:tracking-[0.3em] text-xs sm:text-sm mb-5 sm:mb-6"
->
-              1-to-1 Boxing Coaching · Belvedere, Bexley
+            <span className="inline-block text-primary font-semibold tracking-wide text-xs sm:text-sm mb-5 sm:mb-6">
+              Gym training in Erith · Boxing in Belvedere and Erith · Bexley
             </span>
           </motion.div>
 
@@ -55,11 +54,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-base sm:text-xl text-white/90 max-w-2xl mb-8 sm:mb-10 leading-relaxed"
           >
-            AS Boxing &amp; Fitness provides one-to-one boxing coaching and a{" "}
-            <Link href="/boxing-personal-trainer-bexley" className="underline decoration-primary/70 underline-offset-4 transition-colors hover:text-primary">
-              personal trainer in Bexley
-            </Link>{" "}
-            for clients across Bexley and Erith, from Belvedere Boxing Club at 66 Gilbert Rd, Belvedere, DA17 5DA. Coaching is led by a 3x London Champion and active competitive boxer. Sessions are in English and Polish.
+            {heroIntro}
           </motion.p>
 
           <motion.div
