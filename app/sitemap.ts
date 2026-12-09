@@ -1,53 +1,36 @@
 import type { MetadataRoute } from 'next'
 
-import { seoPages } from '@/lib/seo-pages'
+import { getSeoPages } from '@/content/seo'
+import { absoluteUrl, languageAlternates, type Locale } from '@/lib/i18n'
+
+function localizedEntries(
+  path: string,
+  changeFrequency: 'weekly' | 'monthly',
+  priority: number,
+): MetadataRoute.Sitemap {
+  const languages = languageAlternates('en', path).languages
+  return (['en', 'pl'] as const satisfies readonly Locale[]).map((locale) => ({
+    url: absoluteUrl(locale, path),
+    lastModified: new Date(),
+    changeFrequency,
+    priority,
+    alternates: { languages },
+  }))
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const corePages: MetadataRoute.Sitemap = [
-    {
-      url: 'https://www.asboxingfitness.com/',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: 'https://www.asboxingfitness.com/boxing-coach-belvedere',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: 'https://www.asboxingfitness.com/boxing-guides',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://www.asboxingfitness.com/about',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://www.asboxingfitness.com/contact',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://www.asboxingfitness.com/personal-trainer-erith',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
+  const corePages = [
+    ...localizedEntries('/', 'weekly', 1),
+    ...localizedEntries('/boxing-coach-belvedere', 'monthly', 0.9),
+    ...localizedEntries('/boxing-guides', 'weekly', 0.8),
+    ...localizedEntries('/about', 'monthly', 0.7),
+    ...localizedEntries('/contact', 'monthly', 0.7),
+    ...localizedEntries('/personal-trainer-erith', 'monthly', 0.8),
   ]
 
-  const guidePages: MetadataRoute.Sitemap = seoPages.map((page) => ({
-    url: `https://www.asboxingfitness.com/${page.slug}`,
-    lastModified: new Date(),
-    changeFrequency: page.kind === 'service' ? 'monthly' : 'weekly',
-    priority: page.kind === 'service' ? 0.8 : 0.7,
-  }))
+  const guidePages = getSeoPages('en').flatMap((page) =>
+    localizedEntries(`/${page.slug}`, page.kind === 'service' ? 'monthly' : 'weekly', page.kind === 'service' ? 0.8 : 0.7),
+  )
 
   return [...corePages, ...guidePages]
 }

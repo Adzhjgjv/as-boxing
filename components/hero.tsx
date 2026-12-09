@@ -3,10 +3,12 @@
 import { motion } from "framer-motion"
 import { ChevronDown } from "lucide-react"
 import { PictureImage } from "@/components/picture-image"
-import { heroIntro } from "@/lib/local-seo"
-import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
+import { getHeroIntro, getSiteCopy } from "@/content/site-copy"
+import type { Locale } from "@/lib/i18n"
+import { createWhatsAppLink, getBookingMessages } from "@/lib/whatsapp"
 
-export function Hero() {
+export function Hero({ locale = "en" }: { locale?: Locale }) {
+  const copy = getSiteCopy(locale).hero
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -14,7 +16,7 @@ export function Hero() {
         <PictureImage
           webpSrc="/image.webp"
           avifSrc="/image.avif"
-          alt="Boxing in competition"
+          alt={copy.imageAlt}
           fill
           className="object-cover object-[78%_center] sm:object-right"
           sizes="100vw"
@@ -33,7 +35,7 @@ export function Hero() {
             transition={{ duration: 0.8 }}
           >
             <span className="inline-block text-primary font-semibold tracking-wide text-xs sm:text-sm mb-5 sm:mb-6">
-              Gym training in Erith · Boxing in Belvedere and Erith · Bexley
+              {copy.eyebrow}
             </span>
           </motion.div>
 
@@ -44,8 +46,8 @@ export function Hero() {
             className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold uppercase tracking-tight leading-none mb-5 sm:mb-6"
             style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
           >
-           Personal Trainer
-<span className="block text-primary">Bexley</span>
+           {copy.title}
+<span className="block text-primary">{copy.accent}</span>
           </motion.h1>
 
           <motion.p
@@ -54,7 +56,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-base sm:text-xl text-white/90 max-w-2xl mb-8 sm:mb-10 leading-relaxed"
           >
-            {heroIntro}
+            {getHeroIntro(locale)}
           </motion.p>
 
           <motion.div
@@ -64,12 +66,12 @@ export function Hero() {
             className="flex flex-col sm:flex-row gap-4"
           >
             <a
-              href={createWhatsAppLink(bookingMessages.firstSession)}
+              href={createWhatsAppLink(getBookingMessages(locale).firstSession)}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-primary text-primary-foreground px-8 py-4 text-lg font-semibold uppercase tracking-wider hover:bg-primary/90 transition-all duration-300 text-center inline-flex items-center justify-center gap-2 group"
             >
-              Book Your First Session
+              {copy.cta}
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </a>
           </motion.div>
@@ -81,12 +83,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.8 }}
             className="mt-12 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8"
           >
-            {[
-              { value: "3X", label: "London Champion" },
-              { value: "#2", label: "in England 2023" },
-              { value: "40+", label: "Fights Experience" },
-              { value: "#1", label: "King of the Ring, Sweden" },
-            ].map((stat, index) => (
+            {copy.stats.map((stat, index) => (
               <div key={index} className="text-center sm:text-left">
                                   <div className="text-4xl sm:text-6xl font-bold text-primary" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
 

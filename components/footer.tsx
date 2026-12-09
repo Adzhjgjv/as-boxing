@@ -3,6 +3,12 @@
 import Link from "next/link"
 import { Instagram, MessageCircle, Phone, Mail } from "lucide-react"
 import { PictureImage } from "@/components/picture-image"
+import { getSiteCopy } from "@/content/site-copy"
+import {
+  footerAreaLinksPl,
+  footerPageLinksPl,
+} from "@/content/pl/shared"
+import { localizedPath, type Locale } from "@/lib/i18n"
 import {
   businessAddressLine,
   businessEmail,
@@ -14,22 +20,25 @@ import {
   googleMapsUrl,
   instagramUrl,
 } from "@/lib/local-seo"
-import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
+import { createWhatsAppLink, getBookingMessages } from "@/lib/whatsapp"
 
-const socialLinks = [
-  { href: instagramUrl, icon: Instagram, label: "Instagram" },
-  { href: createWhatsAppLink(bookingMessages.general), icon: MessageCircle, label: "WhatsApp" },
-  { href: `tel:${businessPhoneTel}`, icon: Phone, label: "Phone" },
-  { href: `mailto:${businessEmail}`, icon: Mail, label: "Email" },
-]
-
-export function Footer() {
+export function Footer({ locale = "en" }: { locale?: Locale }) {
+  const copy = getSiteCopy(locale)
+  const pageLinks = locale === "pl" ? footerPageLinksPl : footerPageLinks
+  const areaLinks = locale === "pl" ? footerAreaLinksPl : footerAreaLinks
+  const bookingLink = createWhatsAppLink(getBookingMessages(locale).general)
+  const socialLinks = [
+    { href: instagramUrl, icon: Instagram, label: "Instagram" },
+    { href: bookingLink, icon: MessageCircle, label: "WhatsApp" },
+    { href: `tel:${businessPhoneTel}`, icon: Phone, label: locale === "pl" ? "Telefon" : "Phone" },
+    { href: `mailto:${businessEmail}`, icon: Mail, label: locale === "pl" ? "E-mail" : "Email" },
+  ]
   return (
     <footer className="bg-card border-t border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Link href="/" className="inline-block">
+            <Link href={localizedPath(locale, "/")} className="inline-block">
               <PictureImage
                 webpSrc="/logo.webp"
                 avifSrc="/logo.avif"
@@ -40,16 +49,16 @@ export function Footer() {
               />
             </Link>
             <p className="text-muted-foreground text-sm mt-2">
-              Personal trainer for boxing in Bexley, Belvedere and Erith.
+              {copy.footer.tagline}
             </p>
           </div>
 
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-foreground">Pages</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-foreground">{copy.footer.pages}</p>
             <ul className="mt-4 space-y-3">
-              {footerPageLinks.map((link) => (
+              {pageLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <Link href={localizedPath(locale, link.href)} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -58,11 +67,11 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-foreground">Areas</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-foreground">{copy.footer.areas}</p>
             <ul className="mt-4 space-y-3">
-              {footerAreaLinks.map((link) => (
+              {areaLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <Link href={localizedPath(locale, link.href)} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -71,7 +80,7 @@ export function Footer() {
           </div>
 
           <address className="not-italic">
-            <p className="text-sm font-semibold uppercase tracking-wider text-foreground">Contact</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-foreground">{copy.footer.contact}</p>
             <p className="mt-4 text-sm text-muted-foreground">
               <span className="font-semibold text-foreground">{businessName}</span>
               <br />
@@ -84,12 +93,12 @@ export function Footer() {
             </p>
             <p className="mt-2 text-sm">
               <a
-                href={createWhatsAppLink(bookingMessages.general)}
+                href={bookingLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary"
               >
-                Book on WhatsApp
+                {copy.footer.book}
               </a>
             </p>
             <p className="mt-2 text-sm">
@@ -127,10 +136,10 @@ export function Footer() {
 
         <div className="border-t border-border mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} AS Boxing & Fitness. All rights reserved.
+            © {new Date().getFullYear()} AS Boxing & Fitness. {copy.footer.rights}
           </p>
           <p className="text-sm text-muted-foreground">
-            Coaching available in <span className="text-primary">English</span> & <span className="text-primary">Polish</span>
+            {copy.footer.coachingBefore} <span className="text-primary">{copy.footer.coachingEn}</span> {copy.footer.coachingMid} <span className="text-primary">{copy.footer.coachingPl}</span>
           </p>
         </div>
       </div>

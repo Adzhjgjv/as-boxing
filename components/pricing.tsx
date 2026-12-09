@@ -5,18 +5,23 @@ import { useInView } from "framer-motion"
 import { useRef } from "react"
 import { Check } from "lucide-react"
 import Link from "next/link"
-import { trainingPackages, type TrainingPackageId } from "@/lib/local-seo"
-import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
+import { getTrainingPackages } from "@/content/packages"
+import { getSiteCopy } from "@/content/site-copy"
+import { localizedPath, type Locale } from "@/lib/i18n"
+import { type TrainingPackageId } from "@/lib/local-seo"
+import { createWhatsAppLink, getBookingMessages } from "@/lib/whatsapp"
 
-const messageById: Record<TrainingPackageId, string> = {
-  single: bookingMessages.singleSession,
-  block5: bookingMessages.fiveSessionBundle,
-  block10: bookingMessages.tenSessionBundle,
-  two: bookingMessages.twoToOne,
-  group: bookingMessages.smallGroup,
-}
-
-export function Pricing() {
+export function Pricing({ locale = "en" }: { locale?: Locale }) {
+  const copy = getSiteCopy(locale).pricing
+  const packages = getTrainingPackages(locale)
+  const messages = getBookingMessages(locale)
+  const messageById: Record<TrainingPackageId, string> = {
+    single: messages.singleSession,
+    block5: messages.fiveSessionBundle,
+    block10: messages.tenSessionBundle,
+    two: messages.twoToOne,
+    group: messages.smallGroup,
+  }
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
@@ -31,34 +36,34 @@ export function Pricing() {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <span className="text-primary font-semibold uppercase tracking-[0.3em] text-sm">
-            Investment
+            {copy.eyebrow}
           </span>
           <h2
             className="text-4xl sm:text-5xl font-bold uppercase tracking-tight mt-4 mb-6"
             style={{ fontFamily: "var(--font-oswald), sans-serif" }}
           >
-            Personal Training Packages
+            {copy.title}
           </h2>
           <p className="text-muted-foreground text-lg">
             <Link
-              href="/boxing-coaching-prices"
+              href={localizedPath(locale, "/boxing-coaching-prices")}
               className="underline decoration-primary/60 underline-offset-4 hover:text-primary"
             >
-              boxing personal training packages and prices
+              {copy.linkPrices}
             </Link>
-            . The same five prices apply at every session.{" "}
+            {copy.afterPrices}{" "}
             <Link
-              href="/five-session-boxing-bundle"
+              href={localizedPath(locale, "/five-session-boxing-bundle")}
               className="underline decoration-primary/60 underline-offset-4 hover:text-primary"
             >
-              five-session boxing bundle
+              {copy.linkBundle}
             </Link>
             .
           </p>
         </motion.div>
 
         <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3 max-w-6xl mx-auto">
-          {trainingPackages.map((plan, index) => (
+          {packages.map((plan, index) => (
             <motion.div
               key={plan.id}
               initial={{ opacity: 0, y: 30 }}
@@ -119,15 +124,15 @@ export function Pricing() {
           className="text-center mt-10"
         >
           <a
-            href={createWhatsAppLink(bookingMessages.general)}
+            href={createWhatsAppLink(messages.general)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center bg-primary text-primary-foreground px-8 py-4 text-sm font-semibold uppercase tracking-wider hover:bg-primary/90 transition-colors"
           >
-            Book on WhatsApp
+            {copy.book}
           </a>
           <p className="text-muted-foreground text-sm mt-4">
-            Sessions for juniors are available too. No age range or junior price is listed, so message on WhatsApp to ask.
+            {copy.juniors}
           </p>
         </motion.div>
       </div>

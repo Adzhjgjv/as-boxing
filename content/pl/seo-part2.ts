@@ -1,0 +1,227 @@
+import type { PlSeoFields } from '@/content/pl/seo-part1'
+import { coachCredentialsPl, priceSummaryPl, whereSessionsSentencePl } from '@/content/pl/shared'
+
+export const plSeoPart2: Record<string, PlSeoFields> = {
+  'five-session-boxing-bundle': {
+    category: 'Poradnik praktyczny',
+    title: 'Pakiet pięciu sesji boksu',
+    description: 'Pięć sesji 1 na 1 po 60 minut za £200 (£40 za każdą), do wykorzystania w ciągu 6 tygodni, w AS Boxing & Fitness w Belvedere.',
+    h1: 'Pakiet pięciu sesji boksu Belvedere',
+    standfirst: `Pakiet 5 sesji to pięć sesji 1 na 1 po 60 minut za £200 (£40 za każdą). Wykorzystaj pakiet w ciągu 6 tygodni. To £50 mniej niż pięć pojedynczych sesji po £50. Pakiet 10 sesji kosztuje £380, do wykorzystania w ciągu 12 tygodni, na stronie [cen treningu personalnego z boksem](/boxing-coaching-prices). ${coachCredentialsPl} Trening jest po angielsku i po polsku. ${whereSessionsSentencePl}`,
+    sections: [
+      { heading: 'Po co pięć sesji', body: 'Pierwsza sesja pomaga znaleźć punkt startu. Krótki pakiet daje potem czas, żeby powtórzyć podstawy, poprawić technikę i nabrać pewności, bez udawania, że postęp dzieje się od razu.' },
+      { heading: 'Cel może się zmieniać', body: 'Pakiet nie zmusza, żeby każda sesja wyglądała tak samo. Możesz zacząć od postawy i prostych ciosów, przejść do łap i pracy nóg, a potem dołożyć więcej fitnessu bokserskiego, kiedy rośnie pewność.' },
+      { heading: 'Prosta wartość', body: 'Pakiet to £200 za pięć sesji 1 na 1 po 60 minut (£40 za każdą), do wykorzystania w ciągu 6 tygodni. To £50 mniej niż pięć pojedynczych sesji. Dłuższy pakiet 10 sesji kosztuje £380, do wykorzystania w ciągu 12 tygodni. Umów się na WhatsAppie. Przyjeżdżają osoby z Bexley, Belvedere i Erith.' },
+    ],
+    takeaways: ['Pięć sesji 1 na 1 po 60 minut.', '£200, £40 za każdą.', 'Do wykorzystania w 6 tygodni.', '£50 mniej niż pięć pojedynczych sesji.'],
+    faqs: [
+      { question: 'Czy pięć sesji musi iść jednym, sztywnym planem?', answer: 'Nie. Trening może się zmieniać razem z tym, jak się uczysz i jak rośnie pewność.' },
+      { question: 'Czy początkujący może wziąć pakiet?', answer: 'Tak. Pasuje początkującym, którzy chcą czasu na podstawy.' },
+    ],
+  },
+  'private-boxing-vs-group-classes': {
+    category: 'Poradnik praktyczny',
+    title: 'Trening prywatny czy zajęcia',
+    description: 'Prywatny trening boksu czy zajęcia grupowe? Porównaj uwagę, elastyczność, tempo i trening z innymi, żeby wybrać to, co pasuje do celu.',
+    h1: 'Prywatny trening boksu a zajęcia grupowe',
+    standfirst: 'AS Boxing & Fitness prowadzi prywatny trening boksu w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Trener, 3-krotny mistrz Londynu i aktywny zawodnik, prowadzi sesję 1 na 1 po angielsku i po polsku. Sesja 60 minut kosztuje £50. Prywatny trening daje więcej czasu na uwagę do Ciebie i termin po umówieniu. Zajęcia grupowe mogą pasować osobom, które chcą wspólnego grafiku, a trener dzieli uwagę na salę. Żadna z dróg nie wymaga sparingu na start. Wybierz prywatny trening, jeśli chcesz korekty pod siebie i sesji ułożonej wokół Twojego celu. Wybierz zajęcia, jeśli najważniejszy jest grupowy rytm.',
+    sections: [
+      { heading: 'Trening prywatny: uwaga i elastyczność', body: 'Sesja 1 na 1 daje trenerowi więcej czasu, żeby patrzeć na Twój ruch i zmieniać ćwiczenia pod Ciebie. Może lepiej pasować, jeśli się stresujesz, masz konkretny cel techniczny albo potrzebujesz terminu po umówieniu. Prywatne sesje idą z [bazy w Belvedere](/boxing-coach-belvedere) dla osób z całego [Bexley](/boxing-coach-bexley).' },
+      { heading: 'Zajęcia grupowe: rytm i ludzie', body: 'Zajęcia mogą pasować osobom, które lubią stały grafik i trening obok innych. Koszt jest taki, że trener musi dzielić uwagę na grupę, a tempo sesji nie jest ułożone pod jedną osobę.' },
+      { heading: 'Wybierz to, czego naprawdę chcesz', body: 'Jeśli chcesz korekty pod siebie i sesji ułożonej wokół celu, prywatny trening jest czytelniejszą drogą. Jeśli najważniejszy jest wspólny rytm grupy, zajęcia mogą pasować lepiej.' },
+    ],
+    takeaways: ['Prywatny trening daje uwagę do Ciebie.', 'Zajęcia mogą dać wspólny rytm.', 'Żadna droga nie wymaga sparingu na start.', 'Wybierz według prawdziwego celu i grafiku.'],
+    faqs: [
+      { question: 'Czy mogę zacząć prywatnie, a później iść na zajęcia?', answer: 'Tak. Prywatny trening może pomóc zbudować pewność i podstawy, zanim spróbujesz grupy.' },
+      { question: 'Czy prywatny trening jest tylko dla zaawansowanych?', answer: 'Nie. Szczególnie pomaga osobom, które zaczynają od zera.' },
+    ],
+  },
+  'boxing-training-faq': {
+    category: 'Poradnik praktyczny',
+    title: 'FAQ treningu boksu',
+    description: 'Odpowiedzi o prywatnym treningu boksu: doświadczenie, sparing, miejsce, ceny, sprzęt, rezerwacja i języki w AS Boxing & Fitness.',
+    h1: 'Prywatny trening boksu: odpowiedzi na częste pytania',
+    standfirst: `AS Boxing & Fitness to trener personalny od boksu. ${coachCredentialsPl} Trening jest po angielsku i po polsku. ${whereSessionsSentencePl} ${priceSummaryPl} Osoby bez doświadczenia są mile widziane, a sparing nie jest wymagany.`,
+    sections: [
+      { heading: 'Gdzie odbywają się sesje?', body: `${whereSessionsSentencePl} Strony dzielnic: [trener boksu w Bexley](/boxing-coach-bexley), [trener boksu w Belvedere](/boxing-coach-belvedere) i [trener personalny w Erith](/personal-trainer-erith).` },
+      { heading: 'Czy potrzebuję doświadczenia w boksie?', body: 'Nie. Osoby bez doświadczenia są mile widziane, a sparing nie jest wymagany. Na początku może być postawa, garda, proste ciosy, praca nóg i trening.' },
+      { heading: 'Jak się umówić?', body: `Wyślij wiadomość na WhatsAppie z celem i z tym, kiedy możesz trenować. ${priceSummaryPl}` },
+    ],
+    takeaways: ['Prywatny trening w Belvedere.', 'Początkujący mile widziani.', 'Sparing nie jest wymagany.', 'Rezerwacja przez WhatsApp.'],
+    faqs: [
+      { question: 'W jakich językach jest trening?', answer: 'Trening jest po angielsku i po polsku.' },
+      { question: 'Czy mogę zapytać, co zabrać, zanim się umówię?', answer: 'Tak. Wyślij wiadomość na WhatsAppie, a trener potwierdzi praktyczne szczegóły.' },
+      { question: 'Czy terminy są stałe co tydzień?', answer: 'Nie. Sesje umawiamy indywidualnie, więc zapytaj o aktualne terminy.' },
+    ],
+  },
+  'boxing-gloves-and-hand-wraps': {
+    category: 'Dla początkujących',
+    title: 'Rękawice i bandaże',
+    description: 'Poradnik dla początkujących o rękawicach i bandażach bokserskich: po co są, co zabrać na pierwszą sesję i o co zapytać trenera.',
+    h1: 'Rękawice i bandaże bokserskie: poradnik dla początkujących',
+    standfirst: 'AS Boxing & Fitness prowadzi trening boksu dla początkujących w Belvedere, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, w tym praktyczne wskazówki o rękawicach i bandażach. Trener, 3-krotny mistrz Londynu i aktywny zawodnik, prowadzi trening po angielsku i po polsku. Prywatna sesja 60 minut kosztuje £50. Nie musisz kupować wszystkiego przed pierwszą sesją. Bandaże zwykle dają podparcie i wyściółkę w rękawicy i powinny być owinięte poprawnie. Napisz przed rezerwacją i zapytaj, co zabrać. Wagę i rozmiar rękawic możesz odłożyć, aż będzie jasne, że chcesz zostać. Jeśli trenujesz regularnie, miej własne bandaże czyste i zabieraj je ze sobą.',
+    sections: [
+      { heading: 'Po co są bandaże', body: 'Bandaże zwykle dają podparcie i wyściółkę w rękawicy. Trzeba je owinąć poprawnie i wygodnie. Jeśli jesteś nowy, poproś trenera, żeby pokazał, zamiast zgadywać z szybkiego filmu.' },
+      { heading: 'Z wyborem rękawic można poczekać', body: 'Waga, rozmiar i przeznaczenie rękawic są różne. Na pierwszą prywatną sesję napisz wcześniej i zapytaj, co jest na miejscu albo co pasuje. Drogi sprzęt przed pierwszym treningiem rzadko jest potrzebny.' },
+      { heading: 'Sprzęt trzymaj czysty i swój', body: 'Jeśli zostajesz przy treningu, własne bandaże to prosta rzecz, którą warto mieć czystą i zabierać ze sobą. Rękawice wietrz po użyciu i trzymaj się tego, co trener mówi o łapach, worku albo sparingu.' },
+    ],
+    takeaways: ['Zapytaj, zanim kupisz sprzęt.', 'Bandaże dają podparcie w rękawicy.', 'Rozmiar i przeznaczenie liczą się bardziej niż marka.', 'Na pierwszą sesję weź wodę i odpowiednie buty.'],
+    faqs: [
+      { question: 'Czy na pierwszą sesję potrzebuję rękawic?', answer: 'Zapytaj przed rezerwacją. Trener powie, co jest potrzebne na Twoją sesję.' },
+      { question: 'Czy mogę pożyczać rękawice?', answer: 'Trzymaj się wskazówek miejsca i trenera co do higieny i dostępnego sprzętu.' },
+    ],
+  },
+  'boxing-stance-for-beginners': {
+    category: 'Technika',
+    title: 'Postawa bokserska dla początkujących',
+    description: 'Podstawy postawy bokserskiej: równowaga, garda, stopy i sylwetka. Praktyczny trening na prywatnych sesjach w Belvedere.',
+    h1: 'Postawa bokserska dla początkujących: zacznij od równowagi',
+    standfirst: 'AS Boxing & Fitness prowadzi trening boksu w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, w tym pracę nad postawą dla początkujących. Trener, 3-krotny mistrz Londynu i aktywny zawodnik, prowadzi szczegóły 1 na 1 po angielsku albo po polsku. Sesja 60 minut kosztuje £50. Użyteczna postawa zaczyna się od stóp ustawionych tak, żeby trzymać równowagę, od luźnych kolan i od gardy, do której wracasz po ciosie. Najpierw wolne powtórzenia, potem szybkość. Cel startowy nie jest potrzebny. Unikaj zbyt wąskiego stania, stania na wprost i krzyżowania stóp w ruchu. Trener może ustawić szczegóły pod Twoje ciało i pod stójkę orthodox albo southpaw.',
+    sections: [
+      { heading: 'Stopy dają bazę', body: 'Postawa początkującego zwykle zaczyna się od stóp ustawionych tak, żeby trzymać równowagę w każdą stronę. Unikaj zbyt wąskiego stania, stania zbyt na wprost i krzyżowania stóp w ruchu. Trener może dopasować szczegóły do ciała i stylu.' },
+      { heading: 'Sylwetka ma być użyteczna', body: 'Luźne kolana, stabilny tułów i garda, która wraca po ciosie, są bardziej użyteczne niż trzymanie efektownej pozy. Dobra postawa ma pomagać się ruszać, a nie zamykać Cię w miejscu.' },
+      { heading: 'Najpierw wolno, potem szybko', body: 'Wolne, dokładne powtórzenia pomagają nowej postawie wejść w nawyk. Kiedy stopy, równowaga i garda są pewniejsze, łapy i kombinacje mniej mieszają.' },
+    ],
+    takeaways: ['Najpierw równowaga, potem szybkość.', 'Nie krzyżuj stóp.', 'Trzymaj gardę, do której da się wrócić.', 'Szczegóły ucz się z korektą.'],
+    faqs: [
+      { question: 'Która stopa idzie do przodu?', answer: 'To zależy od tego, czy jesteś orthodox, czy southpaw. Trener pomoże znaleźć stabilny start.' },
+      { question: 'Czy mam kopiować postawę zawodowca?', answer: 'Zawodowców bierz jako inspirację, ale zacznij od prostej postawy, która pasuje do Twojego ciała i poziomu.' },
+    ],
+  },
+  'how-to-throw-a-jab': {
+    category: 'Technika',
+    title: 'Jak wyprowadzić jab',
+    description: 'Co robi użyteczny jab: równowaga, wyprost, powrót gardy i dystans. Podstawy na prywatnym treningu boksu w Belvedere.',
+    h1: 'Jak wyprowadzić jab: prosto i w równowadze',
+    standfirst: 'AS Boxing & Fitness prowadzi trening boksu w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, w tym podstawy jaba dla początkujących. Trener, 3-krotny mistrz Londynu i aktywny zawodnik, prowadzi cios 1 na 1 po angielsku albo po polsku. Sesja 60 minut kosztuje £50. Jab łatwiej kontrolować ze stabilnej postawy. Ręka wychodzi, trafia w łapy albo worek i wraca do gardy. Najpierw celność i równowaga, potem siła. Nie musisz bić mocno, żeby się go nauczyć. Nie wyciągaj się i nie pochylaj tak daleko, że nie dasz rady wrócić do bezpiecznej pozycji.',
+    sections: [
+      { heading: 'Jab zaczyna się od bazy', body: 'Jab łatwiej kontrolować, kiedy startujesz ze stabilnej postawy. Nie sięgaj za daleko i nie pochylaj się do przodu, bo trudniej wtedy wrócić do bezpiecznej pozycji i ruszyć się dalej.' },
+      { heading: 'Wyprost i powrót z kontrolą', body: 'Ręka wychodzi, trafia tam, gdzie ma, na łapach albo worku, i wraca do gardy. Nie chodzi o dzikie strzelanie ręką. Chodzi o czysty ruch, który da się powtórzyć.' },
+      { heading: 'Jabem uczysz się dystansu', body: 'Jab pomaga zrozumieć, jak daleko jest cel i jak stopy ten dystans zmieniają. Na łapach trener może ruszyć cel i pokazać, kiedy zrobić krok, zresetować się albo zostać.' },
+    ],
+    takeaways: ['Zacznij ze stabilnej postawy.', 'Nie wyciągaj się za daleko.', 'Wracaj ręką do gardy.', 'Jabem uczysz się dystansu.'],
+    faqs: [
+      { question: 'Czy przy nauce jaba muszę bić mocno?', answer: 'Nie. Na początku bardziej liczy się celność i równowaga.' },
+      { question: 'Czy trener może szybko poprawić mój jab?', answer: 'Trener widzi równowagę, drogę ręki i gardę i daje uwagę od razu.' },
+    ],
+  },
+  'boxing-footwork-for-beginners': {
+    category: 'Technika',
+    title: 'Praca nóg dla początkujących',
+    description: 'Praca nóg w boksie dla początkujących: równowaga, bez krzyżowania stóp, i połączenie ruchu z ciosem.',
+    h1: 'Praca nóg dla początkujących: ruszaj się i nie trać równowagi',
+    standfirst: 'AS Boxing & Fitness prowadzi trening boksu w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, w tym pracę nóg dla początkujących. Trener, 3-krotny mistrz Londynu i aktywny zawodnik, prowadzi kroki 1 na 1 po angielsku albo po polsku. Sesja 60 minut kosztuje £50. Na początku chodzi o ruch bez krzyżowania stóp i bez sypania się postawy. Małe, kontrolowane kroki, a potem ustawienie, cios i reset, są bardziej użyteczne niż szybkie pokonywanie dystansu. Pracę nóg da się też włożyć w rundy na czas. Układ da się poznać na jednej sesji, ale naturalny robi się dopiero przy regularnej praktyce. Łapy dają jasny sposób, żeby powtarzać kroki z korektą.',
+    sections: [
+      { heading: 'Trzymaj bazę pod sobą', body: 'Główny cel początkującego to ruch bez krzyżowania stóp i bez sypania się postawy. Małe, kontrolowane kroki zwykle są bardziej użyteczne niż próba szybkiego pokonania dużego dystansu.' },
+      { heading: 'Najpierw ruch, potem cios z kontrolą', body: 'Częsty błąd to cios w momencie, kiedy wpadasz w dystans. Prosta sekwencja: ruch, ustawienie, cios i reset, pomaga poczuć różnicę między równowagą a pośpiechem.' },
+      { heading: 'Praca nóg potrzebuje powtórzeń', body: 'Układ da się poznać na jednej sesji, ale naturalny robi się przy regularnej praktyce. Łapy i proste ćwiczenia ruchu dają jasny sposób, żeby powtarzać to z korektą.' },
+    ],
+    takeaways: ['Małe, kontrolowane kroki.', 'Nie krzyżuj stóp.', 'Ustaw bazę, zanim uderzysz.', 'Ruch ćwicz regularnie.'],
+    faqs: [
+      { question: 'Dlaczego stopy wydają się niezgrabne?', answer: 'Nowy ruch często jest obcy. Zacznij wolno i skup się na równowadze, zanim dojdzie szybkość.' },
+      { question: 'Czy praca nóg poprawia formę?', answer: 'Ćwiczenia pracy nóg mogą być wymagające, zwłaszcza w rundach na czas.' },
+    ],
+  },
+  'boxing-guard-basics': {
+    category: 'Technika',
+    title: 'Podstawy gardy',
+    description: 'Podstawy gardy dla początkujących: ułożenie rąk, sylwetka, powrót po ciosie i po co luźna, praktyczna garda.',
+    h1: 'Podstawy gardy: chroń pozycję',
+    standfirst: 'AS Boxing & Fitness prowadzi trening boksu w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, w tym podstawy gardy. Trener, 3-krotny mistrz Londynu i aktywny zawodnik, prowadzi pozycję 1 na 1 po angielsku albo po polsku. Sesja 60 minut kosztuje £50. Garda to użyteczne miejsce, do którego wracasz, kiedy się ruszasz i uderzasz, a nie zamrożona poza. Ręce, łokcie, broda i sylwetka mają działać razem. Powrót ręki po jabie to jeden z pierwszych nawyków na łapach. Początkujący potrzebuje jednej pewnej pozycji, zanim zbierze warianty. Zmęczenie opuszcza ręce, więc odpoczynek jest częścią ćwiczenia jakości ruchu.',
+    sections: [
+      { heading: 'Dobra garda wspiera postawę', body: 'Ręce, łokcie, broda i sylwetka mają działać razem. Jeśli garda jest sztywna, trudno się ruszać. Jeśli opada za łatwo, nie masz pewnego miejsca, do którego wracasz.' },
+      { heading: 'Wracaj po każdym ciosie', body: 'Nawyk powrotu ręki po jabie albo kombinacji to jedna z ważniejszych wczesnych lekcji. Wolne łapy ułatwiają to zauważyć i poprawić, bez pośpiechu.' },
+      { heading: 'Ucz się kontekstu spokojnie', body: 'Pozycja gardy zmienia się z dystansem i ruchem. Początkujący nie potrzebuje od razu każdego wariantu. Potrzebuje jasnego, praktycznego startu, którego da się trzymać.' },
+    ],
+    takeaways: ['Używaj praktycznej gardy, do której da się wrócić.', 'Trzymaj zrównoważoną sylwetkę.', 'Wracaj rękami po ciosie.', 'Najpierw jedna pewna baza, potem warianty.'],
+    faqs: [
+      { question: 'Czy garda ma być cały czas bardzo wysoko?', answer: 'Trener wytłumaczy szczegóły pod Twoją postawę i ćwiczenie. Chodzi o użyteczną pozycję, do której wracasz.' },
+      { question: 'Dlaczego garda opada, kiedy się męczę?', answer: 'Zmęczenie zmienia sylwetkę. Buduj stopniowo i używaj przerw, żeby ćwiczyć jakość ruchu.' },
+    ],
+  },
+  'boxing-warm-up': {
+    category: 'Poradnik praktyczny',
+    title: 'Rozgrzewka bokserska',
+    description: 'Jak wygląda sensowna rozgrzewka bokserska: lekki ruch, mobilność i proste ćwiczenia przed łapami, pracą nóg i kondycją.',
+    h1: 'Sensowna rozgrzewka bokserska',
+    standfirst: 'AS Boxing & Fitness prowadzi trening boksu w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, a każda prywatna sesja zaczyna się od przygotowania do ruchu. Trener, 3-krotny mistrz Londynu i aktywny zawodnik, prowadzi trening po angielsku albo po polsku. Sesja 60 minut kosztuje £50. Rozgrzewka podnosi temperaturę lekkim ruchem i prostymi ćwiczeniami pod to, co będzie dalej. Nie powinna Cię zmęczyć, zanim sesja się zacznie. Powiedz o bólu, sztywności albo dawnej kontuzji, zanim wejdą cięższe rundy. Lekki ruch może być marsz, skakanka albo kontrolowany bój z cieniem, zależnie od sesji. Lepiej skrócić ciężką pracę, niż wejść w nią na zimno.',
+    sections: [
+      { heading: 'Najpierw podnieś temperaturę', body: 'Lekki ruch, na przykład marsz, skakanka albo kontrolowany bój z cieniem, stopniowo podnosi tętno. Wybór zależy od sesji i od Twoich możliwości.' },
+      { heading: 'Ruch, który pasuje do sesji', body: 'Mobilność i proste ćwiczenia techniczne mogą przygotować kostki, biodra, barki i sylwetkę do ruchu bokserskiego. Rozgrzewka nie musi być skomplikowana, żeby była użyteczna.' },
+      { heading: 'Powiedz trenerowi, co ma znaczenie', body: 'Jeśli coś boli, jest nietypowo sztywne albo ciągnie się po dawnej kontuzji, powiedz to, zanim wejdą cięższe rundy. Trener może zmienić sesję, ale potrzebuje prawdziwej informacji.' },
+    ],
+    takeaways: ['Rozgrzewaj się stopniowo.', 'Przygotuj ruchy, których będziesz używać.', 'Nie zamieniaj rozgrzewki w cały trening.', 'Powiedz o kontuzjach albo obawach przed treningiem.'],
+    faqs: [
+      { question: 'Ile powinna trwać rozgrzewka?', answer: 'To zależy od sesji i od osoby. Chodzi o gotowość, nie o pośpiech.' },
+      { question: 'Czy mogę pominąć rozgrzewkę, jeśli mam mało czasu?', answer: 'Lepiej skrócić sesję, niż wchodzić w ciężką pracę na zimno.' },
+    ],
+  },
+  'how-often-should-you-box': {
+    category: 'Poradnik praktyczny',
+    title: 'Jak często boksować',
+    description: 'Jak często powinien boksować początkujący? Regeneracja, forma na start i intensywność sesji liczą się bardziej niż czyjś grafik.',
+    h1: 'Jak często boksować?',
+    standfirst: 'AS Boxing & Fitness prowadzi prywatny trening boksu w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Trener, 3-krotny mistrz Londynu i aktywny zawodnik, prowadzi trening po angielsku albo po polsku, a sesja 60 minut kosztuje £50. To, jak często trenować, zależy od sesji, od tego, jak jest ciężka, i od tego, jak się regenerujesz. Regularna sesja w tygodniu może być dobrym startem dla początkującego. Spokojna godzina techniki, sesja na łapach i ciężki trening kondycyjny to nie to samo obciążenie. Buduj stopniowo. Ból, długo trwające wyczerpanie albo zmiana w istniejącej kontuzji to coś innego niż zwykły wysiłek treningowy.',
+    sections: [
+      { heading: 'Zacznij od rytmu, który da się powtórzyć', body: 'Dla nowej osoby najlepszy plan to często taki, którego da się trzymać. Regularna sesja z wystarczającą regeneracją może być więcej warta niż ciężki trening codziennie i przerwanie po tygodniu.' },
+      { heading: 'Intensywność zmienia odpowiedź', body: 'Spokojna sesja techniczna, wymagające łapy i ciężki trening kondycyjny obciążają ciało inaczej. Traktowanie ich jak tego samego psuje plan.' },
+      { heading: 'Słuchaj regeneracji', body: 'Zwykły wysiłek treningowy to coś innego niż ból, długo trwające wyczerpanie albo zmiana w istniejącej kontuzji. Odpoczynek, sen i odpowiednia porada specjalisty mają udział w treningu, który da się utrzymać.' },
+    ],
+    takeaways: ['Wybierz rytm, który da się utrzymać.', 'Patrz na intensywność każdej sesji.', 'Regeneracja wspiera postęp.', 'Przy kontuzji albo zdrowiu idź po odpowiednią poradę.'],
+    faqs: [
+      { question: 'Czy mogę boksować codziennie?', answer: 'Niektórzy trenują często, ale początkujący powinni budować to stopniowo i liczyć regenerację oraz intensywność sesji.' },
+      { question: 'Czy jedna prywatna sesja w tygodniu ma sens?', answer: 'Regularna sesja raz w tygodniu może być sensownym startem, zwłaszcza kiedy między sesjami powtarzasz proste rzeczy.' },
+    ],
+  },
+  'boxing-training-mistakes': {
+    category: 'Dla początkujących',
+    title: 'Błędy początkujących w boksie',
+    description: 'Częste błędy początkujących: siła przed równowagą, krzyżowanie stóp, opuszczona garda i kopiowanie trudnych ćwiczeń przed podstawami.',
+    h1: 'Częste błędy początkujących w treningu boksu',
+    standfirst: 'AS Boxing & Fitness prowadzi trening boksu dla początkujących w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Trener, 3-krotny mistrz Londynu i aktywny zawodnik, daje jedną korektę naraz, po angielsku albo po polsku. Prywatna sesja 60 minut kosztuje £50. Częste wczesne błędy to gonienie siły przed równowagą, ignorowanie stóp, opuszczanie rąk i kopiowanie trudnych kombinacji za wcześnie. Błędy są częścią nauki. Najpierw stabilna postawa, czysta droga ręki i powrót do gardy. Klipy w sieci rzadko pokazują pracę, która jest przed ostatnią kombinacją. Trener może uprościć ćwiczenie i powiedzieć, co ćwiczyć najpierw.',
+    sections: [
+      { heading: 'Za wczesne bicie mocno', body: 'Siła bez równowagi zwykle daje bałagan w technice. Zacznij od stabilnej postawy, czystej drogi ręki i kontrolowanego powrotu do gardy. Szybkość i siłę da się dołożyć później.' },
+      { heading: 'Zapominanie o stopach', body: 'Wiele osób patrzy tylko na ręce. Krzyżowanie stóp, zbyt duże pochylenie albo cios bez równowagi utrudnia każdą kombinację i może zepsuć przyjemność z treningu.' },
+      { heading: 'Kopiowanie trudnych rzeczy bez bazy', body: 'Klipy w sieci mogą inspirować, ale rzadko tłumaczą, co było przed ostatnią kombinacją. Trener może uprościć ćwiczenie i powiedzieć, co ćwiczyć najpierw.' },
+    ],
+    takeaways: ['Najpierw równowaga, potem siła.', 'Nie ignoruj pracy nóg.', 'Wracaj rękami do gardy.', 'Proste umiejętności przed trudnymi kombinacjami.'],
+    faqs: [
+      { question: 'Czy błędy znaczą, że jestem słaby w boksie?', answer: 'Nie. Błędy są częścią nauki nowego ruchu. Korekta pomaga je poprawiać.' },
+      { question: 'Jak pomaga prywatny trening?', answer: 'Trener widzi szczegóły, które trudno zauważyć samemu, i daje jedną jasną korektę naraz.' },
+    ],
+  },
+  'boxing-fitness-workout': {
+    category: 'Fitness bokserski',
+    title: 'Trening fitnessu bokserskiego',
+    description: 'Co robi użyteczny trening fitnessu bokserskiego? Rozgrzewka, prosta technika, rundy, regeneracja i stopniowy postęp.',
+    h1: 'Co robi użyteczny trening fitnessu bokserskiego?',
+    standfirst: 'AS Boxing & Fitness prowadzi treningi fitnessu bokserskiego w Bexley, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Trener, 3-krotny mistrz Londynu i aktywny zawodnik, prowadzi godzinę po angielsku albo po polsku. Prywatna sesja 60 minut kosztuje £50. Prosty trening ma rozgrzewkę, praktykę techniki, pracę na czas i stopniowe wyciszenie. Początkujący mogą użyć podstawowego boju z cieniem, lekkiej pracy nóg i łap prowadzonych przez trenera. Sesje na formę nie wymagają sparingu. Większa objętość nie jest użyteczna, jeśli sypie się forma ruchu. Postęp może iść przez czystszą technikę, odrobinę więcej czasu albo większą regularność. Prowadzona godzina pomaga początkującemu nie zrobić za dużo za wcześnie.',
+    sections: [
+      { heading: 'Daj sesji jasny układ', body: 'Prosty trening często ma cztery części: rozgrzewkę, praktykę techniki, pracę na czas i stopniowe wyciszenie. Układ pomaga wiedzieć, po co jest każde ćwiczenie, zamiast skakać z jednego w drugie.' },
+      { heading: 'Zostań przy tym, co umiesz', body: 'Początkujący może użyć podstawowego boju z cieniem, lekkiej pracy nóg i łap prowadzonych przez trenera. Trudniejsze kombinacje albo bardzo intensywne rundy mają sens dopiero wtedy, kiedy baza jest gotowa.' },
+      { heading: 'Postęp przez jakość, nie przez objętość', body: 'Możesz iść do przodu, czyszcząc technikę, dokładając trochę czasu, zmieniając przerwy albo będąc bardziej regularnym. Więcej objętości nie jest automatycznie lepsze, jeśli sypie się forma ruchu.' },
+    ],
+    takeaways: ['Rozgrzewka, umiejętność, rundy i regeneracja.', 'Ćwiczenia dopasowane do poziomu.', 'Jakość powtórzeń przed przypadkową objętością.', 'Buduj stopniowo.'],
+    faqs: [
+      { question: 'Czy da się robić fitness bokserski bez sparingu?', answer: 'Tak. Sesje na formę i technikę nie wymagają sparingu.' },
+      { question: 'Czy prowadzony trening jest lepszy dla początkujących?', answer: 'Trening z trenerem pomaga początkującemu nauczyć się użytecznego ruchu i nie robić za dużo za wcześnie.' },
+    ],
+  },
+  'boxing-coaching-english-polish': {
+    category: 'Poradnik praktyczny',
+    title: 'Trening po angielsku i po polsku',
+    description: 'Prywatny trening boksu 1 na 1 w Belvedere po angielsku i po polsku. Sesje dla początkujących pod formę, technikę i pewność siebie.',
+    h1: 'Trening boksu po angielsku i po polsku Belvedere',
+    standfirst: 'AS Boxing & Fitness prowadzi trening boksu po angielsku i po polsku w Belvedere, w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Trener, 3-krotny mistrz Londynu i aktywny zawodnik, zostawia ten sam format 1 na 1 niezależnie od języka. Sesja 60 minut kosztuje £50, a pakiet 5 sesji £200, do wykorzystania w ciągu 6 tygodni. Wybór języka nie zmienia ceny. O cel, wskazówki techniczne i o to, co zabrać, możesz zapytać w języku, który jest naturalny. Wyślij wiadomość na WhatsAppie po angielsku albo po polsku i zapytaj o terminy. Sesja może iść w podstawy, fitness bokserski, łapy albo technikę. Nie ma osobnego pakietu za język.',
+    sections: [
+      { heading: 'Pytaj w języku, który jest naturalny', body: 'AS Boxing & Fitness prowadzi trening po angielsku i po polsku. Łatwiej wtedy powiedzieć, jaki masz cel, zrozumieć wskazówki techniczne i zadać praktyczne pytania przed pierwszą sesją.' },
+      { heading: 'Ten sam prywatny format', body: 'Sesja zostaje 1 na 1 i ułożona pod Twój poziom, czy chodzi o podstawy, fitness bokserski, łapy, czy o technikę. Nie ma innego pakietu ani innej ceny za język.' },
+      { heading: 'Umów się na WhatsAppie', body: 'Wyślij wiadomość na WhatsAppie po angielsku albo po polsku, napisz, nad czym chcesz pracować, i zapytaj o termin w bazie w Belvedere. Trening po angielsku i po polsku jest u [trenera boksu w Belvedere](/boxing-coach-belvedere) i dla osób, które chcą [trenera boksu w Bexley](/boxing-coach-bexley).' },
+    ],
+    takeaways: ['Trening po angielsku i po polsku.', 'Prywatne sesje 60 minut.', 'Podejście przyjazne dla początkujących.', 'Rezerwacja przez WhatsApp.'],
+    faqs: [
+      { question: 'Czy możemy trenować po polsku?', answer: 'Tak. Prywatny trening jest po polsku i po angielsku.' },
+      { question: 'Czy język zmienia cenę?', answer: 'Nie. Podane ceny prywatnych sesji są takie same.' },
+    ],
+  },
+}

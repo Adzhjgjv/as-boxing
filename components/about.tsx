@@ -5,34 +5,26 @@ import { useInView } from "framer-motion"
 import { useRef } from "react"
 import { Shield, BadgeCheck, Dumbbell, Users } from "lucide-react"
 import Link from "next/link"
+import { getSiteCopy } from "@/content/site-copy"
+import { gymTrainingVenueNotePl } from "@/content/pl/shared"
+import { localizedPath, type Locale } from "@/lib/i18n"
 import { businessAddressLine, businessName, gymTrainingVenueNote } from "@/lib/local-seo"
 
-const features = [
-  {
-    icon: Shield,
-    title: "Coached by a Competitor",
-    description: "Your coach still competes at a high level, so what you learn is what actually works in the ring — not textbook theory.",
-  },
-  {
-    icon: BadgeCheck,
-    title: "Qualified & Insured",
-    description: "Level 3 Personal Trainer qualified and GB Boxing Tutor qualified. Fully insured. Every session is structured, safe and built around your goals.",
-  },
-  {
-    icon: Dumbbell,
-    title: "Boxing fitness",
-    description: gymTrainingVenueNote
-      ? `Boxing at Belvedere is pads and rounds. ${gymTrainingVenueNote}`
-      : "Boxing at Belvedere is a full-body workout through pads and rounds.",
-  },
-  {
-    icon: Users,
-    title: "All Levels Welcome",
-    description: "Never thrown a punch before? No problem. Your coach has worked with complete beginners and competitive fighters alike. Sessions for juniors are available too.",
-  },
-]
+const featureIcons = [Shield, BadgeCheck, Dumbbell, Users]
 
-export function About() {
+export function About({ locale = "en" }: { locale?: Locale }) {
+  const copy = getSiteCopy(locale).about
+  const gymNote = locale === "pl" ? gymTrainingVenueNotePl : gymTrainingVenueNote
+  const features = copy.features.map((feature, index) => ({
+    icon: featureIcons[index],
+    title: feature.title,
+    description:
+      index === 2
+        ? gymNote
+          ? `${copy.boxingWithGym} ${gymNote}`
+          : copy.boxingWithoutGym
+        : feature.description,
+  }))
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
@@ -64,7 +56,7 @@ export function About() {
                 40+
               </div>
               <div className="text-sm uppercase tracking-wider text-primary-foreground/80">
-                Fights Experience
+                {copy.fights}
               </div>
             </div>
           </motion.div>
@@ -76,25 +68,25 @@ export function About() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <span className="text-primary font-semibold uppercase tracking-[0.3em] text-sm">
-              About
+              {copy.eyebrow}
             </span>
             <h2
               className="text-4xl sm:text-5xl font-bold uppercase tracking-tight mt-4 mb-6"
               style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
             >
-              Your Coach
+              {copy.title}
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Train with a 3x London Champion and active competitive boxer based in Belvedere, Bexley. Your coach has had 40+ fights and is still competing, which means the coaching is current, practical and grounded in real experience. Wins include King of the Ring, a big boxing cup in Sweden, and the Capital Cup.
+                {copy.p1}
               </p>
               <p>
-                Coaching is about sharing what competition has taught — not just the techniques, but the mindset and the work ethic that goes with it. Boxing sessions are for learning to box and getting fitter through boxing. {gymTrainingVenueNote}
+                {copy.p2Before} {gymNote}
               </p>
               <p className="text-foreground font-medium">
                 {businessName}, {businessAddressLine}.{" "}
-                <Link href="/about" className="underline decoration-primary/70 underline-offset-4 hover:text-primary">
-                  about your coach
+                <Link href={localizedPath(locale, "/about")} className="underline decoration-primary/70 underline-offset-4 hover:text-primary">
+                  {copy.link}
                 </Link>
               </p>
             </div>
