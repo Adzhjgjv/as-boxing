@@ -4,28 +4,29 @@ import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef } from "react"
 import { Shield, BadgeCheck, Dumbbell, Users } from "lucide-react"
-import { businessAddressLine, businessName } from "@/lib/local-seo"
+import Link from "next/link"
+import { businessAddressLine, businessName, coachCredentials } from "@/lib/local-seo"
 
 const features = [
   {
     icon: Shield,
     title: "Coached by a Competitor",
-    description: "Your coach still competes at a high level, so what you learn is what actually works in the ring — not textbook theory.",
+    description: "Your coach still competes, and is preparing for the national championships (NACs) in March 2027.",
   },
   {
     icon: BadgeCheck,
-    title: "Qualified & Insured",
-    description: "Level 3 Personal Trainer qualified and GB Boxing Tutor qualified. Fully insured. Every session is structured, safe and built around your goals.",
+    title: "English and Polish",
+    description: "Coaching is in English and Polish, so you can ask about the session in the language that feels natural.",
   },
   {
     icon: Dumbbell,
     title: "Fitness & Weight Loss",
-    description: "Boxing is one of the best full-body workouts there is. Sessions are hard work, but you'll see the results fast.",
+    description: "Sessions can mix pads, movement and conditioning. The pace is set around your level.",
   },
   {
     icon: Users,
     title: "All Levels Welcome",
-    description: "Never thrown a punch before? No problem. Your coach has worked with complete beginners and competitive fighters alike. Sessions for juniors are available too.",
+    description: "No boxing experience is needed, and sparring is not required. A first session starts at your level.",
   },
 ]
 
@@ -39,8 +40,8 @@ export function About() {
         <div ref={ref} className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Video */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
             className="relative"
           >
@@ -56,20 +57,20 @@ export function About() {
               </video>
               <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
             </div>
-            <div className="absolute -bottom-6 -right-6 bg-primary p-6 sm:p-8">
+            <div className="absolute bottom-3 right-3 bg-primary p-6 sm:-bottom-6 sm:-right-6 sm:p-8">
               <div className="text-4xl sm:text-5xl font-bold text-primary-foreground" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
-                40+
+                3X
               </div>
               <div className="text-sm uppercase tracking-wider text-primary-foreground/80">
-                Fights Experience
+                London Champion
               </div>
             </div>
           </motion.div>
 
           {/* Content */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <span className="text-primary font-semibold uppercase tracking-[0.3em] text-sm">
@@ -83,13 +84,16 @@ export function About() {
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Train with a 3x London Champion and active competitive boxer based in Belvedere, Bexley. Your coach has had 40+ fights and is still competing, which means the coaching is current, practical and grounded in real experience. Wins include King of the Ring, a big boxing cup in Sweden, and the Capital Cup.
+                {coachCredentials} Coaching is in English and Polish.
               </p>
               <p>
-                Coaching is about sharing what competition has taught — not just the techniques, but the mindset and the work ethic that goes with it. Whether you want to get fit, lose weight, learn to box properly, or just do something different, sessions are put together to actually challenge you.
+                Sessions are for fitness, learning to box, or sharpening technique you already have. You train at {businessAddressLine}, by appointment.
               </p>
               <p className="text-foreground font-medium">
-                {businessName}, {businessAddressLine}. Coaching in English and Polish.
+                {businessName}, {businessAddressLine}.{" "}
+                <Link href="/about" className="underline decoration-primary/70 underline-offset-4 hover:text-primary">
+                  about your coach
+                </Link>
               </p>
             </div>
 

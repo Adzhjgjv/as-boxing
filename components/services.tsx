@@ -10,8 +10,8 @@ const services = [
   {
     icon: Target,
     title: "1-to-1 Boxing Training",
-    href: "/boxing-personal-trainer-bexley",
-    linkText: "a boxing personal trainer for Bexley clients",
+    href: "/one-to-one-boxing-coaching",
+    linkText: "1-to-1 boxing coaching",
   },
   {
     icon: GraduationCap,
@@ -23,7 +23,7 @@ const services = [
     icon: Flame,
     title: "Boxing Fitness & Conditioning",
     href: "/boxing-fitness-belvedere",
-    linkText: "boxing fitness coaching",
+    linkText: "boxing fitness in Belvedere",
   },
   {
     icon: Users,
@@ -32,11 +32,6 @@ const services = [
     linkText: "private boxing training in Bexley",
     price: "£70 per hour",
   },
-]
-
-const areaLinks = [
-  { href: "/boxing-coach-bexley", label: "boxing coaching in Bexley" },
-  { href: "/boxing-coach-belvedere", label: "boxing coaching in Belvedere" },
 ]
 
 export function Services() {
@@ -60,10 +55,14 @@ export function Services() {
             className="text-4xl sm:text-5xl font-bold uppercase tracking-tight mt-4 mb-4"
             style={{ fontFamily: "var(--font-oswald), sans-serif" }}
           >
-            Personal Training
+            Boxing Personal Training in Bexley
           </h2>
           <p className="text-muted-foreground text-base sm:text-lg">
-            Personal boxing coaching for every level and every goal.
+            One-to-one boxing coaching for fitness, beginners and technical work. Read the{" "}
+            <Link href="/boxing-guides" className="underline decoration-primary/60 underline-offset-4 hover:text-primary">
+              boxing guides
+            </Link>
+            .
           </p>
         </motion.div>
 
@@ -79,12 +78,12 @@ export function Services() {
               <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
                 <service.icon className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
               </div>
-              <h2
+              <h3
                 className="text-lg sm:text-xl font-bold uppercase tracking-tight"
                 style={{ fontFamily: "var(--font-oswald), sans-serif" }}
               >
                 {service.title}
-              </h2>
+              </h3>
               {"price" in service && service.price ? (
                 <p className="mt-2 text-sm font-semibold text-primary">{service.price}</p>
               ) : null}
@@ -99,20 +98,7 @@ export function Services() {
         </div>
 
         <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 text-muted-foreground sm:mt-10">
-          Small group sessions are also available, and sessions for juniors are available too.
-        </p>
-
-        <p className="mx-auto mt-4 max-w-3xl text-center text-sm leading-6 text-muted-foreground">
-          Areas we serve:{" "}
-          {areaLinks.map((link, index) => (
-            <span key={link.href}>
-              {index > 0 ? " · " : null}
-              <Link href={link.href} className="transition-colors hover:text-primary">
-                {link.label}
-              </Link>
-            </span>
-          ))}
-          <span> · Erith</span>
+          Small groups (3+) from £90. A 2-to-1 session is £70 per hour.
         </p>
 
         <motion.div

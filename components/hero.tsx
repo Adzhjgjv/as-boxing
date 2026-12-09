@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion"
 import { ChevronDown } from "lucide-react"
-import Link from "next/link"
 import { PictureImage } from "@/components/picture-image"
+import { coachCredentials, whereSessionsSentence } from "@/lib/local-seo"
 import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
 
 export function Hero() {
@@ -34,7 +34,7 @@ export function Hero() {
           >
             <span             className="inline-block text-primary font-semibold uppercase tracking-[0.24em] sm:tracking-[0.3em] text-xs sm:text-sm mb-5 sm:mb-6"
 >
-              1-to-1 Boxing Coaching · Belvedere, Bexley
+              Personal trainer · Erith, Bexley and Belvedere
             </span>
           </motion.div>
 
@@ -55,11 +55,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-base sm:text-xl text-white/90 max-w-2xl mb-8 sm:mb-10 leading-relaxed"
           >
-            AS Boxing &amp; Fitness provides one-to-one boxing coaching and a{" "}
-            <Link href="/boxing-personal-trainer-bexley" className="underline decoration-primary/70 underline-offset-4 transition-colors hover:text-primary">
-              personal trainer in Bexley
-            </Link>{" "}
-            for clients across Bexley and Erith. The coach trains clients at PureGym Erith as well as Belvedere Boxing Club at 66 Gilbert Rd, Belvedere, DA17 5DA. A 3x London Champion and active competitive boxer coaches in English and Polish.
+            AS Boxing &amp; Fitness is a personal trainer in Bexley, offering one-to-one boxing coaching and boxing personal training for clients from Bexley, Erith and Belvedere. {whereSessionsSentence} {coachCredentials} Coaching is in English and Polish. Book on WhatsApp.
           </motion.p>
 
           <motion.div
@@ -88,9 +84,9 @@ export function Hero() {
           >
             {[
               { value: "3X", label: "London Champion" },
-              { value: "#2", label: "in England 2023" },
-              { value: "40+", label: "Fights Experience" },
-              { value: "#1", label: "King of the Ring, Sweden" },
+              { value: "1-to-1", label: "Personal training" },
+              { value: "EN · PL", label: "English and Polish" },
+              { value: "£50", label: "60-minute session" },
             ].map((stat, index) => (
               <div key={index} className="text-center sm:text-left">
                                   <div className="text-4xl sm:text-6xl font-bold text-primary" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>

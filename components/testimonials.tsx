@@ -75,10 +75,10 @@ export function Testimonials() {
             className="text-4xl sm:text-5xl font-bold uppercase tracking-tight mt-4 mb-6"
             style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
           >
-            What Our Clients Say
+            Client Reviews
           </h2>
           <p className="text-muted-foreground text-lg">
-            Real results from real people who committed to their training journey.
+            Google reviews from people who train with AS Boxing &amp; Fitness.
           </p>
           <p className="mt-4 text-lg">
             <a

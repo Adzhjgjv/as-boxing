@@ -3,10 +3,21 @@
 import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef, useState } from "react"
+import Link from "next/link"
 import { MapPin, Phone, Mail, MessageCircle, Instagram, Send } from "lucide-react"
-import { businessAddressLine, businessName, businessPhoneDisplay, businessPhoneTel } from "@/lib/local-seo"
+import {
+  businessAddressLine,
+  businessEmail,
+  businessName,
+  businessPhoneDisplay,
+  businessPhoneTel,
+  googleMapsEmbedUrl,
+  instagramUrl,
+  pureGymDetailLine,
+} from "@/lib/local-seo"
+import { bookingMessages, createWhatsAppLink } from "@/lib/whatsapp"
 
-export function Contact() {
+export function Contact({ showIntro = true }: { showIntro?: boolean }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const [formData, setFormData] = useState({
@@ -55,7 +66,7 @@ export function Contact() {
   return (
     <section id="contact" className="py-24 lg:py-32 bg-secondary/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
+        {showIntro ? <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -69,20 +80,29 @@ export function Contact() {
             className="text-4xl sm:text-5xl font-bold uppercase tracking-tight mt-4 mb-6"
             style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
           >
-            Let&apos;s Get Started
+            Get in Touch
           </h2>
           <p className="text-muted-foreground text-lg">
-            Drop me a message, give me a call, or send a WhatsApp. I&apos;ll get back to you quickly and we can sort out your first session.
+            Message on WhatsApp, call, or use the form. Sessions are booked by appointment.{" "}
+            <Link href="/contact" className="underline decoration-primary/60 underline-offset-4 hover:text-primary">
+              contact and booking
+            </Link>
           </p>
-        </motion.div>
+        </motion.div> : null}
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
+            <h2
+              className="text-3xl font-bold uppercase tracking-tight mb-6"
+              style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
+            >
+              Send a Message
+            </h2>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
@@ -169,8 +189,8 @@ export function Contact() {
 
           {/* Contact Info & Map */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="space-y-8"
           >
@@ -181,17 +201,18 @@ export function Contact() {
                   <MapPin className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">Location</h3>
+                  <h2 className="font-semibold text-foreground mb-1 text-xl uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>Find Us</h2>
                   <p className="text-muted-foreground">
                     <span className="font-semibold text-foreground">{businessName}</span>
-                    {", "}
+                    <br />
                     {businessAddressLine}
-                    {", "}
+                    <br />
                     <a href={`tel:${businessPhoneTel}`} className="hover:text-primary transition-colors">
                       {businessPhoneDisplay}
                     </a>
                   </p>
-                  <p className="text-muted-foreground">Free parking available</p>
+                  <p className="text-muted-foreground">Free parking is available at {businessAddressLine}.</p>
+                  {pureGymDetailLine ? <p className="text-muted-foreground mt-2">{pureGymDetailLine}</p> : null}
                 </div>
               </div>
 
@@ -213,8 +234,8 @@ export function Contact() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground mb-1">Email</h3>
-                  <a href="mailto:adamsipika6@gmail.com" className="text-muted-foreground hover:text-primary transition-colors break-all">
-                    adamsipika6@gmail.com
+                  <a href={`mailto:${businessEmail}`} className="text-muted-foreground hover:text-primary transition-colors break-all">
+                    {businessEmail}
                   </a>
                 </div>
               </div>
@@ -223,7 +244,7 @@ export function Contact() {
             {/* Quick Contact Buttons */}
             <div className="flex flex-wrap gap-4">
               <a
-                href="https://wa.me/447946497738"
+                href={createWhatsAppLink(bookingMessages.general)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 bg-[#25D366] text-white px-6 py-3 font-semibold uppercase tracking-wider text-sm hover:bg-[#25D366]/90 transition-colors"
@@ -232,7 +253,7 @@ export function Contact() {
                 WhatsApp
               </a>
               <a
-                href="https://instagram.com/as.boxingfitness"
+                href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white px-6 py-3 font-semibold uppercase tracking-wider text-sm hover:opacity-90 transition-opacity"
@@ -245,7 +266,7 @@ export function Contact() {
             {/* Map */}
             <div className="relative aspect-video bg-card border border-border overflow-hidden">
               <iframe
-                src="https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s5091563003234848869"
+                src={googleMapsEmbedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

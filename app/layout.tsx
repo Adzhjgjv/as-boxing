@@ -21,11 +21,11 @@ export const metadata: Metadata = {
     google: 'RGwJn_nuzhoUP61stizYxmHxLlEOorWBbO7PL_bXLlM',
   },
   title: {
-default: "BEST Personal Trainer Bexley - if you're looking for Boxing Coaching near me, Boxing Training near me or Boxing Fitness & Conditioning near me - AS Boxing & Fitness is the place to be",
+    default: 'Personal Trainer Bexley | AS Boxing & Fitness',
     template: '%s | AS Boxing & Fitness',
   },
   description:
-    '1-to-1 boxing coaching in Belvedere, Bexley with an active competitive boxer and 3x London Champion. Beginner-friendly boxing, fitness and skills coaching. Book on WhatsApp.',
+    'Personal trainer in Bexley: boxing 1-to-1 coaching at Belvedere Boxing Club, Belvedere. 3x London Champion, English and Polish. From £50. Book on WhatsApp.',
   alternates: {
     canonical: '/',
   },
@@ -33,9 +33,9 @@ default: "BEST Personal Trainer Bexley - if you're looking for Boxing Coaching n
     type: 'website',
     url: siteUrl,
     siteName: 'AS Boxing & Fitness',
-  title: "BEST Personal Trainer Bexley - if you're looking for Boxing Coaching near me, Boxing Training near me or Boxing Fitness & Conditioning near me - AS Boxing & Fitness is the place to be",
+    title: 'Personal Trainer Bexley | AS Boxing & Fitness',
     description:
-      '1-to-1 boxing coaching with an active competitive boxer and 3x London Champion. Book a session in Belvedere, Bexley.',
+      'Personal trainer in Bexley: boxing 1-to-1 coaching at Belvedere Boxing Club, Belvedere. 3x London Champion, English and Polish. From £50. Book on WhatsApp.',
     images: [
       {
         url: '/image.webp',
@@ -47,9 +47,9 @@ default: "BEST Personal Trainer Bexley - if you're looking for Boxing Coaching n
   },
   twitter: {
     card: 'summary_large_image',
-    title: "BEST Personal Trainer Bexley - if you're looking for Boxing Coaching near me, Boxing Training near me or Boxing Fitness & Conditioning near me - AS Boxing & Fitness is the place to be",
+    title: 'Personal Trainer Bexley | AS Boxing & Fitness',
     description:
-      '1-to-1 boxing coaching with an active competitive boxer and 3x London Champion.',
+      'Personal trainer in Bexley: 1-to-1 boxing coaching at Belvedere Boxing Club. From £50. Book on WhatsApp.',
     images: ['/image.webp'],
   },
   robots: {

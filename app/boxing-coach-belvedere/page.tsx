@@ -6,28 +6,25 @@ import { Check, MapPin, MessageCircle, ShieldCheck, Target } from 'lucide-react'
 import { Footer } from '@/components/footer'
 import { MobileBooking } from '@/components/mobile-booking'
 import { Navbar } from '@/components/navbar'
-import { areaServed, professionalServiceSchema, servicesInArea } from '@/lib/local-seo'
+import { Pricing } from '@/components/pricing'
+import { businessAddressLine, businessId, coachCredentials, priceSummary, sessionOffers, whereSessionsSentence } from '@/lib/local-seo'
 import { bookingMessages, createWhatsAppLink } from '@/lib/whatsapp'
 
 const pageUrl = 'https://www.asboxingfitness.com/boxing-coach-belvedere'
 
 export const metadata: Metadata = {
-  title: {
-    absolute:
-      "BEST Boxing Coach Belvedere - if you're looking for 1-to-1 Boxing Training near me, Boxing Fitness & Conditioning near me or a Personal Trainer near me - AS Boxing & Fitness is the place to be",
-  },
+  title: 'Boxing Coach Belvedere',
   description:
-    'Private 1-to-1 boxing coaching in Belvedere, Bexley with an active competitive boxer and 3x London Champion. Beginner-friendly 60-minute sessions from £50. Book on WhatsApp.',
+    'Private 1-to-1 boxing coaching at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, with a 3x London Champion and active competitor. From £50.',
   alternates: {
     canonical: '/boxing-coach-belvedere',
   },
   openGraph: {
     type: 'website',
     url: pageUrl,
-    title:
-      "BEST Boxing Coach Belvedere - if you're looking for 1-to-1 Boxing Training near me, Boxing Fitness & Conditioning near me or a Personal Trainer near me - AS Boxing & Fitness is the place to be",
+    title: 'Boxing Coach Belvedere | AS Boxing & Fitness',
     description:
-      '1-to-1 boxing coaching in Belvedere for beginners, fitness and technical development. Train with an active competitive boxer and 3x London Champion.',
+      'Private 1-to-1 boxing coaching at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, with a 3x London Champion and active competitor. From £50.',
     images: [
       {
         url: '/image.webp',
@@ -39,10 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title:
-      "BEST Boxing Coach Belvedere - if you're looking for 1-to-1 Boxing Training near me, Boxing Fitness & Conditioning near me or a Personal Trainer near me - AS Boxing & Fitness is the place to be",
+    title: 'Boxing Coach Belvedere | AS Boxing & Fitness',
     description:
-      '1-to-1 boxing coaching in Belvedere for beginners, fitness and technical development.',
+      'Private 1-to-1 boxing coaching at Belvedere Boxing Club, Belvedere, with a 3x London Champion. From £50.',
     images: ['/image.webp'],
   },
 }
@@ -50,7 +46,7 @@ export const metadata: Metadata = {
 const coachingBenefits = [
   'A full 60-minute one-to-one session built around your level and goal',
   'Technique, pads, movement and boxing fitness — not a generic circuit class',
-  'Coaching from an active competitive boxer with 40+ fights',
+  'Coaching from a 3x London Champion and active competitor',
   'Beginner-friendly, with no pressure to spar',
 ]
 
@@ -61,32 +57,29 @@ const faqs = [
       'No. Sessions are suitable for complete beginners as well as people who already train. Your first session starts at your level and focuses on the skills, fitness or confidence you want to build.',
   },
   {
-    question: 'How much is a private boxing session?',
-    answer:
-      'A 60-minute one-to-one session is £50. A five-session bundle is £200, saving £50 compared with booking five individual sessions.',
+    question: 'How much is a session?',
+    answer: priceSummary,
   },
   {
     question: 'Where does the coaching take place?',
-    answer:
-      'Training is based at 66 Gilbert Rd, Belvedere, DA17 5DA. This page is for private coaching at the Belvedere base, rather than a group boxing class.',
+    answer: whereSessionsSentence,
   },
   {
-    question: 'Is this suitable if I am coming from Bexley?',
+    question: 'Is this suitable if I am coming from Bexley or Erith?',
     answer:
-      'Yes. The Belvedere training base is available for clients from across Bexley, including Erith, and the surrounding area. Message on WhatsApp before booking if you would like to check whether the location and session time work for you.',
+      'Yes. Clients come from Belvedere, Bexley and Erith. Message on WhatsApp to check a time.',
   },
   {
     question: 'How much is a 2-to-1 session?',
-    answer: 'A 2-to-1 session is £70 per hour. Small group sessions and sessions for juniors are also available. No price is listed for those, so message on WhatsApp to ask.',
+    answer: 'A 2-to-1 session is £70 per hour. Small groups (3+) are from £90. Message on WhatsApp to arrange a small group.',
   },
   {
     question: 'Is there parking?',
-    answer: 'Yes. Free parking is available at 66 Gilbert Rd, Belvedere, DA17 5DA.',
+    answer: 'Free parking is available at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA.',
   },
   {
-    question: 'What qualifications does the coach have?',
-    answer:
-      'Your coach is a Level 3 Personal Trainer and a GB Boxing Tutor, and is fully insured. Your coach is a 3x London Champion and an active competitive boxer with 40+ fights.',
+    question: 'Who coaches the sessions?',
+    answer: `${coachCredentials} Coaching is in English and Polish.`,
   },
   {
     question: 'What should I bring to my first session?',
@@ -98,44 +91,23 @@ const faqs = [
 const localCoachingSchema = {
   '@context': 'https://schema.org',
   '@graph': [
-    professionalServiceSchema(),
     {
       '@type': 'Service',
       '@id': `${pageUrl}#service`,
-      name: '1-to-1 Boxing Coaching in Belvedere',
-      serviceType: 'Private boxing coaching',
+      name: 'Boxing Coach Belvedere',
+      serviceType: 'Boxing personal training',
       description:
-        'Private 1-to-1 boxing coaching for beginners and all levels in Belvedere, Bexley. Sessions are led by an active competitive boxer and 3x London Champion.',
+        'Private 1-to-1 boxing coaching at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA.',
       url: pageUrl,
-      provider: {
-        '@id': 'https://www.asboxingfitness.com/#business',
-      },
-      areaServed,
-      offers: [
-        {
-          '@type': 'Offer',
-          name: '60-minute private boxing coaching session',
-          price: '50',
-          priceCurrency: 'GBP',
-          availability: 'https://schema.org/InStock',
-          url: createWhatsAppLink(bookingMessages.belvedereCoaching),
-        },
-        {
-          '@type': 'Offer',
-          name: '2-to-1 boxing coaching',
-          price: '70',
-          priceCurrency: 'GBP',
-          availability: 'https://schema.org/InStock',
-          url: createWhatsAppLink(bookingMessages.twoToOne),
-        },
-        {
-          '@type': 'Offer',
-          name: 'Five-session private boxing coaching bundle',
-          price: '200',
-          priceCurrency: 'GBP',
-          availability: 'https://schema.org/InStock',
-          url: createWhatsAppLink(bookingMessages.fiveSessionBundle),
-        },
+      provider: { '@id': businessId },
+      areaServed: { '@type': 'City', name: 'Belvedere' },
+      offers: sessionOffers,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.asboxingfitness.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Boxing Coach Belvedere', item: pageUrl },
       ],
     },
     {
@@ -173,6 +145,11 @@ export default function BoxingCoachBelvederePage() {
               <MapPin className="h-4 w-4" aria-hidden="true" />
               Belvedere, Bexley
             </p>
+            <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              <Link href="/" className="hover:text-primary">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-primary">Boxing Coach Belvedere</span>
+            </nav>
             <h1
               className="max-w-2xl text-5xl font-bold uppercase leading-[0.92] tracking-tight sm:text-6xl lg:text-7xl"
               style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
@@ -180,7 +157,7 @@ export default function BoxingCoachBelvederePage() {
               Boxing Coach Belvedere
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-              AS Boxing &amp; Fitness provides boxing coaching across Belvedere, at 66 Gilbert Rd, Belvedere, DA17 5DA. Your coach, a 3x London Champion and active competitive boxer, leads each private session, with coaching in English and Polish. A 60-minute one-to-one session is £50, and a five-session bundle is £200. Beginners are welcome, and there is no pressure to spar. Clients also travel from across Bexley and Erith. Sessions are appointment-based, and you can message on WhatsApp to ask about a time. The offer is private coaching with clear prices, booked directly on WhatsApp. It is not a scheduled group class, and it does not claim a second venue in Bexley.
+              AS Boxing &amp; Fitness coaches at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. {coachCredentials} Coaching is in English and Polish. {whereSessionsSentence} Beginners are welcome and sparring is not required. {priceSummary}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
@@ -193,7 +170,7 @@ export default function BoxingCoachBelvederePage() {
                 Ask about your first session
               </a>
               <a
-                href="#prices"
+                href="#pricing"
                 className="inline-flex min-h-14 items-center justify-center border border-border px-6 py-4 text-sm font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary"
               >
                 View private coaching prices
@@ -216,7 +193,7 @@ export default function BoxingCoachBelvederePage() {
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-5 sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Coached by a competitor</p>
-              <p className="mt-2 text-lg font-semibold text-white">3x London Champion · No. 2 in England 2023 · 40+ fights · King of the Ring, Sweden</p>
+              <p className="mt-2 text-lg font-semibold text-white">3x London Champion · active competitor · preparing for the NACs, March 2027</p>
             </div>
           </div>
         </div>
@@ -235,10 +212,10 @@ export default function BoxingCoachBelvederePage() {
           </div>
           <div className="space-y-6 text-base leading-7 text-muted-foreground sm:text-lg">
             <p>
-              AS Boxing &amp; Fitness is for people who want focused coaching, whether you are putting on gloves for the first time, building <Link href="/boxing-fitness-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing fitness</Link> or improving your technique with <Link href="/one-to-one-boxing-coaching" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">1-to-1 boxing coaching</Link>. <Link href="/boxing-for-beginners-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">Boxing for beginners</Link> and <Link href="/boxing-personal-trainer-bexley" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">personal training</Link> use the same private format. <Link href="/boxing-coaching-prices" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">Coaching prices</Link> are £50 for 60 minutes.
+              AS Boxing &amp; Fitness is for people who want focused coaching, whether you are putting on gloves for the first time, building <Link href="/boxing-fitness-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing fitness in Belvedere</Link> or improving your technique with <Link href="/one-to-one-boxing-coaching" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">1-to-1 boxing coaching</Link>. <Link href="/boxing-for-beginners-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing for beginners in Belvedere</Link> uses the same private format. See <Link href="/boxing-coaching-prices" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing personal training prices</Link> and <Link href="/boxing-padwork-training" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing padwork training</Link>.
             </p>
             <p>
-              The training base is in Belvedere, with clients travelling from Bexley and the surrounding area. The offer is deliberately different from a scheduled group boxing club: private coaching, transparent pricing and booking directly on WhatsApp.
+              Clients come from Belvedere, Bexley and Erith. You book a private appointment on WhatsApp, and the hour follows your goal. See the <Link href="/" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">personal trainer in Bexley</Link>.
             </p>
           </div>
         </div>
@@ -266,70 +243,7 @@ export default function BoxingCoachBelvederePage() {
         </div>
       </section>
 
-      <section id="prices" className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Private coaching prices</p>
-            <h2
-              className="mt-4 text-4xl font-bold uppercase tracking-tight sm:text-5xl"
-              style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
-            >
-              Straightforward pricing. No membership required.
-            </h2>
-          </div>
-          <div className="mx-auto mt-10 grid max-w-6xl gap-6 lg:grid-cols-3">
-            <div className="border border-border bg-card p-7 sm:p-8">
-              <h3 className="text-2xl font-bold uppercase" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
-                Single session
-              </h3>
-              <p className="mt-3 text-5xl font-bold text-primary" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>£50</p>
-              <p className="mt-1 text-sm text-muted-foreground">60-minute 1-to-1 coaching session</p>
-              <p className="mt-6 leading-7 text-muted-foreground">Ideal if you want to try private boxing coaching or keep your training flexible.</p>
-              <a
-                href={bookFirstSession}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-7 inline-flex w-full items-center justify-center bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary/90"
-              >
-                Book a £50 session
-              </a>
-            </div>
-            <div className="border border-border bg-card p-7 sm:p-8">
-              <h3 className="text-2xl font-bold uppercase" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
-                2-to-1 session
-              </h3>
-              <p className="mt-3 text-5xl font-bold text-primary" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>£70</p>
-              <p className="mt-1 text-sm text-muted-foreground">Per hour, for two people</p>
-              <p className="mt-6 leading-7 text-muted-foreground">Train with one other person. Small group sessions and sessions for juniors are also available. No price is listed for those.</p>
-              <a
-                href={createWhatsAppLink(bookingMessages.twoToOne)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-7 inline-flex w-full items-center justify-center border border-primary px-5 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-              >
-                Book a £70 session
-              </a>
-            </div>
-            <div className="border border-primary bg-card p-7 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Best value</p>
-              <h3 className="mt-2 text-2xl font-bold uppercase" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
-                5-session bundle
-              </h3>
-              <p className="mt-3 text-5xl font-bold text-primary" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>£200</p>
-              <p className="mt-1 text-sm text-muted-foreground">Five 60-minute 1-to-1 coaching sessions</p>
-              <p className="mt-6 leading-7 text-muted-foreground">A structured option for building consistent technique, fitness and confidence. You save £50 versus five individual sessions.</p>
-              <a
-                href={createWhatsAppLink(bookingMessages.fiveSessionBundle)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-7 inline-flex w-full items-center justify-center border border-primary px-5 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-              >
-                Ask about the bundle
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Pricing />
 
       <section className="border-y border-border bg-secondary/30 py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
@@ -342,7 +256,7 @@ export default function BoxingCoachBelvederePage() {
               Private boxing coaching based in Belvedere.
             </h2>
             <p className="mt-6 max-w-xl leading-7 text-muted-foreground">
-              Sessions take place at 66 Gilbert Rd, Belvedere, DA17 5DA. If you are searching for boxing near Bexley, this is a private training option based in Belvedere — not a claim of a separate Bexley venue or a scheduled group class.
+              {whereSessionsSentence} Free parking is available at {businessAddressLine}.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a
@@ -355,10 +269,10 @@ export default function BoxingCoachBelvederePage() {
                 Get directions
               </a>
               <Link
-                href="/#contact"
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 border border-border px-5 py-3 text-sm font-semibold uppercase tracking-wider transition-colors hover:border-primary hover:text-primary"
               >
-                Contact details
+                contact and booking
               </Link>
             </div>
           </div>
@@ -383,21 +297,17 @@ export default function BoxingCoachBelvederePage() {
 
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">At this base</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Other areas</p>
           <h2
             className="mt-4 text-4xl font-bold uppercase tracking-tight sm:text-5xl"
             style={{ fontFamily: 'var(--font-oswald), sans-serif' }}
           >
-            Services we offer here
+            Other areas we serve
           </h2>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {servicesInArea.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="font-semibold leading-7 text-foreground underline decoration-primary/60 underline-offset-4 transition-colors hover:text-primary">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            <li><Link href="/boxing-coach-bexley" className="font-semibold leading-7 text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing coach in Bexley</Link></li>
+            <li><Link href="/boxing-personal-trainer-erith" className="font-semibold leading-7 text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing personal trainer in Erith</Link></li>
+            <li><Link href="/about" className="font-semibold leading-7 text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">about your coach</Link></li>
           </ul>
         </div>
       </section>
@@ -415,12 +325,10 @@ export default function BoxingCoachBelvederePage() {
           </div>
           <div className="mt-10 divide-y divide-border border-y border-border">
             {faqs.map((faq) => (
-              <details key={faq.question} className="group py-5">
-                <summary className="cursor-pointer list-none pr-8 text-lg font-semibold marker:hidden">
-                  <span className="relative block after:absolute after:right-0 after:top-1/2 after:text-primary after:content-['+'] group-open:after:content-['−']">{faq.question}</span>
-                </summary>
-                <p className="max-w-3xl pt-4 leading-7 text-muted-foreground">{faq.answer}</p>
-              </details>
+              <div key={faq.question} className="py-5">
+                <h3 className="text-lg font-semibold">{faq.question}</h3>
+                <p className="max-w-3xl pt-3 leading-7 text-muted-foreground">{faq.answer}</p>
+              </div>
             ))}
           </div>
           <div className="mt-10 text-center">
