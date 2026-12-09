@@ -16,14 +16,13 @@ export const priceSummaryPl = `Pojedyncza sesja 1 na 1 trwa 60 minut i kosztuje 
 export const heroIntroPl = `${businessName} to trener personalny dla Bexley, Erith i Belvedere. Treningi na siłowni pod siłę, redukcję tkanki tłuszczowej albo pierwsze kroki są w Erith, a boks możesz dołożyć, jeśli chcesz. Sesje bokserskie są też w ${businessAddressLine}. Twój trener ma kwalifikacje Level 3 Personal Trainer i GB Boxing Tutor, jest 3-krotnym mistrzem Londynu i aktywnym zawodnikiem, i prowadzi trening po angielsku i po polsku. Sesje zaczynają się od £50. Umów się na WhatsAppie.`
 
 const pureGymName = 'PureGym Erith'
-const pureGymAddress = 'Riverside Shopping Centre, Unit 13, Erith DA8 1RG'
 
 export const pureGymTrainsClientsLinePl = SHOW_PUREGYM
   ? `Sesje bokserskie w Belvedere Boxing Club; boks i trening personalny na siłowni w ${pureGymName}.`
   : ''
 
 export const homepageLocationAnswerPl = SHOW_PUREGYM
-  ? `Trening personalny na siłowni jest w ${pureGymName}, ${pureGymAddress}. Sesje bokserskie są w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, a boks możesz dołożyć do treningu na siłowni w Erith. Sesje dla juniorów są tylko w Belvedere Boxing Club.`
+  ? `Trening personalny na siłowni odbywa się w ${pureGymName}. Sesje bokserskie są w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, a boks możesz dołożyć do treningu na siłowni w Erith. Sesje dla juniorów są tylko w Belvedere Boxing Club.`
   : 'Trening personalny na siłowni jest w siłowni w Erith. Sesje bokserskie są w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Sesje dla juniorów są tylko w Belvedere Boxing Club.'
 
 export const erithLocationLinePl = SHOW_PUREGYM
