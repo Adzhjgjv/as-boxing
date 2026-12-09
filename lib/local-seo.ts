@@ -64,7 +64,7 @@ export function professionalServiceSchema() {
     image: 'https://www.asboxingfitness.com/image.webp',
     logo: 'https://www.asboxingfitness.com/logo.webp',
     telephone: businessPhoneDisplay,
-    email: 'as.boxingfitness@icloud.com',
+    email: 'adamsipika6@gmail.com',
     priceRange: '£50–£200',
     address: {
       '@type': 'PostalAddress',
