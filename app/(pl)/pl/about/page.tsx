@@ -5,7 +5,7 @@ import { languageAlternates } from '@/lib/i18n'
 
 const title = 'O trenerze boksu'
 const description =
-  'Trener AS Boxing & Fitness: 3-krotny mistrz Londynu i aktywny zawodnik, trening 1 na 1 w Belvedere Boxing Club w Belvedere, po angielsku i po polsku.'
+  'AS Boxing & Fitness: trening boksu 1 na 1 w Belvedere Boxing Club. 3-krotny mistrz Londynu, aktywny zawodnik. Po angielsku i po polsku.'
 
 export const metadata: Metadata = {
   title,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.asboxingfitness.com/pl/about',
     title: `${title} | AS Boxing & Fitness`,
-    description: 'Trener AS Boxing & Fitness: 3-krotny mistrz Londynu i aktywny zawodnik, trening 1 na 1 w Belvedere Boxing Club.',
+    description: 'AS Boxing & Fitness: trening boksu 1 na 1 w Belvedere Boxing Club. 3-krotny mistrz Londynu, aktywny zawodnik.',
   },
 }
 

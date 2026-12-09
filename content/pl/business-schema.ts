@@ -3,10 +3,10 @@ import { sessionOffers, professionalServiceSchema } from '@/lib/local-seo'
 const plPricesUrl = 'https://www.asboxingfitness.com/pl/boxing-coaching-prices'
 
 const offerNames = [
-  'Pojedyncza sesja 1 na 1, 60 minut',
-  'Pakiet 5 sesji (do wykorzystania w 6 tygodni)',
-  'Pakiet 10 sesji (do wykorzystania w 12 tygodni)',
-  'Sesja 2 na 1 (za godzinę)',
+  'Pojedynczy trening 1 na 1, 60 minut',
+  'Pakiet 5 treningów (do wykorzystania w 6 tygodni)',
+  'Pakiet 10 treningów (do wykorzystania w 12 tygodni)',
+  'Trening 2 na 1 (za godzinę)',
   'Małe grupy (3+)',
 ]
 
@@ -15,7 +15,7 @@ export function polishSessionOffers() {
     ...offer,
     name: offerNames[index] ?? offer.name,
     url: plPricesUrl,
-    ...(offer.description ? { description: 'Małe grupy (3+): od £90 za sesję dla całej grupy' } : {}),
+    ...(offer.description ? { description: 'Małe grupy (3+): od £90 za trening dla całej grupy' } : {}),
   }))
 }
 
@@ -26,7 +26,7 @@ export function polishProfessionalServiceSchema() {
     ...schema,
     inLanguage: 'pl',
     description:
-      'AS Boxing & Fitness prowadzi indywidualny trening boksu w Belvedere Boxing Club w Belvedere, dla osób z Bexley, Erith i Belvedere.',
+      'AS Boxing & Fitness oferuje treningi personalne i trening boksu w Belvedere Boxing Club w Belvedere, dla osób z Bexley, Erith i Belvedere.',
     hasOfferCatalog: {
       ...schema.hasOfferCatalog,
       name: 'Trening personalny i boks',

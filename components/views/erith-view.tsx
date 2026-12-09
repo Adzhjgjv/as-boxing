@@ -23,9 +23,9 @@ export function ErithView({ locale = 'en' }: { locale?: Locale }) {
   const faqs = pl
     ? [
         { question: erithMembershipQuestionPl, answer: erithMembershipAnswerPl },
-        { question: 'Czy boks może być częścią treningu na siłowni?', answer: 'Tak. Boks możesz dołożyć do swoich sesji.' },
-        { question: 'Czy trenujesz juniorów w Erith?', answer: 'Sesje dla juniorów są w Belvedere Boxing Club.' },
-        { question: 'Ile kosztuje sesja?', answer: priceSummaryPl },
+        { question: 'Czy mogę dołożyć boks do treningu na siłowni?', answer: 'Tak. Jeśli chcesz, dołożę boks do Twoich treningów.' },
+        { question: 'Czy prowadzisz treningi dla juniorów w Erith?', answer: 'Nie. Treningi dla juniorów są w Belvedere Boxing Club.' },
+        { question: 'Ile kosztuje trening?', answer: priceSummaryPl },
       ]
     : [
         { question: erithMembershipQuestion, answer: erithMembershipAnswer },
@@ -39,18 +39,18 @@ export function ErithView({ locale = 'en' }: { locale?: Locale }) {
         crumb: 'Trener personalny Erith',
         eyebrow: 'Erith',
         h1: 'Trener personalny Erith',
-        introBefore: 'Indywidualny trening personalny na siłowni w Erith pod siłę, spalanie tłuszczu albo pierwsze kroki w treningu. Boks możesz dołożyć do swoich sesji. Szersza usługa to',
+        introBefore: 'Treningi personalne 1 na 1 na siłowni w Erith: siła, spalanie tłuszczu albo pierwsze kroki w treningu. Jeśli chcesz, dołożę do nich boks. Zobacz też:',
         bexley: 'trener personalny w Bexley',
         location: erithLocationLinePl,
-        book: 'Umów na WhatsAppie',
+        book: 'Umów trening na WhatsAppie',
         strength: 'Siła',
-        strengthBody: 'Sesje na siłę są ułożone wokół tego, co możesz trenować w tym tygodniu. Praca zostaje z Tobą, na siłowni, i jest korygowana, kiedy siła rośnie.',
+        strengthBody: 'Treningi siłowe dobieram do tego, co możesz zrobić w danym tygodniu. Pracujemy razem na siłowni, a gdy rośnie Twoja siła, dostosowuję plan.',
         fat: 'Spalanie tłuszczu',
-        fatBody: 'Sesje na spalanie tłuszczu to trening personalny na siłowni ułożony wokół Twojego celu. Nie ma ustalonego wyniku ani zadanej liczby tygodni.',
-        beginners: 'Pierwszy raz na treningu',
-        beginnersBody: 'Zaczynasz od swojego poziomu. Doświadczenie nie jest potrzebne. Pierwsze sesje pokazują, jak trenować na siłowni, w tempie, które da się powtórzyć w następnym tygodniu.',
+        fatBody: 'Treningi na spalanie tłuszczu to trening personalny na siłowni dopasowany do Twojego celu. Nie ma z góry ustalonego wyniku ani liczby tygodni.',
+        beginners: 'Pierwszy trening',
+        beginnersBody: 'Zaczynamy od Twojego poziomu. Nie musisz mieć doświadczenia. Na pierwszych treningach pokażę Ci, jak trenować na siłowni, w tempie, które da się powtórzyć w kolejnym tygodniu.',
         boxing: 'Boks',
-        boxingBody: 'Boks możesz dołożyć do swoich sesji. Sesje tylko bokserskie są też w Belvedere Boxing Club. Sesje dla juniorów są w Belvedere Boxing Club.',
+        boxingBody: 'Jeśli chcesz, dołożę boks do treningu na siłowni. Treningi tylko bokserskie prowadzę też w Belvedere Boxing Club. Treningi dla juniorów są w Belvedere Boxing Club.',
         questions: 'Pytania',
         serviceName: 'Trening personalny: siła, spalanie tłuszczu i początki',
       }

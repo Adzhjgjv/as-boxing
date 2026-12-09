@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { ContactView } from '@/components/views/contact-view'
 import { languageAlternates } from '@/lib/i18n'
 
-const title = 'Kontakt i rezerwacja sesji'
+const title = 'Kontakt i rezerwacja treningu'
 const description =
   'Umów trening personalny z boksem w AS Boxing & Fitness, Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. WhatsApp albo telefon 07946 497738.'
 

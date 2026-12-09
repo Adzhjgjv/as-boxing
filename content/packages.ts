@@ -14,61 +14,61 @@ export type TrainingPackageCopy = {
 const trainingPackagesPl: readonly TrainingPackageCopy[] = [
   {
     id: 'single',
-    name: 'Pojedyncza sesja',
+    name: 'Pojedynczy trening',
     price: '£50',
-    period: 'sesja 1 na 1, 60 minut',
-    description: 'Godzina z trenerem. Prosty sposób, żeby zacząć.',
+    period: 'trening 1 na 1, 60 minut',
+    description: 'Godzina ze mną. Prosty sposób, żeby zacząć.',
     features: [
-      'Sesja 1 na 1, 60 minut',
-      'Termin umawiany indywidualnie',
-      'Początkujący mile widziani',
+      'Trening 1 na 1, 60 minut',
+      'Termin umawiamy indywidualnie',
+      'Możesz zacząć od zera',
       'Sparing nie jest wymagany',
     ],
-    cta: 'Umów sesję',
+    cta: 'Umów trening',
   },
   {
     id: 'block5',
-    name: 'Pakiet 5 sesji',
+    name: 'Pakiet 5 treningów',
     price: '£200',
-    period: '£40 za sesję',
-    description: 'Pięć sesji 1 na 1 po 60 minut. Wykorzystaj pakiet w ciągu 6 tygodni.',
+    period: '£40 za trening',
+    description: 'Pięć treningów 1 na 1 po 60 minut. Wykorzystaj pakiet w ciągu 6 tygodni.',
     features: [
-      '5 × sesja 1 na 1, 60 minut',
-      '£40 za sesję',
+      '5 × trening 1 na 1, 60 minut',
+      '£40 za trening',
       'Do wykorzystania w 6 tygodni',
-      '£50 taniej niż pięć pojedynczych sesji',
+      '£50 taniej niż pięć pojedynczych treningów',
     ],
-    cta: 'Umów pakiet 5 sesji',
+    cta: 'Umów pakiet 5 treningów',
   },
   {
     id: 'block10',
-    name: 'Pakiet 10 sesji',
+    name: 'Pakiet 10 treningów',
     price: '£380',
-    period: '10 sesji',
-    description: 'Dziesięć sesji 1 na 1 po 60 minut. Wykorzystaj pakiet w ciągu 12 tygodni.',
+    period: '10 treningów',
+    description: 'Dziesięć treningów 1 na 1 po 60 minut. Wykorzystaj pakiet w ciągu 12 tygodni.',
     features: [
-      '10 × sesja 1 na 1, 60 minut',
+      '10 × trening 1 na 1, 60 minut',
       'Do wykorzystania w 12 tygodni',
-      '£120 taniej niż dziesięć pojedynczych sesji',
+      '£120 taniej niż dziesięć pojedynczych treningów',
     ],
-    cta: 'Umów pakiet 10 sesji',
+    cta: 'Umów pakiet 10 treningów',
   },
   {
     id: 'two',
-    name: 'Sesja 2 na 1',
+    name: 'Trening 2 na 1',
     price: '£70',
     period: 'za godzinę',
     description: 'Dwie osoby trenują razem.',
-    features: ['£70 za godzinę', 'Dwie osoby trenują razem', 'Termin umawiany indywidualnie'],
+    features: ['£70 za godzinę', 'Dwie osoby trenują razem', 'Termin umawiamy indywidualnie'],
     cta: 'Umów 2 na 1',
   },
   {
     id: 'group',
     name: 'Małe grupy (3+)',
     price: 'od £90',
-    period: 'za sesję dla całej grupy',
-    description: 'Małe grupy (3+): od £90 za sesję dla całej grupy. Napisz na WhatsAppie, żeby ustalić termin.',
-    features: ['Małe grupy (3+): od £90 za sesję dla całej grupy', 'Napisz na WhatsAppie, żeby ustalić termin'],
+    period: 'za trening dla całej grupy',
+    description: 'Małe grupy (3+): od £90 za trening dla całej grupy. Napisz do mnie, żeby ustalić termin.',
+    features: ['Małe grupy (3+): od £90 za trening dla całej grupy', 'Napisz do mnie, żeby ustalić termin'],
     cta: 'Zapytaj o małą grupę',
   },
 ]
@@ -78,5 +78,5 @@ export function getTrainingPackages(locale: Locale): readonly TrainingPackageCop
 }
 
 export function groupPriceLabel(locale: Locale) {
-  return locale === 'pl' ? 'od £90 za sesję dla całej grupy' : 'from £90 per session for the whole group'
+  return locale === 'pl' ? 'od £90 za trening dla całej grupy' : 'from £90 per session for the whole group'
 }

@@ -56,6 +56,17 @@ These are locked. They are used on every Polish page, in metadata, JSON-LD and W
 | 5.0 from 15 Google reviews | 5.0 z 15 opinii w Google | The six quotes stay in English. The line under each name is „Opinia z Google”. |
 | Free parking is available at … | Darmowy parking jest przy … | „Darmowy” vs „bezpłatny”. I used „darmowy”. |
 
+## Notes added after the native rewrite (2026-12-09)
+
+Adam's research file is applied. The before → after table is used verbatim for the homepage meta, the homepage intro, the three cards and the six Erith lines it covers.
+
+- Live copy now says „trening/treningi”, not „sesja”, including WhatsApp prefills. The greeting stays „Cześć Adam, chcę umówić…”.
+- Brand voice is only in titles, H1s, meta, schema, the footer line and the first sentence of the homepage intro („AS Boxing & Fitness oferuje…”). The rest is first person, with „pracujemy / zaczynamy” when it is the work together. „Twój trener” is gone.
+- Erith strength line follows the table: we work together in the gym and I adjust the plan as strength grows. The older „praca zostaje z Tobą” is not used.
+- Fat-loss line keeps the table's „Nie ma z góry ustalonego wyniku ani liczby tygodni.” The stronger „Nie obiecuję…” was not used.
+- Prices stay „£50” and „od £50”. No source in the research settled „50 £” or „funtów”.
+- PureGym line is „To moja własna usługa, nie usługa PureGym.” No street address anywhere.
+
 ## Left in English on purpose
 
 Names and numbers, unchanged: AS Boxing & Fitness, Adam, Belvedere Boxing Club, PureGym Erith, King of the Ring, Capital Cup, £50, £200, £380, £70, from £90, 66 Gilbert Rd, Belvedere DA17 5DA, 07946 497738, adamsipika6@gmail.com, and the six Google reviews.

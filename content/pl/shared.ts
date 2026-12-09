@@ -5,32 +5,32 @@ import {
 } from '@/lib/local-seo'
 
 export const coachCredentialsPl =
-  'Twój trener to 3-krotny mistrz Londynu i aktywny zawodnik, nr 2 w Anglii (2023), z ponad 40 walkami. Wśród wygranych są King of the Ring, duży puchar bokserski w Szwecji, i Capital Cup. Trener jest trenerem personalnym z kwalifikacjami Level 3 i GB Boxing Tutor oraz jest w pełni ubezpieczony.'
+  'Jestem 3-krotnym mistrzem Londynu i aktywnym zawodnikiem, nr 2 w Anglii (2023), z ponad 40 walkami. Wśród wygranych są King of the Ring, duży puchar bokserski w Szwecji, i Capital Cup. Mam kwalifikacje Level 3 Personal Trainer i GB Boxing Tutor. Jestem w pełni ubezpieczony.'
 
-export const whereSessionsSentencePl = `Sesje bokserskie są w ${businessAddressLine}, po umówieniu terminu.`
+export const whereSessionsSentencePl = `Treningi bokserskie prowadzę w ${businessAddressLine}. Termin umawiamy indywidualnie.`
 
-export const smallGroupPriceLinePl = 'Małe grupy (3+): od £90 za sesję dla całej grupy'
+export const smallGroupPriceLinePl = 'Małe grupy (3+): od £90 za trening dla całej grupy'
 
-export const priceSummaryPl = `Pojedyncza sesja 1 na 1 trwa 60 minut i kosztuje £50. Pakiet 5 sesji to £200 (£40 za każdą), do wykorzystania w ciągu 6 tygodni. Pakiet 10 sesji to £380, do wykorzystania w ciągu 12 tygodni. Sesja 2 na 1 kosztuje £70 za godzinę. ${smallGroupPriceLinePl}.`
+export const priceSummaryPl = `Pojedynczy trening 1 na 1 trwa 60 minut i kosztuje £50. Pakiet 5 treningów to £200 (£40 za każdy), do wykorzystania w ciągu 6 tygodni. Pakiet 10 treningów to £380, do wykorzystania w ciągu 12 tygodni. Trening 2 na 1 kosztuje £70 za godzinę. ${smallGroupPriceLinePl}.`
 
-export const heroIntroPl = `${businessName} to trener personalny dla Bexley, Erith i Belvedere. Treningi na siłowni pod siłę, spalanie tłuszczu albo pierwsze kroki są w Erith, a boks możesz dołożyć, jeśli chcesz. Sesje bokserskie są też w ${businessAddressLine}. Twój trener ma kwalifikacje Level 3 Personal Trainer i GB Boxing Tutor, jest 3-krotnym mistrzem Londynu i aktywnym zawodnikiem, i prowadzi trening po angielsku i po polsku. Sesje zaczynają się od £50. Umów się na WhatsAppie.`
+export const heroIntroPl = `${businessName} oferuje treningi personalne w Bexley, Erith i Belvedere. Na siłowni w Erith pracujemy nad siłą i spalaniem tłuszczu albo zaczynamy od zera, a jeśli chcesz, dokładam do tego boks. Treningi bokserskie prowadzę też w ${businessAddressLine}. Mam kwalifikacje Level 3 Personal Trainer i GB Boxing Tutor, jestem 3-krotnym mistrzem Londynu i aktywnym zawodnikiem. Trenuję po angielsku i po polsku. Treningi od £50. Umów trening na WhatsAppie.`
 
 const pureGymName = 'PureGym Erith'
 
 export const pureGymTrainsClientsLinePl = SHOW_PUREGYM
-  ? `Sesje bokserskie w Belvedere Boxing Club; boks i trening personalny na siłowni w ${pureGymName}.`
+  ? `Treningi bokserskie prowadzę w Belvedere Boxing Club. Boks i trening personalny na siłowni prowadzę w ${pureGymName}.`
   : ''
 
 export const homepageLocationAnswerPl = SHOW_PUREGYM
-  ? `Trening personalny na siłowni odbywa się w ${pureGymName}. Sesje bokserskie są w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, a boks możesz dołożyć do treningu na siłowni w Erith. Sesje dla juniorów są tylko w Belvedere Boxing Club.`
-  : 'Trening personalny na siłowni jest w siłowni w Erith. Sesje bokserskie są w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Sesje dla juniorów są tylko w Belvedere Boxing Club.'
+  ? `Trening personalny na siłowni prowadzę w ${pureGymName}. Treningi bokserskie prowadzę w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Boks mogę dołożyć też do treningu na siłowni w Erith. Treningi dla juniorów są tylko w Belvedere Boxing Club.`
+  : 'Trening personalny na siłowni prowadzę w siłowni w Erith. Treningi bokserskie prowadzę w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Treningi dla juniorów są tylko w Belvedere Boxing Club.'
 
 export const erithLocationLinePl = SHOW_PUREGYM
-  ? 'Treningi odbywają się w PureGym Erith, gdzie jestem licencjonowanym trenerem personalnym. To moja własna usługa, niezwiązana z PureGym.'
-  : 'Treningi odbywają się na siłowni w Erith. Napisz na WhatsAppie, jeśli chcesz dokładny adres i informację, co jest potrzebne, żeby tam trenować.'
+  ? 'Treningi odbywają się w PureGym Erith, gdzie jestem licencjonowanym trenerem personalnym. To moja własna usługa, nie usługa PureGym.'
+  : 'Treningi prowadzę na siłowni w Erith. Napisz do mnie, jeśli chcesz dokładny adres i informację, co jest potrzebne, żeby tam trenować.'
 
 export const erithMembershipQuestionPl = SHOW_PUREGYM
-  ? 'Czy potrzebujesz karnetu PureGym?'
+  ? 'Czy potrzebuję karnetu PureGym?'
   : 'Co jest potrzebne, żeby tam trenować?'
 
 export const erithMembershipAnswerPl = SHOW_PUREGYM
@@ -38,7 +38,7 @@ export const erithMembershipAnswerPl = SHOW_PUREGYM
   : 'Napisz na WhatsAppie, co jest potrzebne, żeby tam trenować.'
 
 export const gymTrainingVenueNotePl = SHOW_PUREGYM
-  ? 'Trening personalny na siłowni, w tym siła i spalanie tłuszczu, jest w PureGym Erith.'
+  ? 'Trening personalny na siłowni, w tym siła i spalanie tłuszczu, prowadzę w PureGym Erith.'
   : ''
 
 export const areaPageLinksPl = [

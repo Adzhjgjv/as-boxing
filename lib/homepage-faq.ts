@@ -61,42 +61,42 @@ export const homepageFaqsPl = [
     answer: homepageLocationAnswerPl,
   },
   {
-    question: 'Ile kosztuje sesja?',
+    question: 'Ile kosztuje trening?',
     answer: priceSummaryPl,
   },
   {
-    question: 'Czy potrzebujesz doświadczenia w boksie?',
-    answer: 'Nie potrzebujesz doświadczenia w boksie i sparing nie jest wymagany. Pierwsza sesja zaczyna się od Twojego poziomu.',
+    question: 'Czy mogę zacząć bez doświadczenia w boksie?',
+    answer: 'Tak. Nie musisz mieć doświadczenia, a sparing nie jest wymagany. Zaczynamy od Twojego poziomu.',
   },
   {
-    question: 'W jakich językach jest trening?',
-    answer: 'Trening jest po angielsku i po polsku.',
+    question: 'W jakim języku trenujemy?',
+    answer: 'Po angielsku i po polsku. Cena się nie zmienia.',
   },
   {
     question: 'Jak się umówić?',
-    answer: 'Umów się na WhatsAppie pod numerem 07946 497738. Terminy ustalamy indywidualnie. Napisz, jaki masz cel i kiedy możesz trenować.',
+    answer: 'Napisz do mnie na WhatsAppie, 07946 497738. Podaj cel i kiedy możesz trenować. Termin umawiamy indywidualnie.',
   },
   {
     question: 'Kto prowadzi treningi?',
-    answer: `${coachCredentialsPl} Trening jest po angielsku i po polsku.`,
+    answer: `${coachCredentialsPl} Trenuję po angielsku i po polsku.`,
   },
   {
-    question: 'Jakie sesje możesz umówić?',
+    question: 'Jakie treningi mogę umówić?',
     answer:
-      `W Belvedere Boxing Club sesje to boks 1 na 1, boks dla początkujących, fitness bokserski i kondycja przez boks, sesje 2 na 1 i małe grupy. Sesje dla juniorów są tylko w Belvedere Boxing Club. Nie podajemy przedziału wieku ani ceny dla juniorów. Sesja 2 na 1 kosztuje £70 za godzinę. Małe grupy (3+): od £90 za sesję dla całej grupy. Terminy umawiasz na WhatsAppie, a sparing nie jest wymagany. Początkujący są mile widziani. ${gymTrainingVenueNotePl}`.trim(),
+      `W Belvedere Boxing Club prowadzę boks 1 na 1, boks dla początkujących, fitness bokserski i kondycję przez boks, trening 2 na 1 i małe grupy. Treningi dla juniorów są tylko w Belvedere Boxing Club. Nie podaję przedziału wieku ani ceny dla juniorów. Trening 2 na 1 kosztuje £70 za godzinę. Małe grupy (3+): od £90 za trening dla całej grupy. Sparing nie jest wymagany. Możesz zacząć od zera. ${gymTrainingVenueNotePl}`.trim(),
   },
   {
-    question: 'Czy trenujesz juniorów?',
-    answer: 'Tak. Sesje dla juniorów są dostępne. Nie podajemy przedziału wieku ani ceny dla juniorów, więc napisz na WhatsAppie i zapytaj.',
+    question: 'Czy prowadzisz treningi dla juniorów?',
+    answer: 'Tak. Nie podaję przedziału wieku ani ceny dla juniorów. Napisz do mnie i zapytaj.',
   },
   {
-    question: 'Jakie kwalifikacje ma trener?',
+    question: 'Jakie masz kwalifikacje?',
     answer:
-      'Twój trener jest trenerem personalnym z kwalifikacjami Level 3 i GB Boxing Tutor oraz jest w pełni ubezpieczony. Jest też 3-krotnym mistrzem Londynu i aktywnym zawodnikiem.',
+      'Mam kwalifikacje Level 3 Personal Trainer i GB Boxing Tutor. Jestem w pełni ubezpieczony. Jestem też 3-krotnym mistrzem Londynu i aktywnym zawodnikiem.',
   },
   {
     question: 'Czy jest parking?',
-    answer: 'Przy Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA jest darmowy parking.',
+    answer: 'Tak. Darmowy parking jest przy Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA.',
   },
 ] as const
 

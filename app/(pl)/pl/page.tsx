@@ -5,7 +5,7 @@ import { languageAlternates } from '@/lib/i18n'
 
 const homepageTitle = 'Trener personalny Bexley | AS Boxing & Fitness'
 const description =
-  'Trener personalny w Bexley: siła, spalanie tłuszczu i sesje dla początkujących na siłowni w Erith oraz boks w Belvedere Boxing Club. Od £50. Umów się na WhatsAppie.'
+  'AS Boxing & Fitness: trener personalny w Bexley. Siła, spalanie tłuszczu i start od zera na siłowni w Erith, boks w Belvedere. Od £50. Umów trening na WhatsAppie.'
 
 export const metadata: Metadata = {
   title: { absolute: homepageTitle },
