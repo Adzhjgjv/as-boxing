@@ -37,7 +37,7 @@ export function polishProfessionalServiceSchema() {
           priceCurrency: 'GBP',
           itemOffered: {
             '@type': 'Service',
-            name: 'Trening personalny: siła, redukcja tkanki tłuszczowej i początki',
+            name: 'Trening personalny: siła, spalanie tłuszczu i początki',
             serviceType: 'Trening personalny',
             areaServed: { '@type': 'City', name: 'Erith' },
           },

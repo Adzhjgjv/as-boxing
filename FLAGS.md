@@ -2,29 +2,34 @@
 
 Adam, these are the phrases I would not lock without a native read. English is the current site line. Polish is what the `/pl` pages say. Nothing here is a new fact.
 
-## Voice and grammar
+## Decided by Adam
+
+These are locked. They are used on every Polish page, in metadata, JSON-LD and WhatsApp prefills.
+
+| English | Polish Adam chose | Notes |
+| --- | --- | --- |
+| Hi Adam, I’d like to book… | Cześć Adam, chcę umówić… | Every prefill uses „chcę”. „chcę wziąć” and „chcę zapytać” follow the same pattern. |
+| pads / padwork | tarcze | Declined: praca na tarczach, na tarczach, do tarcz. |
+| jab | prosty | Declined: jak wyprowadzić prosty, podstawy prostego, prostym. The URL slug stays `how-to-throw-a-jab`. |
+| fat loss | spalanie tłuszczu | Headings: „Siła i spalanie tłuszczu”, „Spalanie tłuszczu”, „Sesje na spalanie tłuszczu”. |
+| day pass | wejściówka na dzień | Kept. |
+| Boxing Coach | trener boksu | This is the form used everywhere. |
+| shadowboxing | walka z cieniem | „kontrolowana walka z cieniem”, „podstawowa walka z cieniem”. |
+| hand wraps | bandaże bokserskie | Kept. |
+| 1-to-1 | 1 na 1 | Kept. |
+
+## Still open
 
 | English | Polish | Why it is flagged |
 | --- | --- | --- |
-| Hi Adam, I’d like to book a session. | Cześć Adam, chciałbym umówić sesję. | You asked for this greeting. „Chciałbym” is masculine. A woman would say „chciałabym”. „Chcę” would be neutral. Every WhatsApp prefill uses „chciałbym”. |
 | (throughout) | Ty, without gendered past tense where I could avoid it | A few lines are still easier in the masculine. I rewrote the ones I noticed („żebyś poczuł”, „powinieneś”, „wiedział”) into forms that do not mark gender. Please scan for any I missed. |
 | About | O trenerze | The page talks about „twój trener”, not „ja”. „O mnie” would fight that. The page title is „O trenerze boksu”. |
 | Areas | Miejsca | „Dzielnice” is wrong for Bexley (it is a borough). „Miejsca” is plain. „Obszary” is the closer calque. |
 | Never trained before | Pierwszy raz na treningu | Gender-neutral heading. „Nigdy nie trenowałeś” would mark a man. |
 | The same five prices apply at every session. | Te pięć cen obowiązuje na każdej sesji. | „Te same pięć cen” does not agree. This version does. |
-
-## Boxing words
-
-| English | Polish | Why it is flagged |
-| --- | --- | --- |
-| padwork / pads | łapy | Normal gym word. „Tarcze” is the other one people use. |
-| jab | jab | Left in English. „Prosty” is the Polish name. |
 | sparring | sparing | Standard loanword. |
 | guard | garda | Standard. |
-| hand wraps | bandaże bokserskie | Could also be just „bandaże”. |
-| shadowboxing | bój z cieniem | The real Polish term. It can sound literary. |
 | orthodox / southpaw | orthodox / southpaw | Left in English next to „stójka”. „Klasyczna / leworęczna” is the alternative. |
-| 1-to-1 | 1 na 1 | Could stay „1-to-1” if you want the prices to look identical. |
 | block of 5 / bundle | pakiet | „Blok” would be the calque. |
 | circuit class | zajęcia obwodowe | „Zajęcia w obiegu” would be wrong. |
 
@@ -44,11 +49,9 @@ Adam, these are the phrases I would not lock without a native read. English is t
 
 | English | Polish | Why it is flagged |
 | --- | --- | --- |
-| Boxing Coach | trener boksu | „Trener bokserski” is the other natural option. |
 | personal trainer for boxing | trener personalny od boksu | On the About page. „Trener personalny, który prowadzi boks” is longer and also fine. |
-| fat loss | redukcja tkanki tłuszczowej | Industry phrase. „Spalanie tłuszczu” is more casual. |
 | Sessions take place at PureGym Erith, where I'm a licensed personal trainer. This is my own service and isn't run by PureGym. | Treningi odbywają się w PureGym Erith, gdzie jestem licencjonowanym trenerem personalnym. To moja własna usługa, niezwiązana z PureGym. | First person, matching the English „I'm”. The rest of the site says „twój trener”. |
-| PureGym membership or a day pass | karnet PureGym albo wejściówka na dzień | „Day pass” could also be „bilet dzienny”. |
+| PureGym membership | karnet PureGym | „Wejściówka na dzień” for the day pass is decided. |
 | Book on WhatsApp | Umów na WhatsAppie / Napisz na WhatsAppie | „Umów” where the English button books. „Napisz” where it says message. The locative „WhatsAppie” is the usual inflection. |
 | 5.0 from 15 Google reviews | 5.0 z 15 opinii w Google | The six quotes stay in English. The line under each name is „Opinia z Google”. |
 | Free parking is available at … | Darmowy parking jest przy … | „Darmowy” vs „bezpłatny”. I used „darmowy”. |

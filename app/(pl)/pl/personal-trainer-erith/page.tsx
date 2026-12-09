@@ -5,7 +5,7 @@ import { languageAlternates } from '@/lib/i18n'
 
 const title = 'Trener personalny Erith'
 const description =
-  'Trener personalny w Erith: siła, redukcja tkanki tłuszczowej i początki. Trening na siłowni, z boksem, jeśli chcesz. Od £50. Umów się na WhatsAppie.'
+  'Trener personalny w Erith: siła, spalanie tłuszczu i początki. Trening na siłowni, z boksem, jeśli chcesz. Od £50. Umów się na WhatsAppie.'
 
 export const metadata: Metadata = {
   title,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.asboxingfitness.com/pl/personal-trainer-erith',
     title: `${title} | AS Boxing & Fitness`,
-    description: 'Trener personalny w Erith: siła, redukcja tkanki tłuszczowej i początki. Trening na siłowni, z boksem, jeśli chcesz. Od £50.',
+    description: 'Trener personalny w Erith: siła, spalanie tłuszczu i początki. Trening na siłowni, z boksem, jeśli chcesz. Od £50.',
   },
 }
 

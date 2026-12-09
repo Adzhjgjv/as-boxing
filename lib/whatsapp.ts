@@ -23,21 +23,21 @@ export const bookingMessages = {
 } as const
 
 export const bookingMessagesPl = {
-  general: "Cześć Adam, chciałbym umówić sesję. Daj znać, kiedy masz wolny termin.",
+  general: "Cześć Adam, chcę umówić sesję. Daj znać, kiedy masz wolny termin.",
   firstSession:
-    "Cześć Adam, chciałbym umówić pierwszą sesję 1 na 1. Daj znać, kiedy masz wolny termin.",
+    "Cześć Adam, chcę umówić pierwszą sesję 1 na 1. Daj znać, kiedy masz wolny termin.",
   belvedereCoaching:
-    "Cześć Adam, chciałbym umówić sesję w Belvedere. Daj znać, kiedy masz wolny termin.",
+    "Cześć Adam, chcę umówić sesję w Belvedere. Daj znać, kiedy masz wolny termin.",
   singleSession:
-    "Cześć Adam, chciałbym umówić pojedynczą sesję 1 na 1 (60 minut, £50). Daj znać, kiedy masz wolny termin.",
+    "Cześć Adam, chcę umówić pojedynczą sesję 1 na 1 (60 minut, £50). Daj znać, kiedy masz wolny termin.",
   fiveSessionBundle:
-    "Cześć Adam, chciałbym wziąć pakiet 5 sesji (£200, do wykorzystania w 6 tygodni). Daj znać, jak zacząć.",
+    "Cześć Adam, chcę wziąć pakiet 5 sesji (£200, do wykorzystania w 6 tygodni). Daj znać, jak zacząć.",
   tenSessionBundle:
-    "Cześć Adam, chciałbym wziąć pakiet 10 sesji (£380, do wykorzystania w 12 tygodni). Daj znać, jak zacząć.",
+    "Cześć Adam, chcę wziąć pakiet 10 sesji (£380, do wykorzystania w 12 tygodni). Daj znać, jak zacząć.",
   twoToOne:
-    "Cześć Adam, chciałbym umówić sesję 2 na 1 (£70 za godzinę). Daj znać, kiedy masz wolny termin.",
+    "Cześć Adam, chcę umówić sesję 2 na 1 (£70 za godzinę). Daj znać, kiedy masz wolny termin.",
   smallGroup:
-    "Cześć Adam, chciałbym zapytać o małe grupy (3+): od £90 za sesję dla całej grupy. Daj znać, kiedy masz wolny termin.",
+    "Cześć Adam, chcę zapytać o małe grupy (3+): od £90 za sesję dla całej grupy. Daj znać, kiedy masz wolny termin.",
 } as const
 
 export function getBookingMessages(locale: "en" | "pl" = "en") {

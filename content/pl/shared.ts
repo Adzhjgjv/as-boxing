@@ -13,7 +13,7 @@ export const smallGroupPriceLinePl = 'Małe grupy (3+): od £90 za sesję dla ca
 
 export const priceSummaryPl = `Pojedyncza sesja 1 na 1 trwa 60 minut i kosztuje £50. Pakiet 5 sesji to £200 (£40 za każdą), do wykorzystania w ciągu 6 tygodni. Pakiet 10 sesji to £380, do wykorzystania w ciągu 12 tygodni. Sesja 2 na 1 kosztuje £70 za godzinę. ${smallGroupPriceLinePl}.`
 
-export const heroIntroPl = `${businessName} to trener personalny dla Bexley, Erith i Belvedere. Treningi na siłowni pod siłę, redukcję tkanki tłuszczowej albo pierwsze kroki są w Erith, a boks możesz dołożyć, jeśli chcesz. Sesje bokserskie są też w ${businessAddressLine}. Twój trener ma kwalifikacje Level 3 Personal Trainer i GB Boxing Tutor, jest 3-krotnym mistrzem Londynu i aktywnym zawodnikiem, i prowadzi trening po angielsku i po polsku. Sesje zaczynają się od £50. Umów się na WhatsAppie.`
+export const heroIntroPl = `${businessName} to trener personalny dla Bexley, Erith i Belvedere. Treningi na siłowni pod siłę, spalanie tłuszczu albo pierwsze kroki są w Erith, a boks możesz dołożyć, jeśli chcesz. Sesje bokserskie są też w ${businessAddressLine}. Twój trener ma kwalifikacje Level 3 Personal Trainer i GB Boxing Tutor, jest 3-krotnym mistrzem Londynu i aktywnym zawodnikiem, i prowadzi trening po angielsku i po polsku. Sesje zaczynają się od £50. Umów się na WhatsAppie.`
 
 const pureGymName = 'PureGym Erith'
 
@@ -38,7 +38,7 @@ export const erithMembershipAnswerPl = SHOW_PUREGYM
   : 'Napisz na WhatsAppie, co jest potrzebne, żeby tam trenować.'
 
 export const gymTrainingVenueNotePl = SHOW_PUREGYM
-  ? 'Trening personalny na siłowni, w tym siła i redukcja tkanki tłuszczowej, jest w PureGym Erith.'
+  ? 'Trening personalny na siłowni, w tym siła i spalanie tłuszczu, jest w PureGym Erith.'
   : ''
 
 export const areaPageLinksPl = [

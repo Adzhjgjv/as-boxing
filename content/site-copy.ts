@@ -212,14 +212,14 @@ const pl: typeof en = {
     leadLink: 'trenera personalnego w Erith',
     cards: [
       {
-        title: 'Siła i redukcja tkanki tłuszczowej',
+        title: 'Siła i spalanie tłuszczu',
         href: '/personal-trainer-erith',
         text: 'Indywidualne treningi na siłowni w Erith, ułożone pod Twój cel i Twój tydzień.',
       },
       {
         title: 'Boks',
         href: '/boxing-coach-belvedere',
-        text: 'Łapy, worek i technika w Belvedere Boxing Club albo w Erith, od zupełnych początkujących po zawodników.',
+        text: 'Tarcze, worek i technika w Belvedere Boxing Club albo w Erith, od zupełnych początkujących po zawodników.',
       },
       {
         title: 'Pierwszy raz na treningu',
@@ -251,8 +251,8 @@ const pl: typeof en = {
         description: 'Nie masz doświadczenia? Nie szkodzi. Trener pracuje i z zupełnymi początkującymi, i z zawodnikami. Są też sesje dla juniorów.',
       },
     ],
-    boxingWithGym: 'Boks w Belvedere to łapy i rundy.',
-    boxingWithoutGym: 'Boks w Belvedere to trening całego ciała przez łapy i rundy.',
+    boxingWithGym: 'Boks w Belvedere to tarcze i rundy.',
+    boxingWithoutGym: 'Boks w Belvedere to trening całego ciała przez tarcze i rundy.',
   },
   achievements: {
     eyebrow: 'Dorobek',

@@ -6,7 +6,7 @@ import '../globals.css'
 
 const siteUrl = 'https://www.asboxingfitness.com'
 const description =
-  'Trener personalny w Bexley: siła, redukcja tkanki tłuszczowej i sesje dla początkujących na siłowni w Erith oraz boks w Belvedere Boxing Club. Od £50. Umów się na WhatsAppie.'
+  'Trener personalny w Bexley: siła, spalanie tłuszczu i sesje dla początkujących na siłowni w Erith oraz boks w Belvedere Boxing Club. Od £50. Umów się na WhatsAppie.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
