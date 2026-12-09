@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Check, MapPin, MessageCircle, ShieldCheck, Target } from 'lucide-react'
 
+import { EnquiryForm } from '@/components/enquiry-form'
 import { Footer } from '@/components/footer'
 import { MobileBooking } from '@/components/mobile-booking'
 import { Navbar } from '@/components/navbar'
@@ -12,6 +13,7 @@ import { coachCredentialsPl, priceSummaryPl, whereSessionsSentencePl } from '@/c
 import { absoluteUrl, localizedPath, type Locale } from '@/lib/i18n'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { businessAddressLine, businessId, coachCredentials, priceSummary, sessionOffers, whereSessionsSentence } from '@/lib/local-seo'
+import { isTurnstileEnabled } from '@/lib/turnstile'
 import { createWhatsAppLink, getBookingMessages } from '@/lib/whatsapp'
 
 function faqsFor(locale: Locale) {
@@ -282,6 +284,11 @@ export function BelvedereView({ locale = 'en' }: { locale?: Locale }) {
             <li><Link href={localizedPath(locale, '/boxing-coach-bexley')} className="font-semibold leading-7 text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">{copy.bexley}</Link></li>
             <li><Link href={localizedPath(locale, '/about')} className="font-semibold leading-7 text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">{copy.about}</Link></li>
           </ul>
+        </div>
+      </section>
+      <section className="pb-4 pt-16 sm:pt-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <EnquiryForm locale={locale} turnstile={isTurnstileEnabled()} />
         </div>
       </section>
       <section id="faq" className="py-16 sm:py-24">

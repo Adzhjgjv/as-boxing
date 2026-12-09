@@ -9,6 +9,7 @@ import { Navbar } from '@/components/navbar'
 import { absoluteUrl, localizedPath, type Locale } from '@/lib/i18n'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { businessAddressLine, businessId, businessName, businessPhoneDisplay } from '@/lib/local-seo'
+import { isTurnstileEnabled } from '@/lib/turnstile'
 import { createWhatsAppLink, getBookingMessages } from '@/lib/whatsapp'
 
 export function ContactView({ locale = 'en' }: { locale?: Locale }) {
@@ -108,7 +109,7 @@ export function ContactView({ locale = 'en' }: { locale?: Locale }) {
           {copy.book}
         </a>
       </section>
-      <Contact showIntro={false} locale={locale} />
+      <Contact showIntro={false} locale={locale} turnstile={isTurnstileEnabled()} />
       <AreasServed locale={locale} />
       <Footer locale={locale} />
       <MobileBooking locale={locale} />

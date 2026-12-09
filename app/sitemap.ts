@@ -5,7 +5,7 @@ import { absoluteUrl, languageAlternates, type Locale } from '@/lib/i18n'
 
 function localizedEntries(
   path: string,
-  changeFrequency: 'weekly' | 'monthly',
+  changeFrequency: 'weekly' | 'monthly' | 'yearly',
   priority: number,
 ): MetadataRoute.Sitemap {
   const languages = languageAlternates('en', path).languages
@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localizedEntries('/about', 'monthly', 0.7),
     ...localizedEntries('/contact', 'monthly', 0.7),
     ...localizedEntries('/personal-trainer-erith', 'monthly', 0.8),
+    ...localizedEntries('/privacy', 'yearly', 0.3),
   ]
 
   const guidePages = getSeoPages('en').flatMap((page) =>
