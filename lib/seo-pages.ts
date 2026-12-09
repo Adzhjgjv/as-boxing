@@ -1,4 +1,4 @@
-import { coachCredentials, priceSummary, whereSessionsSentence } from '@/lib/local-seo'
+import { coachCredentials, gymTrainingVenueNote, priceSummary, whereSessionsSentence } from '@/lib/local-seo'
 
 export type SeoPage = {
   slug: string
@@ -26,7 +26,7 @@ export const seoPages: SeoPage[] = [
     standfirst: `AS Boxing & Fitness is a boxing coach for clients across Bexley. ${coachCredentials} Coaching is in English and Polish. ${whereSessionsSentence} A session can cover stance, punches, padwork, footwork and boxing fitness, starting from wherever you are now. Beginners are welcome and sparring is not required. ${priceSummary}`,
     sections: [
       { heading: 'Private boxing coaching for Bexley clients', body: 'This page is for people in Bexley who want a boxing coach. You book a private appointment and the hour follows your goal, whether that is a first lesson or sharper technique. The main page for a [personal trainer in Bexley](/) is the homepage. Message through [contact and booking](/contact) when you are ready.' },
-      { heading: 'Where sessions take place', body: `${whereSessionsSentence} Belvedere Boxing Club is the venue AS Boxing & Fitness trains at. For the same coach in the neighbouring areas, see the [boxing coach in Belvedere](/boxing-coach-belvedere) and the [boxing personal trainer in Erith](/boxing-personal-trainer-erith).` },
+      { heading: 'Where sessions take place', body: `${whereSessionsSentence} For the same coach in the neighbouring areas, see the [boxing coach in Belvedere](/boxing-coach-belvedere) and the [boxing personal trainer in Erith](/boxing-personal-trainer-erith).` },
       { heading: 'Boxing as the training method', body: 'The coaching is built around boxing: pads, footwork, conditioning and a session shaped to one goal. Technical drills, movement and structured rest give the hour a purpose beyond a list of exercises. Tell your coach whether the priority is fitness, confidence, learning to box, or an existing skill.' },
       { heading: 'The private hour', body: 'A private session is one coach and one client. There is no class timetable to join. Most hours include a warm-up, focused skill work, padwork or rounds, and a cool-down. The balance changes with your goal. You do not need to buy a block before the first hour. Read [your first boxing session](/first-boxing-session) and [1-to-1 boxing coaching](/one-to-one-boxing-coaching).' },
       { heading: 'What a session covers', body: 'A 60-minute session can cover stance, punches, padwork, footwork and boxing fitness. Tell your coach what you want before you arrive. The [boxing training FAQ](/boxing-training-faq) answers the practical questions.' },
@@ -44,7 +44,7 @@ export const seoPages: SeoPage[] = [
       { question: 'How much does a session cost?', answer: priceSummary },
       { question: 'Do I need a membership?', answer: 'No. You book a session directly with AS Boxing & Fitness.' },
       { question: 'Can I use a private session for fitness?', answer: 'Yes. Boxing fitness can be the main focus, while you still learn the movement.' },
-      { question: 'Is this personal training or boxing coaching?', answer: 'It is private boxing coaching that can be tailored to a fitness or personal-training goal. The homepage covers personal trainer in Bexley.' },
+      { question: 'Is this personal training or boxing coaching?', answer: 'At Belvedere Boxing Club it is boxing coaching. Fitness in that session is done through boxing. The homepage covers personal trainer in Bexley.' },
     ],
     related: ['one-to-one-boxing-coaching', 'boxing-for-beginners-belvedere', 'first-boxing-session'],
   },
@@ -215,7 +215,7 @@ export const seoPages: SeoPage[] = [
     title: 'Boxing for Weight Loss',
     description: 'Considering boxing for weight loss? Learn how a consistent, skills-led boxing fitness routine can support an overall health and activity plan.',
     h1: 'Boxing for weight loss: a realistic fitness approach',
-    standfirst: 'AS Boxing & Fitness provides boxing fitness across Bexley for people interested in weight loss, at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Your coach, a 3x London Champion and active competitive boxer, adapts the intensity and teaches the movement in English or Polish. A 60-minute private session is £50. Pads, footwork and rounds can make a routine easier to keep. Body-weight change also depends on food, sleep, health and activity outside the session, so no weight-loss result is guaranteed. A coach can find a starting intensity that is challenging and still realistic. If you have a medical condition or injury, seek the right professional advice.',
+    standfirst: `Boxing for weight loss at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA is boxing: pads, footwork and rounds.${gymTrainingVenueNote ? ` It is not gym strength work or a gym fat-loss programme. ${gymTrainingVenueNote}` : ''} Your coach, a 3x London Champion and active competitive boxer, adapts the intensity and teaches the movement in English or Polish. A 60-minute private session is £50. Body-weight change also depends on food, sleep, health and activity outside the session, so no weight-loss result is guaranteed. If you have a medical condition or injury, seek the right professional advice.`,
     sections: [
       { heading: 'Why people enjoy boxing-based fitness', body: 'Pads, footwork and rounds offer variety, which can make a regular routine easier to maintain than a workout you dread. You are learning a skill while moving, rather than just trying to burn through time.' },
       { heading: 'What a coach can help with', body: 'A coach can adapt the training intensity, teach safe movement and build a session around your current fitness. That makes it easier to find a starting point that feels challenging but realistic.' },

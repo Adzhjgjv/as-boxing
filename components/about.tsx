@@ -5,7 +5,7 @@ import { useInView } from "framer-motion"
 import { useRef } from "react"
 import { Shield, BadgeCheck, Dumbbell, Users } from "lucide-react"
 import Link from "next/link"
-import { businessAddressLine, businessName } from "@/lib/local-seo"
+import { businessAddressLine, businessName, gymTrainingVenueNote } from "@/lib/local-seo"
 
 const features = [
   {
@@ -20,8 +20,10 @@ const features = [
   },
   {
     icon: Dumbbell,
-    title: "Fitness & Weight Loss",
-    description: "Boxing is one of the best full-body workouts there is. Sessions are hard work, but you'll see the results fast.",
+    title: "Boxing fitness",
+    description: gymTrainingVenueNote
+      ? `Boxing at Belvedere is pads and rounds. ${gymTrainingVenueNote}`
+      : "Boxing at Belvedere is a full-body workout through pads and rounds.",
   },
   {
     icon: Users,
@@ -87,7 +89,7 @@ export function About() {
                 Train with a 3x London Champion and active competitive boxer based in Belvedere, Bexley. Your coach has had 40+ fights and is still competing, which means the coaching is current, practical and grounded in real experience. Wins include King of the Ring, a big boxing cup in Sweden, and the Capital Cup.
               </p>
               <p>
-                Coaching is about sharing what competition has taught — not just the techniques, but the mindset and the work ethic that goes with it. Whether you want to get fit, lose weight, learn to box properly, or just do something different, sessions are put together to actually challenge you.
+                Coaching is about sharing what competition has taught — not just the techniques, but the mindset and the work ethic that goes with it. Boxing sessions are for learning to box and getting fitter through boxing. {gymTrainingVenueNote}
               </p>
               <p className="text-foreground font-medium">
                 {businessName}, {businessAddressLine}.{" "}

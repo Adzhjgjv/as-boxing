@@ -67,7 +67,7 @@ export default function AboutPage() {
           About {businessName}
         </h1>
         <p className="mt-7 text-base leading-7 text-muted-foreground sm:text-lg">
-          {businessName} is a personal trainer for boxing at {businessAddressLine}. {coachCredentials} Coaching is in English and Polish. Sessions are by appointment.
+          {businessName} is a personal trainer for boxing. Boxing sessions are at {businessAddressLine}. {coachCredentials} Coaching is in English and Polish. Sessions are by appointment.
         </p>
 
         <h2 className="mt-14 text-3xl font-bold uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
@@ -81,7 +81,7 @@ export default function AboutPage() {
           How sessions work
         </h2>
         <p className="mt-4 leading-7 text-muted-foreground">
-          A session is private and one-to-one, at {businessAddressLine}, by appointment. Beginners are welcome and sparring is not required. You say what you want to work on, and the hour follows that. Prices are on <Link href="/boxing-coaching-prices" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing personal training prices</Link>.
+          A boxing session at Belvedere Boxing Club is private and one-to-one, by appointment. Beginners are welcome and sparring is not required. You say what you want to work on in the boxing, and the hour follows that. Prices are on <Link href="/boxing-coaching-prices" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing personal training prices</Link>.
         </p>
 
         <h2 className="mt-12 text-3xl font-bold uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>

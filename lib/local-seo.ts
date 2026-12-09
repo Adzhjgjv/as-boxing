@@ -26,7 +26,7 @@ export const googleMapsEmbedUrl =
   'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s5091563003234848869'
 
 export const businessSummary =
-  'AS Boxing & Fitness provides one-to-one boxing coaching and boxing personal training at Belvedere Boxing Club, Belvedere, for clients from Bexley, Erith and Belvedere.'
+  'AS Boxing & Fitness provides one-to-one boxing coaching at Belvedere Boxing Club, Belvedere, for clients from Bexley, Erith and Belvedere.'
 
 export const coachCredentials =
   'Your coach is a 3x London Champion and an active competitive boxer, No. 2 in England in 2023, with 40+ fights. Wins include King of the Ring, a big boxing cup in Sweden, and the Capital Cup. Your coach is a Level 3 Personal Trainer and a GB Boxing Tutor, and is fully insured.'
@@ -34,23 +34,28 @@ export const coachCredentials =
 const pureGymName = 'PureGym Erith'
 const pureGymAddress = 'Riverside Shopping Centre, Unit 13, Erith DA8 1RG'
 
-/** One hero sentence. Empty of the PureGym name when SHOW_PUREGYM is false. */
+/** Hero sentence. Names PureGym only when SHOW_PUREGYM is true. */
 export const heroPureGymSentence = SHOW_PUREGYM
-  ? `The coach trains clients at ${pureGymName} as well as Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA.`
-  : 'The coach trains clients at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA.'
+  ? 'Boxing sessions at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA; boxing and gym personal training at PureGym Erith.'
+  : 'Boxing sessions at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA.'
 
-/** About and contact only. Empty when SHOW_PUREGYM is false. */
+/** About and contact. Empty when SHOW_PUREGYM is false, so no gym-PT claim remains. */
 export const pureGymTrainsClientsLine = SHOW_PUREGYM
-  ? `The coach also trains clients at ${pureGymName}, ${pureGymAddress}.`
+  ? `Boxing sessions at Belvedere Boxing Club; boxing and gym personal training at ${pureGymName}, ${pureGymAddress}.`
   : ''
 
-/** Belvedere address. Does not name PureGym and does not say it is the only venue. */
-export const whereSessionsSentence = `Sessions are at ${businessAddressLine}, by appointment.`
+/** Boxing at Belvedere. Does not claim gym training there, and does not say it is the only venue. */
+export const whereSessionsSentence = `Boxing sessions are at ${businessAddressLine}, by appointment.`
 
 /** Homepage location FAQ. Names PureGym only when SHOW_PUREGYM is true. */
 export const homepageLocationAnswer = SHOW_PUREGYM
-  ? `${whereSessionsSentence} ${pureGymTrainsClientsLine}`
+  ? `Boxing sessions are at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA, by appointment. Boxing and gym personal training are at ${pureGymName}, ${pureGymAddress}.`
   : whereSessionsSentence
+
+/** Empty when SHOW_PUREGYM is false. */
+export const gymTrainingVenueNote = SHOW_PUREGYM
+  ? 'Gym personal training, including strength and fat-loss work, is at PureGym Erith.'
+  : ''
 
 export const smallGroupPriceLine = 'Small groups (3+): from £90 per session for the whole group'
 

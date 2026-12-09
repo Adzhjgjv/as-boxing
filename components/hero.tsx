@@ -55,7 +55,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-base sm:text-xl text-white/90 max-w-2xl mb-8 sm:mb-10 leading-relaxed"
           >
-            AS Boxing &amp; Fitness is a personal trainer in Bexley, offering one-to-one boxing coaching and boxing personal training for clients from Bexley, Erith and Belvedere. {heroPureGymSentence} {coachCredentials} Coaching is in English and Polish. Book on WhatsApp.
+            AS Boxing &amp; Fitness is a personal trainer in Bexley for clients from Bexley, Erith and Belvedere. {heroPureGymSentence} {coachCredentials} Coaching is in English and Polish. Book on WhatsApp.
           </motion.p>
 
           <motion.div

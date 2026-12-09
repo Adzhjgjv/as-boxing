@@ -21,14 +21,14 @@ const pageUrl = 'https://www.asboxingfitness.com/boxing-personal-trainer-erith'
 export const metadata: Metadata = {
   title: 'Boxing Personal Trainer Erith',
   description:
-    'Boxing personal training for Erith clients: private 1-to-1 sessions at nearby Belvedere Boxing Club, Belvedere, with a 3x London Champion. From £50.',
+    'Boxing sessions for Erith clients at Belvedere Boxing Club, with a 3x London Champion. From £50.',
   alternates: { canonical: '/boxing-personal-trainer-erith' },
   openGraph: {
     type: 'website',
     url: pageUrl,
     title: 'Boxing Personal Trainer Erith | AS Boxing & Fitness',
     description:
-      'Boxing personal training for Erith clients at Belvedere Boxing Club, with a 3x London Champion. From £50.',
+      'Boxing sessions for Erith clients at Belvedere Boxing Club, with a 3x London Champion. From £50.',
   },
 }
 
@@ -41,7 +41,7 @@ const erithSchema = {
       name: 'Boxing Personal Trainer Erith',
       serviceType: 'Boxing personal training',
       description:
-        'Boxing personal training for clients from Erith. The business address is Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA.',
+        'Boxing sessions for clients from Erith are at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA.',
       url: pageUrl,
       provider: { '@id': businessId },
       areaServed: { '@type': 'City', name: 'Erith' },
@@ -96,7 +96,7 @@ export default function ErithPage() {
           Boxing Personal Trainer Erith
         </h1>
         <p className="mt-7 text-base leading-7 text-muted-foreground sm:text-lg">
-          This page is for people in Erith who want boxing personal training with AS Boxing &amp; Fitness. Clients from Erith train at {businessAddressLine}. {coachCredentials} Coaching is in English and Polish. Sessions are by appointment.
+          This page is for people in Erith who want boxing with AS Boxing &amp; Fitness. Boxing sessions for clients from Erith are at {businessAddressLine}. {coachCredentials} Coaching is in English and Polish. Sessions are by appointment.
         </p>
 
         <h2 className="mt-14 text-3xl font-bold uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
@@ -117,7 +117,7 @@ export default function ErithPage() {
           What you can work on
         </h2>
         <p className="mt-4 leading-7 text-muted-foreground">
-          Fitness, technique, confidence, or getting started. A first hour can stay simple: stance, a few punches, and pads if you want them. Guides that help before you book include <Link href="/boxing-fitness-training" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing fitness training</Link>, <Link href="/boxing-for-beginners-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing for beginners in Belvedere</Link> and <Link href="/boxing-coaching-english-polish" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">English and Polish boxing coaching</Link>.
+          Boxing fitness, technique, confidence, or getting started. A first hour can stay simple: stance, a few punches, and pads if you want them. Guides that help before you book include <Link href="/boxing-fitness-training" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing fitness training</Link>, <Link href="/boxing-for-beginners-belvedere" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">boxing for beginners in Belvedere</Link> and <Link href="/boxing-coaching-english-polish" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">English and Polish boxing coaching</Link>.
         </p>
 
         <h2 className="mt-12 text-3xl font-bold uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
