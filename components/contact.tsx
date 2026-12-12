@@ -5,6 +5,8 @@ import { useInView } from "framer-motion"
 import { useRef, useState } from "react"
 import Link from "next/link"
 import { MapPin, Phone, Mail, MessageCircle, Instagram, Send } from "lucide-react"
+import { useEnquirySubmit } from "@/components/enquiry-submit"
+import { HoneypotField, TurnstileField } from "@/components/form-protection"
 import { getSiteCopy } from "@/content/site-copy"
 import { pureGymTrainsClientsLinePl } from "@/content/pl/shared"
 import { localizedPath, type Locale } from "@/lib/i18n"
@@ -20,7 +22,7 @@ import {
 } from "@/lib/local-seo"
 import { createWhatsAppLink, getBookingMessages } from "@/lib/whatsapp"
 
-export function Contact({ showIntro = true, locale = "en" }: { showIntro?: boolean; locale?: Locale }) {
+export function Contact({ showIntro = true, locale = "en", turnstile = false }: { showIntro?: boolean; locale?: Locale; turnstile?: boolean }) {
   const copy = getSiteCopy(locale).contact
   const venueLine = locale === "pl" ? pureGymTrainsClientsLinePl : pureGymTrainsClientsLine
   const bookingLink = createWhatsAppLink(getBookingMessages(locale).general)
@@ -32,40 +34,20 @@ export function Contact({ showIntro = true, locale = "en" }: { showIntro?: boole
     phone: "",
     message: "",
   })
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle")
-  const [statusMessage, setStatusMessage] = useState("")
+  const [company, setCompany] = useState("")
+  const [turnstileToken, setTurnstileToken] = useState("")
+  const { status, message: statusMessage, showWhatsApp, submit } = useEnquirySubmit(locale)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setStatus("sending")
-    setStatusMessage("")
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      })
-
-      const data = await response.json().catch(() => ({}))
-
-      if (!response.ok) {
-        setStatus("error")
-        setStatusMessage(
-          locale === "pl"
-            ? copy.error
-            : (data?.error ?? "Something went wrong. Please message us on WhatsApp instead.")
-        )
-        return
-      }
-
-      setStatus("success")
-      setStatusMessage(copy.success)
-      setFormData({ name: "", email: "", phone: "", message: "" })
-    } catch {
-      setStatus("error")
-      setStatusMessage(copy.error)
-    }
+    void submit({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      message: formData.message,
+      company,
+      turnstileToken,
+    })
   }
 
   return (
@@ -109,6 +91,7 @@ export function Contact({ showIntro = true, locale = "en" }: { showIntro?: boole
               {copy.formTitle}
             </h2>
             <form onSubmit={handleSubmit} className="space-y-6">
+              <HoneypotField value={company} onChange={setCompany} />
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
@@ -122,6 +105,8 @@ export function Contact({ showIntro = true, locale = "en" }: { showIntro?: boole
                     className="w-full bg-card border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors"
                     placeholder={copy.namePlaceholder}
                     required
+                    minLength={2}
+                    maxLength={80}
                   />
                 </div>
                 <div>
@@ -166,8 +151,12 @@ export function Contact({ showIntro = true, locale = "en" }: { showIntro?: boole
                   className="w-full bg-card border border-border px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors resize-none"
                   placeholder={copy.messagePlaceholder}
                   required
+                  minLength={1}
+                  maxLength={2000}
                 />
               </div>
+
+              <TurnstileField enabled={turnstile} onToken={setTurnstileToken} />
 
               <button
                 type="submit"
@@ -179,14 +168,13 @@ export function Contact({ showIntro = true, locale = "en" }: { showIntro?: boole
               </button>
 
               {statusMessage && (
-                <p
-                  role="status"
-                  aria-live="polite"
-                  className={`text-sm ${
-                    status === "success" ? "text-primary" : "text-destructive"
-                  }`}
-                >
-                  {statusMessage}
+                <p role="status" aria-live="polite" className="text-sm text-destructive">
+                  {statusMessage}{" "}
+                  {showWhatsApp ? (
+                    <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                      WhatsApp
+                    </a>
+                  ) : null}
                 </p>
               )}
             </form>

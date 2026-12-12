@@ -20,6 +20,7 @@ import {
   googleMapsUrl,
   instagramUrl,
 } from "@/lib/local-seo"
+import { OPEN_CONSENT_EVENT, googleTagId } from "@/lib/google-public"
 import { createWhatsAppLink, getBookingMessages } from "@/lib/whatsapp"
 
 export function Footer({ locale = "en" }: { locale?: Locale }) {
@@ -137,6 +138,20 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
         <div className="border-t border-border mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} AS Boxing & Fitness. {copy.footer.rights}
+          </p>
+          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+            <Link href={localizedPath(locale, "/privacy")} className="hover:text-primary">
+              {locale === "pl" ? "Prywatność" : "Privacy"}
+            </Link>
+            {googleTagId ? (
+              <button
+                type="button"
+                className="hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+              >
+                {locale === "pl" ? "Ustawienia ciasteczek" : "Cookie settings"}
+              </button>
+            ) : null}
           </p>
           <p className="text-sm text-muted-foreground">
             {copy.footer.coachingBefore} <span className="text-primary">{copy.footer.coachingEn}</span> {copy.footer.coachingMid} <span className="text-primary">{copy.footer.coachingPl}</span>

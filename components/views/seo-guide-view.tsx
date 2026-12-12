@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Check, ChevronRight, MapPin, MessageCircle } from 'lucide-react'
 
+import { EnquiryForm } from '@/components/enquiry-form'
 import { Footer } from '@/components/footer'
 import { MobileBooking } from '@/components/mobile-booking'
 import { Navbar } from '@/components/navbar'
@@ -15,6 +16,7 @@ import { getSeoPage } from '@/content/seo'
 import { absoluteUrl, localizedPath, type Locale } from '@/lib/i18n'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { areaPageLinks, areaServed, businessId, pageLocalRole, servicesInArea, sessionOffers } from '@/lib/local-seo'
+import { isTurnstileEnabled } from '@/lib/turnstile'
 import { createWhatsAppLink, getBookingMessages } from '@/lib/whatsapp'
 
 export function SeoGuideView({ locale = 'en', slug }: { locale?: Locale; slug: string }) {
@@ -162,6 +164,10 @@ export function SeoGuideView({ locale = 'en', slug }: { locale?: Locale; slug: s
                 ))}
               </ul>
             </section>
+
+            {page.slug === 'boxing-coach-bexley' || page.slug === 'one-to-one-boxing-coaching' || page.slug === 'boxing-for-beginners-belvedere' ? (
+              <EnquiryForm locale={locale} turnstile={isTurnstileEnabled()} />
+            ) : null}
 
             <section id="faq">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">{chrome.questions}</p>

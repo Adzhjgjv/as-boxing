@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 
+import { GoogleClickNote } from '@/components/google-click-note'
+import { GoogleConsent } from '@/components/google-consent'
 import { SiteAnalytics } from '@/components/site-analytics'
 import { inter, oswald } from '@/lib/fonts'
 import '../globals.css'
@@ -71,9 +73,11 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className="bg-background">
       <body className={`${inter.variable} ${oswald.variable} font-sans antialiased`}>
+        <GoogleConsent locale="en" />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
         <SiteAnalytics />
+        <GoogleClickNote />
       </body>
     </html>
   )

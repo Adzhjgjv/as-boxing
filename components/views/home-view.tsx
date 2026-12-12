@@ -14,6 +14,7 @@ import { MobileBooking } from '@/components/mobile-booking'
 import { polishProfessionalServiceSchema } from '@/content/pl/business-schema'
 import type { Locale } from '@/lib/i18n'
 import { serializeJsonLd } from '@/lib/json-ld'
+import { isTurnstileEnabled } from '@/lib/turnstile'
 import { getHomepageFaqs } from '@/lib/homepage-faq'
 import { professionalServiceSchema } from '@/lib/local-seo'
 
@@ -55,7 +56,7 @@ export function HomeView({ locale = 'en' }: { locale?: Locale }) {
       <Testimonials locale={locale} />
       <Gallery locale={locale} />
       <Faq locale={locale} />
-      <Contact locale={locale} />
+      <Contact locale={locale} turnstile={isTurnstileEnabled()} />
       <Footer locale={locale} />
       <MobileBooking locale={locale} />
     </main>
