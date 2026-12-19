@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localizedEntries('/contact', 'monthly', 0.7),
     ...localizedEntries('/personal-trainer-erith', 'monthly', 0.8),
     ...localizedEntries('/privacy', 'yearly', 0.3),
+    ...localizedEntries('/terms', 'yearly', 0.3),
   ]
 
   const guidePages = getSeoPages('en').flatMap((page) =>
