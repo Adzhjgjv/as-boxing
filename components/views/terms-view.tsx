@@ -6,7 +6,7 @@ import { Navbar } from '@/components/navbar'
 import { getTermsNotice } from '@/content/terms'
 import { absoluteUrl, localizedPath, type Locale } from '@/lib/i18n'
 import { serializeJsonLd } from '@/lib/json-ld'
-import { businessAddressLine, businessPhoneDisplay, businessPhoneTel } from '@/lib/local-seo'
+import { businessAddressLine, businessEmail, businessPhoneDisplay, businessPhoneTel } from '@/lib/local-seo'
 
 export function TermsView({ locale = 'en' }: { locale?: Locale }) {
   const copy = getTermsNotice(locale)
@@ -53,9 +53,14 @@ export function TermsView({ locale = 'en' }: { locale?: Locale }) {
         <p className="mt-7 text-base leading-7 text-muted-foreground sm:text-lg">{copy.intro}</p>
 
         <h2 className="mt-12 text-3xl font-bold uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>{copy.aboutHeading}</h2>
-        <p className="mt-4 leading-7 text-muted-foreground">{copy.aboutBody}</p>
+        {copy.about.map((paragraph) => (
+          <p key={paragraph} className="mt-4 leading-7 text-muted-foreground">{paragraph}</p>
+        ))}
         <p className="mt-4 leading-7 text-muted-foreground">{copy.contactIntro}</p>
         <ul className="mt-3 space-y-2 leading-7 text-muted-foreground">
+          <li>
+            <a href={`mailto:${businessEmail}`} className="underline decoration-primary/60 underline-offset-4 hover:text-primary">{businessEmail}</a>
+          </li>
           <li>
             <a href={`tel:${businessPhoneTel}`} className="underline decoration-primary/60 underline-offset-4 hover:text-primary">{businessPhoneDisplay}</a>
           </li>
@@ -63,6 +68,7 @@ export function TermsView({ locale = 'en' }: { locale?: Locale }) {
             <Link href={localizedPath(locale, '/contact')} className="underline decoration-primary/60 underline-offset-4 hover:text-primary">{copy.contactPageLabel}</Link>
           </li>
           <li>{businessAddressLine}</li>
+          <li>{copy.gymVenue}</li>
         </ul>
 
         <h2 className="mt-12 text-3xl font-bold uppercase tracking-tight" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>{copy.pricesHeading}</h2>
@@ -82,6 +88,8 @@ export function TermsView({ locale = 'en' }: { locale?: Locale }) {
         <p className="mt-4 leading-7 text-muted-foreground">{copy.changes}</p>
         <p className="mt-4 leading-7 text-muted-foreground">
           {copy.questions}{' '}
+          <a href={`mailto:${businessEmail}`} className="underline decoration-primary/60 underline-offset-4 hover:text-primary">{businessEmail}</a>
+          {' '}{copy.questionsOr}{' '}
           <a href={`tel:${businessPhoneTel}`} className="underline decoration-primary/60 underline-offset-4 hover:text-primary">{businessPhoneDisplay}</a>.
         </p>
       </article>

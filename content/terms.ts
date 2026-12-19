@@ -8,9 +8,10 @@ export type TermsNotice = {
   updated: string
   intro: string
   aboutHeading: string
-  aboutBody: string
+  about: string[]
   contactIntro: string
   contactPageLabel: string
+  gymVenue: string
   pricesHeading: string
   prices: string[]
   pricesAfter: string
@@ -25,6 +26,7 @@ export type TermsNotice = {
   changesHeading: string
   changes: string
   questions: string
+  questionsOr: string
   metaDescription: string
 }
 
@@ -37,10 +39,14 @@ const en: TermsNotice = {
   intro:
     'These terms cover training with AS Boxing & Fitness. They explain where sessions take place, prices, cancellations, payment, health and safety, and responsibility.',
   aboutHeading: 'About AS Boxing & Fitness',
-  aboutBody:
-    'Sessions take place at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Phone/WhatsApp: 07946 497738.',
-  contactIntro: 'You can also use the contact page:',
+  about: [
+    'AS Boxing & Fitness provides boxing coaching and personal training. Boxing sessions take place at Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Gym personal training, including strength and fat-loss work, is at PureGym Erith. Boxing can be added to gym sessions in Erith. Juniors sessions are at Belvedere Boxing Club only.',
+    'Sessions at PureGym Erith are with Adam, a licensed personal trainer. This is AS Boxing & Fitness’s own service and is not run by PureGym. To train at PureGym Erith you need a PureGym membership or a day pass.',
+    'Phone/WhatsApp: 07946 497738.',
+  ],
+  contactIntro: 'You can email, call, or use the contact page:',
   contactPageLabel: 'Contact AS Boxing & Fitness',
+  gymVenue: 'PureGym Erith',
   pricesHeading: 'Sessions & Prices',
   prices: [
     'Single 60-minute 1-to-1 session: £50.',
@@ -50,7 +56,7 @@ const en: TermsNotice = {
     'Small groups of 3 or more: from £90 per session for the whole group.',
   ],
   pricesAfter:
-    'Sessions not used within the validity period expire and are non-refundable.',
+    'The same prices apply to boxing sessions and to gym personal training. Sessions not used within the validity period expire and are non-refundable.',
   cancelHeading: 'Cancellations & Rescheduling',
   cancel: [
     'At least 24 hours’ notice is required to keep or reschedule your session, by messaging 07946 497738.',
@@ -83,9 +89,10 @@ const en: TermsNotice = {
   changesHeading: 'Changes & Contact',
   changes:
     'Terms may be updated from time to time. The date at the top is the latest version.',
-  questions: 'For questions, message',
+  questions: 'For questions, email',
+  questionsOr: 'or message',
   metaDescription:
-    'Terms for training with AS Boxing & Fitness: sessions, prices, cancellations, payment, health and safety, and contact.',
+    'Terms for boxing coaching at Belvedere Boxing Club and personal training at PureGym Erith with AS Boxing & Fitness: sessions, prices, cancellations, payment, health and safety, and contact.',
 }
 
 const pl: TermsNotice = {
@@ -97,10 +104,14 @@ const pl: TermsNotice = {
   intro:
     'Ten regulamin dotyczy treningów w AS Boxing & Fitness. Opisuje miejsce treningów, ceny, odwołania, płatność, zdrowie i bezpieczeństwo oraz odpowiedzialność.',
   aboutHeading: 'O AS Boxing & Fitness',
-  aboutBody:
-    'Treningi odbywają się w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Telefon/WhatsApp: 07946 497738.',
-  contactIntro: 'Możesz też skorzystać ze strony kontaktu:',
+  about: [
+    'AS Boxing & Fitness prowadzi trening boksu i trening personalny. Treningi bokserskie odbywają się w Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA. Trening personalny na siłowni, w tym siła i spalanie tłuszczu, jest w PureGym Erith. Boks można dołożyć do treningu na siłowni w Erith. Treningi dla juniorów są tylko w Belvedere Boxing Club.',
+    'Treningi w PureGym Erith prowadzi Adam, licencjonowany trener personalny. To własna usługa AS Boxing & Fitness, nie usługa PureGym. Żeby trenować w PureGym Erith, potrzebujesz karnetu PureGym albo wejściówki na dzień.',
+    'Telefon/WhatsApp: 07946 497738.',
+  ],
+  contactIntro: 'Możesz napisać e-mail, zadzwonić albo skorzystać ze strony kontaktu:',
   contactPageLabel: 'Kontakt z AS Boxing & Fitness',
+  gymVenue: 'PureGym Erith',
   pricesHeading: 'Treningi i ceny',
   prices: [
     'Pojedynczy trening 1 na 1 (60 minut): £50.',
@@ -110,7 +121,7 @@ const pl: TermsNotice = {
     'Małe grupy od 3 osób: od £90 za trening dla całej grupy.',
   ],
   pricesAfter:
-    'Treningi niewykorzystane w okresie ważności wygasają i nie podlegają zwrotowi.',
+    'Te same ceny obowiązują na treningach boksu i na treningu personalnym na siłowni. Treningi niewykorzystane w okresie ważności wygasają i nie podlegają zwrotowi.',
   cancelHeading: 'Odwołania i zmiana terminu',
   cancel: [
     'Żeby zachować albo przełożyć trening, potrzebne jest co najmniej 24 godziny wyprzedzenia. Wystarczy wiadomość na 07946 497738.',
@@ -144,8 +155,9 @@ const pl: TermsNotice = {
   changes:
     'Regulamin może być od czasu do czasu aktualizowany. Data u góry to aktualna wersja.',
   questions: 'W razie pytań napisz na',
+  questionsOr: 'albo zadzwoń pod',
   metaDescription:
-    'Regulamin treningów w AS Boxing & Fitness: treningi, ceny, odwołania, płatność, zdrowie i bezpieczeństwo oraz kontakt.',
+    'Regulamin treningów boksu w Belvedere Boxing Club i treningu personalnego w PureGym Erith w AS Boxing & Fitness: treningi, ceny, odwołania, płatność, zdrowie i bezpieczeństwo oraz kontakt.',
 }
 
 export function getTermsNotice(locale: Locale): TermsNotice {
