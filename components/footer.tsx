@@ -17,6 +17,7 @@ import {
   businessPhoneTel,
   footerAreaLinks,
   footerPageLinks,
+  googleMapsEmbedUrl,
   googleMapsUrl,
   instagramUrl,
 } from "@/lib/local-seo"
@@ -135,6 +136,23 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
           ))}
         </div>
 
+        <div className="relative mt-10 aspect-video overflow-hidden border border-border bg-background">
+          <iframe
+            src={googleMapsEmbedUrl}
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title={
+              locale === "pl"
+                ? "Mapa: Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA"
+                : "Map of Belvedere Boxing Club, 66 Gilbert Rd, Belvedere DA17 5DA"
+            }
+          />
+        </div>
+
         <div className="border-t border-border mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} AS Boxing & Fitness. {copy.footer.rights}
@@ -142,6 +160,9 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
           <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
             <Link href={localizedPath(locale, "/privacy")} className="hover:text-primary">
               {locale === "pl" ? "Prywatność" : "Privacy"}
+            </Link>
+            <Link href={localizedPath(locale, "/terms")} className="hover:text-primary">
+              {locale === "pl" ? "Regulamin" : "Terms"}
             </Link>
             {googleTagId ? (
               <button
